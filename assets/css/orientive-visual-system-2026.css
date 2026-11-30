@@ -318,3 +318,38 @@ body:has(.orv-growth-hero) .orv-network-record strong{font-size:42px}
 .ux-page:has(#orientContactForm) .ux-hero .ux-wrap{padding:120px 0 65px!important}
 }
 @media(prefers-reduced-motion:reduce){main img{transition:none!important}}
+
+/* PHASE 11 — restrained editorial motion */
+:root{--orv-motion-ease:cubic-bezier(.22,.68,.2,1)}
+.orv-cursor-dot,.orv-cursor-ring{display:none!important}
+.orv-opening.orv-booking-intro{background:#101F35!important;transition:opacity .4s ease,visibility .4s!important}
+.orv-booking-intro::before{display:none!important}
+.orv-booking-intro .orv-opening__skip{border-radius:0!important}
+.orv-booking-intro__message{transition:opacity .35s ease,transform .35s ease!important}
+.orv-booking-intro.is-logo .orv-booking-intro__logo-stage{transition-delay:0s!important;transition-duration:.35s!important}
+.orv-growth-hero.is-active .orv-growth-hero__trail--main{animation-duration:1.9s!important;animation-delay:.1s!important}
+.orv-growth-hero.is-active .orv-growth-hero__trail--back{animation-duration:2s!important;animation-delay:.2s!important}
+.orv-growth-hero.is-active .orv-growth-hero__trail--soft{animation-duration:2s!important;animation-delay:.3s!important}
+.orv-growth-hero.is-active .orv-growth-hero__waypoints{animation-delay:1.4s!important}
+.orv-growth-hero.is-active .orv-growth-hero__endpoint{animation-delay:1.8s!important}
+.orv-growth-hero.is-active .orv-growth-hero__endpoint-halo{animation:none!important;opacity:.45!important}
+.orv-growth-hero .orv-growth-hero__traveler{display:none!important}
+.orv-growth-hero .orv-growth-hero__ambient::before{transition:opacity .85s ease!important;transform:none!important}
+.orv-growth-hero .orv-growth-hero__light-point{fill:#F09A65!important;filter:none!important}
+.orv-growth-hero .orv-growth-hero__light-halo{stroke:#DC763D!important}
+.orv-growth-hero .orv-growth-hero__idle-point{display:none!important}
+.orv-motion-reveal,.about-fade,.sol-fade,.ux-fade{transition:opacity .48s var(--orv-motion-ease),transform .48s var(--orv-motion-ease)!important;transform:translateY(12px)!important}
+.orv-motion-reveal.is-visible,.about-fade.in-view,.sol-fade.in-view,.ux-fade.in-view{transform:none!important;opacity:1!important}
+.orv-process--active.is-inview .orv-timeline__step{animation-duration:.45s;animation-delay:calc(var(--step-order,0)*.1s)}
+@media(hover:hover) and (pointer:fine){
+.orv-case:hover img,.orv-intro__image img:hover,.journal-card a:hover img,.about-page .about-expertise-cards .about-capability:hover img,.op-project:hover .op-project__image:not(.op-project__image--catalog) img{transform:scale(1.018)!important}
+.orv-link:hover,.op-button:hover,.sdp-cta:hover,.sol-close__cta:hover,.pfp-close a:hover,.pf-closing a:hover{filter:brightness(1.07);transform:none!important}
+}
+.site-header a,.orv-link,.op-button,.sdp-cta,.sol-editorial__actions a,.journal-filter{transition:background-color .2s ease,color .2s ease,border-color .2s ease!important}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto!important}
+.orv-motion-reveal,.about-fade,.sol-fade,.ux-fade{opacity:1!important;transform:none!important;transition:none!important}
+.orv-growth-hero .orv-growth-hero__trail,.orv-growth-hero .orv-growth-hero__endpoint,.orv-growth-hero .orv-motion-hero__line,.orv-process--active .orv-timeline__step{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}
+.orv-growth-hero .orv-motion-hero__line,.orv-process--active .orv-timeline__step{transform:none!important}
+main img{transition:none!important}
+}
