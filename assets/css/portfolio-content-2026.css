@@ -55,3 +55,67 @@
 .pfp-close a{background:#edf3f5;color:#193747;font-size:13px;font-weight:600;padding:14px 22px;white-space:nowrap}
 @media(max-width:1000px){.pfp-index{grid-template-columns:repeat(3,minmax(0,1fr))}.pfp-index a{border-bottom:1px solid #d6e0e4}.pfp-project__heading{grid-template-columns:1fr;gap:23px}}
 @media(max-width:760px){.pf-portfolio .pfp-wrap{width:calc(100% - 12vw)}.pfp-hero{padding:55px 0 60px}.pfp-hero h1{font-size:30px}.pfp-hero p:last-child{font-size:14px}.pfp-section,.pfp-project{padding:53px 0}.pfp-head{grid-template-columns:1fr;gap:16px}.pfp-head h2{font-size:27px}.pfp-head>p{font-size:13.5px}.pfp-index{grid-template-columns:repeat(2,minmax(0,1fr))}.pfp-index a{font-size:12px;padding:16px 8px 16px 0}.pfp-project__heading h2{font-size:30px}.pfp-project__strap{font-size:14px}.pfp-project__meta>div{grid-template-columns:77px 1fr;gap:9px}.pfp-project__image img{height:245px}.pfp-project__content{grid-template-columns:1fr;gap:28px}.pfp-project__content h3{font-size:22px}.pfp-project__content p{font-size:13.5px}.pfp-project__detail{padding-top:19px}.pfp-development__grid{grid-template-columns:1fr;gap:14px}.pfp-close{padding:51px 0}.pfp-close__inner{flex-direction:column;align-items:flex-start;gap:25px}.pfp-close h2{font-size:27px}}
+
+/* PHASE 07 — architectural editorial portfolio */
+.pf-portfolio{background:#F5F3EF!important;color:#101F35!important;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif!important}
+.pf-portfolio h1,.pf-portfolio h2,.pf-portfolio h3{font-weight:500!important;letter-spacing:-.04em!important}
+.pf-portfolio .pfp-label{font-size:12px!important;font-weight:500!important;letter-spacing:.04em!important;color:#A54C21!important}
+.pf-portfolio .pfp-hero{background:#101F35!important;padding:clamp(65px,8vw,120px) 0!important}
+.pf-portfolio .pfp-hero .pfp-label,.pf-portfolio .pfp-close .pfp-label{color:#F09A65!important}
+.pf-portfolio .pfp-hero h1{font-size:clamp(34px,3.4vw,50px)!important;line-height:1.35!important}
+.pf-portfolio .pfp-hero p:last-child{font-size:16px;line-height:1.85;color:#DCE2EA}
+.pf-portfolio .pfp-section,.pf-portfolio .pfp-project{background:#F5F3EF!important;padding:clamp(72px,8vw,125px) 0!important;border:0}
+.pf-portfolio .pfp-head,.pf-portfolio .pfp-project__heading{border-top:1px solid #101F35;padding-top:25px;gap:clamp(25px,5vw,80px);margin-bottom:clamp(30px,4vw,52px)}
+.pf-portfolio .pfp-head h2,.pf-portfolio .pfp-project__heading h2,.pf-portfolio .pfp-close h2{font-size:clamp(30px,2.8vw,40px)!important;line-height:1.36!important}
+.pf-portfolio .pfp-head>p,.pf-portfolio .pfp-project__strap,.pf-portfolio .pfp-project__content p{font-size:16px;line-height:1.85;color:#515D6C}
+.pf-portfolio .pfp-index{border-color:#101F35}
+.pf-portfolio .pfp-index a{font-size:14px;font-weight:500;color:#101F35;border-color:#D5D0C8}
+.pf-portfolio .pfp-index a:hover,.pf-portfolio .pfp-index a:focus-visible{color:#A54C21;background:#EEECE7}
+.pf-portfolio .pfp-project__meta{border-color:#101F35}
+.pf-portfolio .pfp-project__meta>div{border-color:#D5D0C8}
+.pf-portfolio .pfp-project__meta span{font-size:13px;color:#596575}
+.pf-portfolio .pfp-project__meta strong{font-size:15px;color:#101F35;font-weight:500}
+.pf-portfolio .pfp-project__image{margin-bottom:40px!important}
+.pf-portfolio .pfp-project__image img{height:clamp(320px,42vw,600px);border-radius:0;object-fit:cover;filter:none}
+.pf-portfolio .pfp-project__image--pyeongchang img{height:auto;aspect-ratio:2200/989;object-fit:contain}
+.pf-portfolio .pfp-project__image figcaption{font-size:12px;color:#596575;margin-top:12px}
+.pf-portfolio .pfp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #101F35;border-bottom:1px solid #D5D0C8;margin:0 0 clamp(32px,4vw,55px);gap:0}
+.pf-portfolio .pfp-facts>div{padding:25px 20px 25px 0;min-width:0}
+.pf-portfolio .pfp-facts>div+div{padding-left:clamp(16px,3vw,42px);border-left:1px solid #D5D0C8}
+.pf-portfolio .pfp-facts span,.pf-portfolio .pfp-facts small{display:block;font-size:13px;line-height:1.6;color:#596575}
+.pf-portfolio .pfp-facts strong{display:block;font-size:clamp(28px,3.3vw,46px);font-weight:500;letter-spacing:-.04em;line-height:1.25;color:#A54C21;margin:12px 0 7px;font-variant-numeric:tabular-nums}
+.pf-portfolio .pfp-project__content h3{font-size:clamp(22px,1.9vw,27px);line-height:1.45}
+.pf-portfolio .pfp-project__detail,.pf-portfolio .pfp-project__detail li,.pf-portfolio .pfp-project__content--standalone{border-color:#D5D0C8}
+.pf-portfolio .pfp-project__detail li{font-size:15px;color:#515D6C}
+.pf-portfolio .pfp-project__detail a{font-size:14px;font-weight:500;color:#A54C21;border-color:#A54C21}
+.pf-portfolio .pfp-project__note{font-size:12px;color:#596575}
+.pf-portfolio .pfp-project--taean{background:#101F35!important;color:#F5F3EF!important}
+.pf-portfolio .pfp-project--taean .pfp-label,.pf-portfolio .pfp-project--taean .pfp-facts strong,.pf-portfolio .pfp-project--taean .pfp-project__detail a{color:#F09A65!important}
+.pf-portfolio .pfp-project--taean .pfp-project__heading,.pf-portfolio .pfp-project--taean .pfp-project__meta,.pf-portfolio .pfp-project--taean .pfp-facts{border-color:#8290A0}
+.pf-portfolio .pfp-project--taean .pfp-project__meta>div,.pf-portfolio .pfp-project--taean .pfp-facts>div,.pf-portfolio .pfp-project--taean .pfp-project__detail,.pf-portfolio .pfp-project--taean .pfp-project__detail li{border-color:#526074}
+.pf-portfolio .pfp-project--taean .pfp-project__meta strong{color:#F5F3EF}
+.pf-portfolio .pfp-project--taean .pfp-project__meta span,.pf-portfolio .pfp-project--taean .pfp-project__strap,.pf-portfolio .pfp-project--taean .pfp-project__content p,.pf-portfolio .pfp-project--taean .pfp-project__detail li,.pf-portfolio .pfp-project--taean .pfp-project__note,.pf-portfolio .pfp-project--taean .pfp-project__image figcaption,.pf-portfolio .pfp-project--taean .pfp-facts span,.pf-portfolio .pfp-project--taean .pfp-facts small{color:#DCE2EA}
+.pf-portfolio .pfp-development__grid article{border-color:#101F35}
+.pf-portfolio .pfp-development__grid span{color:#A54C21}
+.pf-portfolio .pfp-development__grid h3{font-size:24px}
+.pf-portfolio .pfp-development__grid p,.pf-portfolio .pfp-future>p:last-child{font-size:15px;line-height:1.85;color:#515D6C}
+.pf-portfolio .pfp-future{margin-top:clamp(48px,6vw,90px);border-top:1px solid #101F35;padding-top:30px}
+.pf-portfolio .pfp-future h3{font-size:clamp(27px,2.5vw,36px);margin-bottom:30px}
+.pf-portfolio .pfp-close{background:#101F35!important;padding:clamp(70px,8vw,115px) 0}
+.pf-portfolio .pfp-close p:not(.pfp-label){font-size:16px;color:#DCE2EA}
+.pf-portfolio .pfp-close a{background:#DC763D;color:#101F35;font-size:14px;font-weight:500;border-radius:0}
+@media(max-width:760px){
+.pf-portfolio .pfp-wrap{width:88%!important}
+.pf-portfolio .pfp-hero h1{font-size:34px!important}
+.pf-portfolio .pfp-head h2,.pf-portfolio .pfp-project__heading h2,.pf-portfolio .pfp-close h2{font-size:28px!important}
+.pf-portfolio .pfp-project,.pf-portfolio .pfp-section{padding:65px 0!important}
+.pf-portfolio .pfp-head>p,.pf-portfolio .pfp-project__strap,.pf-portfolio .pfp-project__content p{font-size:15px}
+.pf-portfolio .pfp-project__image img{height:245px}
+.pf-portfolio .pfp-project__image--pyeongchang img{height:auto}
+.pf-portfolio .pfp-facts{grid-template-columns:1fr}
+.pf-portfolio .pfp-facts>div,.pf-portfolio .pfp-facts>div+div{padding:17px 0;border-left:0;border-bottom:1px solid #D5D0C8}
+.pf-portfolio .pfp-facts>div:last-child{border-bottom:0}
+.pf-portfolio .pfp-facts strong{font-size:34px}
+.pf-portfolio .pfp-index a{font-size:13px}
+.pf-portfolio .pfp-project__meta strong{font-size:14px}
+}
