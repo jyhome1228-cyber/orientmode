@@ -1,11 +1,11 @@
 /* ORIENTIVE HOME / refined hospitality editorial visual system
    Existing SVG hero animation, content, interactions and navigation retained. */
 body:has(.orv-growth-hero){
- --orv-navy:#10293D;--orv-ink:#173344;--orv-muted:#566C79;
- --orv-paper:#F8F9F8;--orv-line:#D9E2E8;
- background:#F8F9F8;
+ --orv-navy:#101F35;--orv-ink:#101F35;--orv-muted:#596575;
+ --orv-paper:#F5F3EF;--orv-line:#DEDCD7;
+ background:#F5F3EF;
 }
-body:has(.orv-growth-hero) .orv-growth-hero.orv-motion-hero{background:#10293D!important}
+body:has(.orv-growth-hero) .orv-growth-hero.orv-motion-hero{background:#101F35!important}
 body:has(.orv-growth-hero) .orv-growth-hero .orv-growth-hero__ambient{
  background:radial-gradient(ellipse at 65% 48%,rgba(90,139,165,.12),transparent 48%),linear-gradient(130deg,rgba(13,37,56,.17),transparent 70%)!important;
 }
@@ -13,7 +13,7 @@ body:has(.orv-growth-hero) .orv-wrap{
  width:min(1440px,calc(100% - 9vw));max-width:1440px;
 }
 body:has(.orv-growth-hero) .orv-section{
- color:#173344;
+ color:#101F35;
 }
 body:has(.orv-growth-hero) .orv-title{
  font-family:"Pretendard Variable","Pretendard",sans-serif!important;
@@ -24,17 +24,17 @@ body:has(.orv-growth-hero) .orv-title{
 body:has(.orv-growth-hero) .orv-kicker{
  font-family:"Pretendard Variable","Pretendard",sans-serif!important;
  font-size:11px!important;letter-spacing:.035em!important;
- color:#526F82!important;font-weight:600!important;
+ color:#A54C21!important;font-weight:600!important;
 }
 body:has(.orv-growth-hero) .orv-copy{
- font-size:14px!important;line-height:1.94!important;color:#536B79!important;
+ font-size:14px!important;line-height:1.94!important;color:#515D6C!important;
 }
 body:has(.orv-growth-hero) .orv-home-proof,
 body:has(.orv-growth-hero) .orv-intro,
 body:has(.orv-growth-hero) .orv-solutions--premium,
-body:has(.orv-growth-hero) .orv-process{background:#F8F9F8!important}
+body:has(.orv-growth-hero) .orv-process{background:#F5F3EF!important}
 body:has(.orv-growth-hero) .orv-expertise,
-body:has(.orv-growth-hero) .orv-home-network{background:#EDF1F3!important}
+body:has(.orv-growth-hero) .orv-home-network{background:#EEECE7!important}
 body:has(.orv-growth-hero) .orv-intro__grid{
  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)!important;
  gap:clamp(40px,5.4vw,90px)!important;align-items:center;
@@ -46,7 +46,7 @@ body:has(.orv-growth-hero) .orv-intro__image img{
  filter:saturate(.83) contrast(.97);
 }
 body:has(.orv-growth-hero) .orv-intro__detail{
- color:#536B79!important;border-top-color:#D9E2E8!important;
+ color:#515D6C!important;border-top-color:#DEDCD7!important;
 }
 body:has(.orv-growth-hero) .orv-steps{
  border-color:#CBD6DD!important;
@@ -59,7 +59,7 @@ body:has(.orv-growth-hero) .orv-steps .num{
  letter-spacing:.04em;
 }
 body:has(.orv-growth-hero) .orv-steps h3{
- font-size:22px!important;font-weight:560!important;color:#173344!important;
+ font-size:22px!important;font-weight:560!important;color:#101F35!important;
 }
 body:has(.orv-growth-hero) .orv-program-card{
  background:#fff!important;border:1px solid #DFE6E9!important;
@@ -70,17 +70,17 @@ body:has(.orv-growth-hero) .orv-program-card:hover{
  box-shadow:0 12px 28px rgba(13,40,58,.06)!important;
 }
 body:has(.orv-growth-hero) .orv-program-card__action{
- background:#10293D!important;border-color:#10293D!important;
+ background:#101F35!important;border-color:#101F35!important;
 }
 body:has(.orv-growth-hero) .orv-cases{
- background:#F8F9F8!important;color:#173344!important;
+ background:#F5F3EF!important;color:#101F35!important;
 }
 body:has(.orv-growth-hero) .orv-cases .orv-title{
- color:#173344!important;
+ color:#101F35!important;
 }
-body:has(.orv-growth-hero) .orv-cases .orv-kicker{color:#587183!important}
-body:has(.orv-growth-hero) .orv-cases .orv-copy{color:#536B79!important}
-body:has(.orv-growth-hero) .orv-case{color:#173344!important}
+body:has(.orv-growth-hero) .orv-cases .orv-kicker{color:#A54C21!important}
+body:has(.orv-growth-hero) .orv-cases .orv-copy{color:#515D6C!important}
+body:has(.orv-growth-hero) .orv-case{color:#101F35!important}
 body:has(.orv-growth-hero) .orv-case__image{background:#E6EBED}
 body:has(.orv-growth-hero) .orv-case__image img{
  filter:saturate(.85) contrast(.98);
@@ -89,15 +89,15 @@ body:has(.orv-growth-hero) .orv-case__meta{
  color:#617986!important;font-size:12px!important;
 }
 body:has(.orv-growth-hero) .orv-case h3{
- color:#173344!important;font-size:23px!important;
+ color:#101F35!important;font-size:23px!important;
  font-weight:550!important;line-height:1.46!important;
 }
 body:has(.orv-growth-hero) .orv-case__note{color:#617986!important}
-body:has(.orv-growth-hero) .orv-cases__foot a{color:#173344!important}
+body:has(.orv-growth-hero) .orv-cases__foot a{color:#101F35!important}
 body:has(.orv-growth-hero) .orv-home-network .orv-title{font-size:clamp(27px,2.45vw,36px)!important}
 body:has(.orv-growth-hero) .orv-timeline article{border-color:#D4DFE4!important}
 body:has(.orv-growth-hero) .orv-final{
- background:#10293D!important;color:#fff;
+ background:#101F35!important;color:#fff;
 }
 body:has(.orv-growth-hero) .orv-final h2{color:#fff!important}
 body:has(.orv-growth-hero) .orv-final .orv-kicker{color:#C6D7E0!important}
@@ -115,3 +115,14 @@ body:has(.orv-growth-hero) .orv-final p{color:#D5E1E7!important}
  body:has(.orv-growth-hero) .orv-title{font-size:clamp(26px,6.7vw,32px)!important}
  body:has(.orv-growth-hero) .orv-case h3{font-size:21px!important}
 }
+
+/* Orange marks growth and action, not entire backgrounds. */
+body:has(.orv-growth-hero) .orv-growth-hero .orv-growth-hero__trail--main{stroke:#DC763D}
+body:has(.orv-growth-hero) .orv-growth-hero .orv-growth-hero__endpoint{fill:#F09A65}
+body:has(.orv-growth-hero) .orv-growth-hero .orv-growth-hero__endpoint-halo{stroke:#DC763D}
+body:has(.orv-growth-hero) .orv-home-proof__year{color:#A54C21!important}
+body:has(.orv-growth-hero) .orv-timeline__icon{color:#A54C21!important}
+body:has(.orv-growth-hero) .orv-timeline__label{color:#A54C21!important}
+body:has(.orv-growth-hero) .orv-program-card__action:hover{background:#DC763D!important;border-color:#DC763D!important;color:#101F35!important}
+body:has(.orv-growth-hero) .orv-final .orv-kicker{color:#F09A65!important}
+body:has(.orv-growth-hero) .orv-final .orv-link,body:has(.orv-growth-hero) .orv-consult-float__link{background:#DC763D!important;border-color:#DC763D!important;color:#101F35!important}
