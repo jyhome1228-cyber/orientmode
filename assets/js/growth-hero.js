@@ -91,16 +91,16 @@
    const quiet=hover&&near.distance<135;
    idle.style.opacity=canInteract&&!quiet?.38*Math.sin(Math.PI*phase):0;
    last=time;
-   if(canInteract||hover)raf=requestAnimationFrame(tick);
+   if(hover&&fine&&canInteract)raf=requestAnimationFrame(tick);
  };
  let idleStart=0;
  const schedule=()=>{
-   if(!raf&&heroVisible&&!document.hidden&&(canInteract||hover)){
+   if(!raf&&heroVisible&&!document.hidden&&(hover&&fine&&canInteract)){
      raf=requestAnimationFrame(tick);
    }
  };
  function enableInteractions(){
-   canInteract=true;
+   canInteract=fine;
    idleStart=performance.now();
    schedule();
  }
@@ -111,8 +111,8 @@
      try{traveler.beginElement()}catch(_){}
    }
    // The lines complete their sequence before photo and cursor reaction appear.
-   setTimeout(()=>hero.classList.add('has-background'),4200);
-   setTimeout(enableInteractions,4600);
+   setTimeout(()=>hero.classList.add('has-background'),2200);
+   setTimeout(enableInteractions,2500);
  }
  if(!intro||intro.classList.contains('is-finished'))requestAnimationFrame(start);
  else{
@@ -141,9 +141,10 @@
      schedule();
    },{passive:true});
    hero.addEventListener('pointerleave',()=>{
-     hover=false;restore();graphic.style.transform='translate(-50%,-50%)';
+     hover=false;restore();idle.style.opacity=0;if(raf){cancelAnimationFrame(raf);raf=0}graphic.style.transform='translate(-50%,-50%)';
    },{passive:true});
  }
+ if(!('IntersectionObserver' in window))return;
  const visibleObserver=new IntersectionObserver(entries=>{
    heroVisible=entries[0]?.isIntersecting??true;
    if(heroVisible)schedule();
