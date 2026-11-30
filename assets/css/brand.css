@@ -1,8 +1,8 @@
 /* ORIENTIVE foundation — provisional web palette based on 2026 brand identity deck. */
-:root{--brand-navy:#0c2031;--brand-navy-soft:#17344b;--brand-orange:#a9bdc8;--brand-white:#f5f7f8;--brand-ink:#142638;--brand-line:#d5dfe5}
+:root{--brand-navy:#101F35;--brand-navy-soft:#20344D;--brand-orange:#DC763D;--brand-white:#F5F3EF;--brand-ink:#101F35;--brand-line:#DEDCD7}
 html{scroll-padding-top:80px}body{background:var(--brand-white)}
 :focus-visible{outline:3px solid var(--brand-orange);outline-offset:4px}
-.header.scrolled{background:rgba(12,32,49,.96)}
+.header.scrolled{background:rgba(16,31,53,.96)}
 .header .brand span{color:var(--brand-orange)!important}
 .tag,.eyebrow.tag{color:var(--brand-orange)}
 .btn.teal{background:var(--brand-orange);border-color:var(--brand-orange);color:#fff}
@@ -10,7 +10,7 @@ html{scroll-padding-top:80px}body{background:var(--brand-white)}
 .hero{background-color:var(--brand-navy)}.statement,.cases,.contact{background:var(--brand-navy)}.story{background:var(--brand-navy-soft)}
 .story-visual:before{background:linear-gradient(90deg,var(--brand-navy-soft),transparent 55%),#07152244}
 .story-name{color:#fff}.plan:hover{background:var(--brand-navy)}.dashboard{background:#e8edf0}
-.footer{background:#071724}.light{background:var(--brand-white)}
+.footer{background:#0B1729}.light{background:var(--brand-white)}
 .site-page{min-height:75svh;padding:165px max(5vw,24px) 100px;background:var(--brand-white)}
 .site-inner{max-width:1320px;margin:auto}.site-kicker{font-size:12px;letter-spacing:.2em;color:#536f80;font-weight:800}
 .site-page h1{color:var(--brand-ink);font-size:clamp(45px,7vw,102px);max-width:1100px;line-height:1.12}
