@@ -281,3 +281,40 @@ body.op-page .site-mobile-menu.open{top:var(--orv-header-height,72px)!important;
 .journal-page .journal-article__body h2{font-size:23px!important}
 .journal-page .journal-article__body p{font-size:15px!important}
 }
+
+/* PHASE 10 — image direction: preserve documentary photography; normalize editorial imagery */
+:root{--orv-image-paper:#E5E1DA;--orv-image-navy:#101F35;--orv-image-editorial:saturate(.88) contrast(.98)}
+.orv-intro__image,.orv-case__image,.orv-step__image,.about-story__media,.about-capability__media,.op-hero__image,.op-project__image,.pfp-project__image,.sol-editorial__photo,.sdp-heroimage,.journal-card__media,.journal-article__visual{border-radius:0!important;box-shadow:none!important}
+main img[src*="/operations/"]{filter:none!important}
+main img[src*="images.unsplash.com"],.orv-expertise .orv-step__image img,.sol-page .sol-editorial__photo img,.sdp .sdp-heroimage img,.op-development .op-hero__image--development img{filter:var(--orv-image-editorial)!important}
+.orv-expertise .orv-steps .orv-step__image{aspect-ratio:16/10!important;background:var(--orv-image-paper)!important}
+.orv-expertise .orv-step__image img{object-fit:cover;object-position:center}
+.about-page .about-capability__media{aspect-ratio:4/5;background:var(--orv-image-paper)!important}
+.about-page .about-capability__media img{object-position:center}
+.op-detail .op-hero__image:not(.op-hero__image--development) img{aspect-ratio:16/10;object-fit:cover;object-position:center}
+.op-detail .op-project__image:not(.op-project__image--catalog){aspect-ratio:16/9}
+.pf-portfolio .pfp-project__image--taean img{object-position:center 50%}
+.pf-portfolio .pfp-project__image--pyeongchang img{object-fit:contain!important;object-position:center!important}
+.sol-page .sol-editorial__photo img{object-position:center 50%}
+.sdp .sdp-heroimage img{object-position:center 50%}
+.journal-page .journal-card__media{aspect-ratio:4/3!important;background:var(--orv-image-paper)!important}
+.journal-page .journal-article__visual{aspect-ratio:16/9!important}
+.journal-page .journal-related__grid img{aspect-ratio:4/3!important}
+.ux-page:has(#orientContactForm) .ux-hero.contact-hero-photo{background-image:none!important;background:#101F35!important}
+body:has(.orv-growth-hero) .orv-network-record{background:#101F35;color:#F5F3EF;min-width:0;padding:clamp(25px,3.5vw,52px);display:grid;gap:20px}
+body:has(.orv-growth-hero) .orv-network-record__label{font-size:12px;color:#F09A65;letter-spacing:.04em;margin:0;font-weight:500}
+body:has(.orv-growth-hero) .orv-network-record>div{border-top:1px solid #526074;padding-top:17px}
+body:has(.orv-growth-hero) .orv-network-record strong{font-size:clamp(38px,4vw,62px);font-weight:500;line-height:1.1;letter-spacing:-.04em;color:#F09A65}
+body:has(.orv-growth-hero) .orv-network-record strong small{font-size:18px;margin-left:4px;font-weight:400}
+body:has(.orv-growth-hero) .orv-network-record p{margin:8px 0 0;font-size:14px;line-height:1.65;color:#DCE2EA}
+body:has(.orv-growth-hero) .orv-network-record p.orv-network-record__label{color:#F09A65;margin:0;font-size:12px}
+body:has(.orv-growth-hero) .orv-network-record p.orv-network-record__note{font-size:12px;color:#C0CAD7;border-top:1px solid #526074;padding-top:13px}
+@media(max-width:760px){
+.about-page .about-capability__media{aspect-ratio:4/3}
+.orv-expertise .orv-steps .orv-step__image{aspect-ratio:16/10!important}
+.op-detail .op-hero__image:not(.op-hero__image--development) img{aspect-ratio:16/10}
+body:has(.orv-growth-hero) .orv-network-record{padding:24px;gap:16px}
+body:has(.orv-growth-hero) .orv-network-record strong{font-size:42px}
+.ux-page:has(#orientContactForm) .ux-hero .ux-wrap{padding:120px 0 65px!important}
+}
+@media(prefers-reduced-motion:reduce){main img{transition:none!important}}
