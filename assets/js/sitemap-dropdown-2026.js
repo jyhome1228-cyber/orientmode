@@ -17,9 +17,9 @@ const businessGroups=[
    {name:'브랜드·복합사업 개발',url:'business/brand-complex-development/'}]}
 ];
 const solutions=[
- {name:'BASIC',description:'마케팅 지원형',url:'solutions/basic/'},
- {name:'MIDDLE',description:'매출 개선형',url:'solutions/middle/'},
- {name:'PREMIUM',description:'고객 유입형',url:'solutions/premium/'}
+ {name:'BASIC',description:'온라인 환경 진단',url:'solutions/basic/'},
+ {name:'GROWTH',description:'판매 구조 개선',url:'solutions/middle/'},
+ {name:'PREMIUM',description:'고객 접점 확대',url:'solutions/premium/'}
 ];
 const items=[
  {name:'ABOUT',url:'about/'},
