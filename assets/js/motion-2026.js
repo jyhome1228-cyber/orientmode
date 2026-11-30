@@ -9,6 +9,7 @@
  const finish=()=>{
    if(finished)return;finished=true;
    timers.forEach(window.clearTimeout);
+   try{sessionStorage.setItem('orvOpeningSeen','1')}catch(_){}
    intro?.classList.add('is-finished');
    document.body.classList.remove('orv-intro-lock');
    intro?.setAttribute('aria-hidden','true');
@@ -16,18 +17,19 @@
    if(skip)skip.tabIndex=-1;
  };
  skip?.addEventListener('click',finish);
- if(reduce){finish();}
+ let seen=false;try{seen=sessionStorage.getItem('orvOpeningSeen')==='1'}catch(_){}
+ if(reduce||seen||!intro){finish();}
  else {
    document.body.classList.add('orv-intro-lock');
-   queue(()=>intro?.classList.add('is-message'),250);
-   queue(()=>intro?.classList.add('is-logo'),1150);
-   queue(finish,2900);
+   queue(()=>intro?.classList.add('is-message'),60);
+   queue(()=>intro?.classList.add('is-logo'),700);
+   queue(finish,1650);
    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!finished)finish()});
    document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
  }
  const scroll=document.getElementById('orvScrollCue');
  const section=document.getElementById('about');
- scroll?.addEventListener('click',()=>section?.scrollIntoView({behavior:reduce?'instant':'smooth'}));
+ scroll?.addEventListener('click',()=>section?.scrollIntoView({behavior:reduce?'auto':'smooth'}));
  const targets=[...document.querySelectorAll('.orv-intro__grid,.orv-expertise__head,.orv-steps,.orv-top,.orv-solutions__list,.orv-program-grid,.orv-casegrid,.orv-process__grid,.orv-client__grid,.orv-final .orv-wrap')];
  if(!('IntersectionObserver' in window)||reduce){targets.forEach(el=>el.classList.add('is-visible'));return}
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
