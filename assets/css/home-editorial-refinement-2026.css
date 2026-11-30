@@ -126,3 +126,61 @@ body:has(.orv-growth-hero) .orv-timeline__label{color:#A54C21!important}
 body:has(.orv-growth-hero) .orv-program-card__action:hover{background:#DC763D!important;border-color:#DC763D!important;color:#101F35!important}
 body:has(.orv-growth-hero) .orv-final .orv-kicker{color:#F09A65!important}
 body:has(.orv-growth-hero) .orv-final .orv-link,body:has(.orv-growth-hero) .orv-consult-float__link{background:#DC763D!important;border-color:#DC763D!important;color:#101F35!important}
+
+/* PHASE 03 — Home editorial rhythm, 2026-11-30 */
+body:has(.orv-growth-hero) main{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
+body:has(.orv-growth-hero) .orv-section{padding:clamp(90px,9vw,150px) 0}
+body:has(.orv-growth-hero) .orv-title,
+body:has(.orv-growth-hero) .orv-home-proof .orv-title,
+body:has(.orv-growth-hero) .orv-solutions--premium .orv-solutions__intro .orv-title,
+body:has(.orv-growth-hero) .orv-home-network .orv-title{font-size:clamp(30px,2.8vw,40px)!important;font-weight:500!important;line-height:1.36!important;letter-spacing:-.04em!important}
+body:has(.orv-growth-hero) .orv-kicker{font-size:12px!important;font-weight:500!important;letter-spacing:.045em!important;margin-bottom:18px!important}
+body:has(.orv-growth-hero) .orv-copy{font-size:16px!important;line-height:1.85!important;font-weight:400!important;max-width:580px}
+body:has(.orv-growth-hero) .orv-top,body:has(.orv-growth-hero) .orv-expertise__head,body:has(.orv-growth-hero) .orv-home-proof__head{border-top:1px solid #101F35;padding-top:26px;gap:clamp(24px,5vw,80px);margin-bottom:clamp(30px,4vw,55px)!important}
+body:has(.orv-growth-hero) .orv-growth-hero .orv-motion-hero__line{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif!important;font-size:clamp(32px,3.4vw,52px)!important;font-weight:500!important;letter-spacing:-.045em!important;line-height:1.35!important}
+body:has(.orv-growth-hero) .orv-growth-hero .orv-growth-hero__ambient{background:none!important}
+body:has(.orv-growth-hero) .orv-home-proof__year{font-family:Pretendard,sans-serif;font-size:clamp(40px,4vw,56px)!important;font-weight:500!important;letter-spacing:-.045em!important}
+body:has(.orv-growth-hero) .orv-home-proof__grid h3{font-size:23px!important;font-weight:500!important}
+body:has(.orv-growth-hero) .orv-home-proof__grid article>p:not(.orv-home-proof__year),body:has(.orv-growth-hero) .orv-steps p,body:has(.orv-growth-hero) .orv-case__note,body:has(.orv-growth-hero) .orv-intro__detail,body:has(.orv-growth-hero) .orv-timeline p{font-size:15px!important;line-height:1.8!important}
+body:has(.orv-growth-hero) .orv-intro__image,body:has(.orv-growth-hero) .orv-case__image,body:has(.orv-growth-hero) .orv-step__image{border-radius:0!important}
+body:has(.orv-growth-hero) .orv-intro__image img,body:has(.orv-growth-hero) .orv-case__image img{filter:none!important}
+body:has(.orv-growth-hero) .orv-expertise,body:has(.orv-growth-hero) .orv-home-network{background:#F5F3EF!important}
+body:has(.orv-growth-hero) .orv-steps h3{font-size:24px!important;font-weight:500!important}
+body:has(.orv-growth-hero) .orv-steps .num{color:#A54C21!important;font-size:12px!important;font-weight:500!important}
+body:has(.orv-growth-hero) .orv-program-grid{gap:0!important;border-top:1px solid #101F35;border-bottom:1px solid #101F35}
+body:has(.orv-growth-hero) .orv-program-card{background:transparent!important;border:0!important;border-right:1px solid #D5D0C8!important;padding:clamp(20px,2.4vw,34px)!important;--program-ink:#101F35;--program-muted:#515D6C;--program-rule:#D5D0C8}
+body:has(.orv-growth-hero) .orv-program-card:last-child{border-right:0!important}
+body:has(.orv-growth-hero) .orv-program-card:hover{box-shadow:none!important;transform:none!important;background:#FFF!important}
+body:has(.orv-growth-hero) .orv-program-card__code{font-size:14px!important;color:#A54C21!important;font-weight:500!important;letter-spacing:.02em}
+body:has(.orv-growth-hero) .orv-program-card h3{font-size:clamp(21px,1.7vw,26px)!important;font-weight:500!important}
+body:has(.orv-growth-hero) .orv-program-card__description,body:has(.orv-growth-hero) .orv-program-card__features li{font-size:14px!important;line-height:1.7!important}
+body:has(.orv-growth-hero) .orv-program-card__features li::before{border-radius:0;background:#DC763D}
+body:has(.orv-growth-hero) .orv-program-card__price strong{font-size:38px!important;font-weight:500!important}
+body:has(.orv-growth-hero) .orv-program-card__action{font-size:13px!important}
+body:has(.orv-growth-hero) .orv-cases{background:#101F35!important;color:#F5F3EF!important}
+body:has(.orv-growth-hero) .orv-cases .orv-top{border-color:#768294}
+body:has(.orv-growth-hero) .orv-cases .orv-title,body:has(.orv-growth-hero) .orv-case h3,body:has(.orv-growth-hero) .orv-cases__foot a{color:#F5F3EF!important;font-weight:500!important}
+body:has(.orv-growth-hero) .orv-cases .orv-kicker{color:#F09A65!important}
+body:has(.orv-growth-hero) .orv-cases .orv-copy,body:has(.orv-growth-hero) .orv-case__note,body:has(.orv-growth-hero) .orv-case__meta{color:#CFD6E0!important}
+body:has(.orv-growth-hero) .orv-casegrid{gap:clamp(24px,4vw,64px)}
+body:has(.orv-growth-hero) .orv-timeline h3{font-size:24px!important;font-weight:500!important}
+body:has(.orv-growth-hero) .orv-final h2{font-size:clamp(36px,3.8vw,54px)!important;font-weight:500!important;line-height:1.35!important}
+body:has(.orv-growth-hero) .orv-final .orv-link{padding:15px 24px!important}
+@media(min-width:1025px) and (min-height:680px) and (prefers-reduced-motion:no-preference){
+html.orv-fullpage-active body:has(.orv-growth-hero) main>.orv-section{padding-top:clamp(96px,10vh,128px)!important;padding-bottom:clamp(35px,5vh,65px)!important}
+html.orv-fullpage-active body:has(.orv-growth-hero) .orv-intro__image{height:min(55vh,530px)!important}
+html.orv-fullpage-active body:has(.orv-growth-hero) .orv-top,html.orv-fullpage-active body:has(.orv-growth-hero) .orv-expertise__head,html.orv-fullpage-active body:has(.orv-growth-hero) .orv-home-proof__head{padding-top:18px;margin-bottom:clamp(22px,3vh,40px)!important}
+}
+@media(max-width:900px){
+body:has(.orv-growth-hero) .orv-section{padding:72px 0!important}
+body:has(.orv-growth-hero) .orv-copy{font-size:15px!important}
+body:has(.orv-growth-hero) .orv-top,body:has(.orv-growth-hero) .orv-expertise__head,body:has(.orv-growth-hero) .orv-home-proof__head{gap:18px;padding-top:18px}
+}
+@media(max-width:760px){
+body:has(.orv-growth-hero) .orv-title,body:has(.orv-growth-hero) .orv-home-proof .orv-title,body:has(.orv-growth-hero) .orv-home-network .orv-title,body:has(.orv-growth-hero) .orv-solutions--premium .orv-solutions__intro .orv-title{font-size:clamp(26px,6.5vw,32px)!important;line-height:1.4!important}
+body:has(.orv-growth-hero) .orv-growth-hero .orv-motion-hero__line{font-size:clamp(25px,6.6vw,36px)!important;white-space:normal!important}
+body:has(.orv-growth-hero) .orv-program-card{border-right:0!important;border-bottom:1px solid #D5D0C8!important;padding:26px 0!important}
+body:has(.orv-growth-hero) .orv-program-card:last-child{border-bottom:0!important}
+body:has(.orv-growth-hero) .orv-timeline h3,body:has(.orv-growth-hero) .orv-steps h3{font-size:21px!important}
+body:has(.orv-growth-hero) .orv-final h2{font-size:32px!important}
+}
