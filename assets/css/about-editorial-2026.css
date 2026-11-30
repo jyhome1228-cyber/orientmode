@@ -1,0 +1,42 @@
+/* PHASE 04 — About editorial system */
+.about-page{--ab-navy:#101F35;--ab-paper:#F5F3EF;--ab-accent:#A54C21;--ab-rule:#D5D0C8;background:var(--ab-paper)!important;color:var(--ab-navy)!important;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif!important}
+.about-page .about-wrap{width:min(1440px,91%)!important;max-width:1440px!important;margin-inline:auto!important}
+.about-page .about-label{font-size:12px!important;font-weight:500!important;letter-spacing:.04em!important;color:var(--ab-accent)!important;margin-bottom:18px!important}
+.about-page h2,.about-page .about-story__head h2,.about-page .about-origin h2{font-size:clamp(30px,2.8vw,40px)!important;line-height:1.36!important;letter-spacing:-.04em!important;font-weight:500!important;color:var(--ab-navy)!important}
+.about-page .about-copy,.about-page .about-story__head>p,.about-page .about-origin__inner>div:last-child p{font-size:16px!important;font-weight:400!important;line-height:1.85!important;color:#515D6C!important}
+.about-page .about-intro{min-height:0!important;display:block!important;padding:0!important;background:var(--ab-paper)!important;color:var(--ab-navy)!important;margin-top:72px}
+.about-page .about-intro::before{display:block!important;content:""!important;position:relative!important;inset:auto!important;width:100%!important;height:clamp(280px,34vw,520px)!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261112-203705-d02-25-goal-c4c7f81c.webp") center/cover no-repeat!important}
+.about-page .about-intro .about-wrap{padding:clamp(55px,7vw,105px) 0!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,6vw,100px);align-items:start}
+.about-page .about-intro .about-label{grid-column:1/-1;border-top:1px solid var(--ab-navy);padding-top:20px}
+.about-page .about-intro h1{grid-column:1;color:var(--ab-navy)!important;text-shadow:none!important;font-size:clamp(38px,4vw,56px)!important;font-weight:500!important;line-height:1.32!important;letter-spacing:-.045em!important;margin:0 0 24px!important}
+.about-page .about-intro .about-copy{grid-column:1;color:var(--ab-navy)!important;margin:0!important}
+.about-page .about-intro__editorial{grid-column:2;grid-row:2/4;display:grid;gap:20px;align-self:end}
+.about-page .about-intro__editorial p{font-size:16px;line-height:1.85;color:#515D6C;margin:0}
+.about-page .about-experience,.about-page .about-story,.about-page .about-expertise,.about-page .about-origin{background:var(--ab-paper)!important;padding:clamp(72px,8vw,130px) 0!important}
+.about-page .about-experience__head,.about-page .about-expertise__head,.about-page .about-story__head,.about-page .about-origin__inner{border-top:1px solid var(--ab-navy);padding-top:24px;gap:clamp(25px,5vw,80px)}
+.about-page .about-group-profile{background:var(--ab-navy)!important;border-radius:0!important;box-shadow:none!important}
+.about-page .about-group-profile__eyebrow,.about-page .about-group-profile__identity span{color:#F09A65!important;font-size:12px!important;letter-spacing:.04em!important;font-weight:500!important}
+.about-page .about-group-profile__main h3{font-weight:500!important;line-height:1.36!important}
+.about-page .about-group-profile__main p{font-size:15px!important;line-height:1.85!important}
+.about-page .about-group-profile__identity strong{font-weight:500!important}
+.about-page .about-history-animated{border-top:1px solid var(--ab-navy)!important}
+.about-page .about-history-animated .about-year{grid-template-columns:minmax(145px,.22fr) minmax(180px,.42fr) minmax(0,1fr)!important;gap:clamp(18px,3vw,42px)!important;padding:24px 0!important;border-bottom-color:var(--ab-rule)!important;align-items:start}
+.about-page .about-history-animated .about-year__date{font-size:clamp(22px,2.2vw,31px)!important;font-weight:500!important;color:var(--ab-accent)!important}
+.about-page .about-history-animated .about-year__title{font-size:17px!important;font-weight:500!important;color:var(--ab-navy)!important}
+.about-page .about-history-animated .about-year__desc{font-size:15px!important;line-height:1.75!important;color:#515D6C!important}
+.about-page .about-story__media img{height:clamp(260px,36vw,520px)!important;border-radius:0!important}
+.about-page .about-story__details article{border-top-color:var(--ab-rule)!important}
+.about-page .about-story__details h3,.about-page .about-expertise-cards .about-capability h3{font-size:23px!important;font-weight:500!important;color:var(--ab-navy)!important}
+.about-page .about-story__details p,.about-page .about-expertise-cards .about-capability p{font-size:15px!important;line-height:1.8!important;color:#515D6C!important}
+.about-page .about-capability__media{aspect-ratio:4/5;border-radius:0!important}
+.about-page .about-capability__media img{filter:none!important}
+.about-page .about-capability__eyebrow{color:var(--ab-accent)!important;font-size:12px!important;font-weight:500!important;letter-spacing:.035em!important}
+.about-page .about-origin__inner a{color:var(--ab-accent)!important;font-weight:500!important;border-color:var(--ab-accent)!important}
+.about-page .about-why{background:var(--ab-navy)!important;min-height:0!important;padding:clamp(90px,10vw,150px) 0!important}
+.about-page .about-why::after{background:rgba(16,31,53,.87)!important}
+.about-page .about-why h2{color:#F5F3EF!important;font-size:clamp(34px,3.6vw,50px)!important}
+.about-page .about-why .about-copy{color:#DCE2EA!important}
+.about-page .about-why .about-label{color:#F09A65!important}
+.about-page .about-why__cta{background:#DC763D!important;color:#101F35!important;padding:15px 24px!important;border:0!important;border-radius:0!important;font-weight:500!important}
+@media(max-width:850px){.about-page .about-intro .about-wrap{grid-template-columns:1fr!important;gap:0!important}.about-page .about-intro__editorial{grid-column:1;grid-row:auto;margin-top:24px}.about-page .about-history-animated .about-year{grid-template-columns:112px minmax(0,1fr)!important;gap:8px 18px!important}.about-page .about-history-animated .about-year__desc{grid-column:2!important;grid-row:2!important}}
+@media(max-width:760px){.about-page .about-wrap{width:88%!important}.about-page .about-intro{margin-top:68px}.about-page .about-intro h1{font-size:36px!important}.about-page h2,.about-page .about-story__head h2,.about-page .about-origin h2{font-size:28px!important}.about-page .about-copy,.about-page .about-intro__editorial p,.about-page .about-story__head>p,.about-page .about-origin__inner>div:last-child p{font-size:15px!important}.about-page .about-history-animated .about-year__date{font-size:20px!important}.about-page .about-history-animated .about-year__title{font-size:16px!important}.about-page .about-history-animated .about-year__desc{font-size:14px!important}.about-page .about-capability__media{aspect-ratio:4/3}.about-page .about-experience,.about-page .about-story,.about-page .about-expertise,.about-page .about-origin{padding:70px 0!important}}
