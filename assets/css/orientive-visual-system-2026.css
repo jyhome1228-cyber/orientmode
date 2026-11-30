@@ -220,3 +220,64 @@ body.op-page .site-mobile-menu.open{top:var(--orv-header-height,72px)!important;
 .sdp .sdp-activities{grid-template-columns:1fr!important}
 .sol-page .sol-compare,.sdp .sdp-overview,.sdp .sdp-scope,.sdp .sdp-other{padding:65px 0!important}
 }
+
+/* PHASE 09 — Contact and Insights editorial system */
+.ux-page:has(#orientContactForm),.journal-page{background:#F5F3EF!important;color:#101F35!important;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif!important}
+.ux-page:has(#orientContactForm) .ux-wrap,.journal-page .journal-shell:not(.journal-article){width:min(1440px,91%)!important;max-width:1440px!important;margin-inline:auto!important}
+.ux-page:has(#orientContactForm) .ux-hero.contact-hero-photo{min-height:0!important;background-color:#101F35!important;background-image:linear-gradient(90deg,rgba(16,31,53,.94),rgba(16,31,53,.65)),url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261112-203705-d02-25-goal-c4c7f81c.webp")!important}
+.ux-page:has(#orientContactForm) .ux-hero .ux-wrap{padding:clamp(145px,15vw,220px) 0 clamp(75px,9vw,130px)!important}
+.ux-page:has(#orientContactForm) .ux-hero h1,.journal-page .journal-head h1{font-size:clamp(34px,3.4vw,50px)!important;font-weight:500!important;letter-spacing:-.04em!important;line-height:1.35!important}
+.ux-page:has(#orientContactForm) .ux-hero h1{text-shadow:none!important}
+.ux-page:has(#orientContactForm) .ux-label,.journal-page .journal-head__eyebrow,.journal-page .journal-card__meta,.journal-page .journal-article__category{font-size:12px!important;font-weight:500!important;letter-spacing:.04em!important;color:#A54C21!important}
+.ux-page:has(#orientContactForm) .ux-hero .ux-label{color:#F09A65!important}
+.ux-page:has(#orientContactForm) .ux-hero .ux-body{color:#DCE2EA!important}
+.ux-page:has(#orientContactForm) .ux-section{background:#F5F3EF!important;padding:clamp(70px,8vw,120px) 0!important}
+.ux-page:has(#orientContactForm) .ux-section.is-ice{background:#EEECE7!important}
+.ux-page:has(#orientContactForm) .ux-heading{font-size:clamp(30px,2.8vw,40px)!important;font-weight:500!important;line-height:1.36!important;letter-spacing:-.04em!important}
+.ux-page:has(#orientContactForm) .ux-body,.journal-page .journal-head__desc{font-size:16px!important;line-height:1.85!important;color:#515D6C!important}
+.ux-page:has(#orientContactForm) .ux-contact-split{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(35px,7vw,100px);border-top:1px solid #101F35;padding-top:26px}
+.ux-diagnosis{margin-top:40px;border-top:1px solid #101F35;padding-top:22px}
+.ux-diagnosis h3{font-size:23px;font-weight:500;letter-spacing:-.035em}
+.ux-diagnosis ol{list-style:none;counter-reset:diagnosis;margin:17px 0;padding:0}
+.ux-diagnosis li{counter-increment:diagnosis;display:flex;gap:18px;padding:13px 0;border-bottom:1px solid #D5D0C8;font-size:15px;line-height:1.6}
+.ux-diagnosis li:before{content:"0" counter(diagnosis);color:#A54C21;font-variant-numeric:tabular-nums}
+.ux-diagnosis p{font-size:13px;color:#515D6C;line-height:1.8}
+.ux-page:has(#orientContactForm) .ux-form{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+.ux-page:has(#orientContactForm) .ux-field label{font-size:14px!important;font-weight:500!important;color:#101F35!important}
+.ux-page:has(#orientContactForm) .ux-field input,.ux-page:has(#orientContactForm) .ux-field select,.ux-page:has(#orientContactForm) .ux-field textarea{background:#fff!important;border:1px solid #D5D0C8!important;color:#101F35!important;font-size:15px!important;border-radius:0!important;min-height:48px}
+.ux-page:has(#orientContactForm) .ux-form .ux-disclaimer{font-size:13px!important;color:#515D6C!important;margin:0 0 18px!important}
+.ux-page:has(#orientContactForm) .ux-form button{background:#DC763D!important;border:1px solid #DC763D!important;color:#101F35!important;font-size:15px!important;font-weight:500!important;border-radius:0!important;padding:15px 24px!important}
+.ux-page:has(#orientContactForm) .ux-contact-info{border-top:1px solid #101F35;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:24px}
+.ux-page:has(#orientContactForm) .ux-contact-info dt{color:#A54C21;font-size:12px}
+.ux-page:has(#orientContactForm) .ux-contact-info dd{color:#101F35;font-size:16px;overflow-wrap:anywhere}
+.journal-page .journal-head{border-top:1px solid #101F35;padding-top:24px;margin-bottom:38px!important}
+.journal-page .journal-toolbar{border-bottom:1px solid #D5D0C8}
+.journal-page .journal-filter{font-size:14px;font-weight:500;border-radius:0!important;color:#101F35;padding:10px 15px}
+.journal-page .journal-filter.is-active,.journal-page .journal-filter[aria-pressed=true]{background:#101F35!important;color:#fff!important;border-color:#101F35!important;box-shadow:inset 0 -2px #DC763D}
+.journal-page .journal-card{border-top:1px solid #101F35;padding-top:16px}
+.journal-page .journal-card__media img,.journal-page .journal-article__visual img,.journal-page .journal-related__grid img{filter:none!important;border-radius:0!important}
+.journal-page .journal-card h2.journal-card__title{font-size:clamp(20px,1.6vw,24px)!important;font-weight:500!important;color:#101F35!important;line-height:1.4!important}
+.journal-page .journal-card p.journal-card__desc{font-size:15px!important;color:#515D6C!important;line-height:1.8!important}
+.journal-page .journal-card a:hover .journal-card__title{color:#A54C21!important}
+.journal-page .journal-article{width:min(960px,91%)!important;max-width:960px!important}
+.journal-page .journal-article h1#articleTitle{font-size:clamp(32px,3.3vw,48px)!important;line-height:1.36!important;font-weight:500!important;color:#101F35!important}
+.journal-page .journal-article p.journal-article__lede{font-size:17px!important;color:#515D6C!important;line-height:1.85!important}
+.journal-page .journal-article__body section{border-color:#D5D0C8}
+.journal-page .journal-article__body h2{font-size:26px!important;font-weight:500!important;color:#101F35!important}
+.journal-page .journal-article__body p{font-size:16px!important;line-height:1.9!important;color:#515D6C!important}
+.journal-page .journal-back{border:0!important;border-bottom:1px solid #A54C21!important;border-radius:0!important;padding:8px 0!important;color:#A54C21!important}
+.journal-page .journal-related{border-color:#101F35}
+@media(max-width:900px){.ux-page:has(#orientContactForm) .ux-contact-split{grid-template-columns:1fr!important}}
+@media(max-width:760px){
+.ux-page:has(#orientContactForm) .ux-wrap,.journal-page .journal-shell{width:88%!important}
+.ux-page:has(#orientContactForm) .ux-hero h1,.journal-page .journal-head h1{font-size:34px!important}
+.ux-page:has(#orientContactForm) .ux-heading{font-size:28px!important}
+.ux-page:has(#orientContactForm) .ux-body,.journal-page .journal-head__desc{font-size:15px!important}
+.ux-page:has(#orientContactForm) .ux-section{padding:65px 0!important}
+.ux-page:has(#orientContactForm) .ux-contact-info{grid-template-columns:1fr}
+.ux-page:has(#orientContactForm) .ux-form button{width:100%}
+.journal-page .journal-card h2.journal-card__title{font-size:21px!important}
+.journal-page .journal-article h1#articleTitle{font-size:32px!important}
+.journal-page .journal-article__body h2{font-size:23px!important}
+.journal-page .journal-article__body p{font-size:15px!important}
+}
