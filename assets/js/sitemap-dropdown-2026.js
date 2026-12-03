@@ -1,4 +1,4 @@
-/* ORIENTIVE – shared site navigation; the renovation notice is preserved below. */
+/* ORIENTIVE – shared site navigation; release version. */
 (()=> {
 const src=document.currentScript || document.querySelector('script[src*="sitemap-dropdown-2026.js"]');
 const base=new URL('../../',src?.src || location.href);
@@ -41,7 +41,7 @@ if(desktop){
   const id='orv-drop-'+item.name.toLowerCase();
   return '<div class="orv-nav-group">'+a(item.name,item.url,' class="orv-nav-parent"'+selected)+
   '<button type="button" class="orv-nav-toggle" aria-label="'+item.name+' 하위 메뉴 열기" aria-expanded="false" aria-controls="'+id+'"><span class="orv-nav-chevron" aria-hidden="true"></span></button>'+drop(item)+'</div>';
- }).join('')+a('무료 호텔 진단','contact/',' class="'+(desktop.classList.contains('site-nav')?'site-cta':'cta')+'"'+(active==='contact'?' aria-current="page"':''));
+ }).join('')+a('무료 진단 신청','contact/',' class="'+(desktop.classList.contains('site-nav')?'site-cta':'cta')+'"'+(active==='contact'?' aria-current="page"':''));
  const setOpen=(group,on)=>{
   group.classList.toggle('is-open',on);
   const button=group.querySelector('.orv-nav-toggle');
@@ -64,7 +64,7 @@ if(mobile){
   const key='orv-accordion-'+item.name.toLowerCase();
   const content=item.groups?item.groups.map(g=>'<div class="orv-mobile-group"><p>'+g.name+'</p>'+g.items.map(x=>a(x.name,x.url)).join('')+'</div>').join(''):item.programs.map(p=>a(p.name+' <span>'+p.description+'</span>',p.url)).join('');
   return '<div class="orv-mobile-section"><button type="button" class="orv-mobile-parent" aria-controls="'+key+'" aria-expanded="false">'+item.name+'<span class="orv-mobile-chevron" aria-hidden="true"></span></button><div class="orv-mobile-subnav" id="'+key+'" hidden>'+a(item.name==='BUSINESS'?'사업 역량':'프로그램 안내',item.url,' class="orv-mobile-overview"')+content+'</div></div>';
- }).join('')+a('무료 호텔 진단','contact/',' class="orv-mobile-parent orv-mobile-contact"')+a('INSIGHTS','insights/',' class="orv-mobile-insights"');
+ }).join('')+a('무료 진단 신청','contact/',' class="orv-mobile-parent orv-mobile-contact"')+a('INSIGHTS','insights/',' class="orv-mobile-insights"');
  mobile.querySelectorAll('.orv-mobile-section>button').forEach(button=>button.addEventListener('click',()=>{
   const next=button.getAttribute('aria-expanded')!=='true';
   mobile.querySelectorAll('.orv-mobile-section>button').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true});
@@ -78,18 +78,5 @@ if(mobile){
   document.querySelector('.site-menu-toggle, .mobile-toggle')?.setAttribute('aria-expanded','false');
  }));
 }
-const logo=document.querySelector('.orv-opening'); // On homepage, show notice after intro.
-let shown=false;let skipNotice=false;
-try{skipNotice=sessionStorage.getItem('orvRenovationNoticeSeenV2')==='1'}catch(e){}
-if(skipNotice)return;
-const overlay=document.createElement('div');overlay.id='orvRenovationNotice';overlay.className='orv-renovation-overlay';overlay.hidden=true;
-overlay.innerHTML='<section class="orv-renovation-dialog" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="orv-renovation-title" aria-describedby="orv-renovation-desc"><h2 id="orv-renovation-title">홈페이지 개편 중입니다.</h2><p class="orv-renovation-copy" id="orv-renovation-desc">일부 콘텐츠를 정비하고 있습니다.</p><button class="orv-renovation-continue" type="button">확인</button></section>';
-document.body.append(overlay);
-let previousFocus;
-const close=()=>{overlay.classList.remove('is-visible');document.body.style.overflow='';try{sessionStorage.setItem('orvRenovationNoticeSeenV2','1')}catch(e){}setTimeout(()=>{overlay.hidden=true;previousFocus?.focus?.()},250)};
-overlay.querySelector('button').addEventListener('click',close);
-document.addEventListener('keydown',e=>{if(!overlay.hidden&&e.key==='Escape')close();});
-function show(){if(shown)return;shown=true;previousFocus=document.activeElement;overlay.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>overlay.classList.add('is-visible'));overlay.querySelector('.orv-renovation-dialog').focus({preventScroll:true});}
-if(!logo||logo.classList.contains('is-finished')){setTimeout(show,450)}
-else{const observer=new MutationObserver(()=>{if(logo.classList.contains('is-finished')){observer.disconnect();setTimeout(show,350)}});observer.observe(logo,{attributes:true,attributeFilter:['class']});setTimeout(()=>{observer.disconnect();show()},7500)}
+
 })();
