@@ -572,3 +572,13 @@ body .site-footer.footer .sf-business dd{overflow-wrap:anywhere!important}
  body main :is(input,textarea,select){max-width:100%;min-width:0}
 }
 @media(max-width:360px){:root{--orv-gutter:16px}body .site-footer.footer .sf-business>div{grid-template-columns:68px minmax(0,1fr)!important}}
+
+/* V2.16 — visual QA: navigation and natural Korean line breaks */
+body .site-header .site-nav .orv-nav-dropdown a,body .site-header .site-nav .orv-nav-dropdown a:hover,body .site-header .site-nav .orv-nav-dropdown a:focus-visible{text-decoration:none!important;text-decoration-line:none!important;border-bottom:0!important;box-shadow:none!important}
+body .site-header .site-nav .orv-nav-dropdown a::before,body .site-header .site-nav .orv-nav-dropdown a::after{content:none!important;display:none!important}
+body .site-header .site-nav .orv-mega-column a{font-size:13px!important;font-weight:450!important;line-height:1.6!important;padding:8px 0!important}
+body .site-header .site-nav .orv-mega-column h3{font-size:13px!important;font-weight:550!important}
+body .site-header .site-nav .orv-nav-dropdown--business{padding:20px 24px!important;width:min(620px,calc(100vw - 48px))!important}
+body main :is(h1,h2,h3){word-break:keep-all!important;overflow-wrap:break-word;text-wrap:wrap!important}
+body main :is(p,li,dd,figcaption){word-break:keep-all!important;overflow-wrap:break-word;line-break:strict}
+body main :is(.pf-heading,.pfp-head,.pfp-project__heading,.op-section__head,.sdp-sectionhead){align-items:start!important}
