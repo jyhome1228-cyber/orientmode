@@ -582,3 +582,39 @@ body .site-header .site-nav .orv-nav-dropdown--business{padding:20px 24px!import
 body main :is(h1,h2,h3){word-break:keep-all!important;overflow-wrap:break-word;text-wrap:wrap!important}
 body main :is(p,li,dd,figcaption){word-break:keep-all!important;overflow-wrap:break-word;line-break:strict}
 body main :is(.pf-heading,.pfp-head,.pfp-project__heading,.op-section__head,.sdp-sectionhead){align-items:start!important}
+
+
+/* V3.01 — explicit surface contrast; preserve chart fills and intentional inverse buttons */
+:root{--orv-light-text:#101F35;--orv-light-copy:#45515E;--orv-light-muted:#596575;--orv-light-accent:#A54C21;--orv-dark-text:#FFFFFF;--orv-dark-copy:#DCE2EA;--orv-dark-accent:#F09A65}
+body main#content :is(.v205-section:not(.v205-close),.v206-section:not(.v206-close),.v208-section:not(.v208-close),.v209-section,.v207-prepare,.pf-section,.pfp-project,.pfp-section,.v212-intro){color:var(--orv-light-text)!important}
+body main#content :is(.v205-section:not(.v205-close),.v206-section:not(.v206-close),.v208-section:not(.v208-close),.v209-section,.v207-prepare,.pf-section,.pfp-project,.pfp-section,.v212-intro) :is(h2,h3){color:var(--orv-light-text)!important}
+body main#content :is(.v205-section:not(.v205-close),.v206-section:not(.v206-close),.v208-section:not(.v208-close),.v209-section,.v207-prepare,.pf-section,.pfp-project,.pfp-section,.v212-intro) p{color:var(--orv-light-copy)!important}
+body main#content.orv-v210 .pf-revenue :is(h2,h3,strong,summary){color:#101F35!important}
+body main#content.orv-v210 .pf-revenue :is(p,span,small,td){color:#45515E!important}
+body main#content.orv-v211 .pfp-project--taean :is(h2,h3,strong){color:#101F35!important}
+body main#content.orv-v211 .pfp-project--taean :is(p,span,small,li,figcaption){color:#45515E!important}
+body main#content.orv-v207 .op-hero{color:#101F35!important}
+body main#content.orv-v207 .op-hero h1{color:#101F35!important}
+body main#content.orv-v207 .op-hero__lead{color:#45515E!important}
+body main#content.orv-v207 .op-hero__category{color:#A54C21!important}
+body main#content.orv-v207 .op-section :is(.op-section__lead,.op-service__body,.op-models__options p,.op-models__options span,.op-project__body,.op-project__meta){color:#45515E!important}
+body main#content.orv-v207 .op-section :is(.op-fin-visual__layers i,.op-member-visual__grid i,.op-brand-example__tiles b){background:#20344D!important;color:#fff!important}
+body main#content.orv-v207 .op-section :is(.op-fin-visual__layers i,.op-member-visual__grid i,.op-brand-example__tiles b):nth-child(2){background:#DC763D!important;color:#101F35!important}
+body main#content.orv-v209 .sdp-headside :is(strong,h3),body main#content.orv-v209 .sdp-price__main strong{color:#101F35!important}
+body main#content.orv-v209 :is(.sdp-headside p,.sdp-price__unit,.sdp-price__tax,.sdp-release-cycle,.sdp-f03-note){color:#45515E!important}
+body main#content.orv-v212 :is(.ux-diagnosis li,.ux-contact-info dt,.ux-field small,#inqStatus){color:#45515E!important}
+body main#content.journal-page .journal-filter:not(.is-active):not([aria-pressed="true"]){background:#fff!important;color:#101F35!important;border-color:#B7C0CA!important}
+body main#content.journal-page .journal-filter:is(.is-active,[aria-pressed="true"]){background:#101F35!important;color:#fff!important;border-color:#101F35!important}
+body main#content :is(.v205-close,.v206-close,.v208-close,.sdp-close,.pf-closing,.pfp-close,.op-closing) :is(h2,h3){color:#fff!important}
+body main#content :is(.v205-close,.v206-close,.v208-close,.sdp-close,.pf-closing,.pfp-close,.op-closing) :is(p,.op-closing__note){color:#DCE2EA!important}
+body main#main .orv-cases :is(h2,h3){color:#fff!important}
+body main#main .orv-cases :is(.orv-copy,.orv-case__note,.orv-case__meta){color:#DCE2EA!important}
+body main#main .orv-network-record{background:#101F35!important;color:#fff!important}
+body main#main .orv-network-record :is(p,small){color:#DCE2EA!important}
+body main#main .orv-network-record strong{color:#F09A65!important}
+body main#main .orv-final h2{color:#fff!important}
+body main#main .orv-final p{color:#DCE2EA!important}
+body .site-mobile-menu.overlaymenu .orv-mobile-insights{color:#45515E!important}
+body .site-footer.footer .sf-business dt{color:#BCC5D1!important}
+body .site-footer.footer .sf-cta-button{background:#DC763D!important;color:#101F35!important}
+body .site-footer.footer .sf-cta-button:hover{background:#F09A65!important;color:#101F35!important}
