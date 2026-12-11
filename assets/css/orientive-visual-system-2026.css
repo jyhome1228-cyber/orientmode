@@ -636,3 +636,20 @@ body .site-header .site-nav :is(.orv-nav-direct,.orv-nav-parent){font-size:13px!
 body .site-footer.footer .sf-cta h2{font-size:var(--orv-type-h2)!important;font-weight:500!important;line-height:1.45!important}
 @media(max-width:760px){:root{--orv-type-h1:25px;--orv-type-h2:22px;--orv-type-h3:18px;--orv-type-body:15px;--orv-type-number:28px}body main:is(#main,#content):is(#main,#content) .journal-card__title{font-size:18px!important}}
 @media(max-width:360px){:root{--orv-type-h1:23px;--orv-type-h2:21px;--orv-type-number:26px}}
+
+
+/* V3.03 — natural Korean line breaks; no forced desktop/mobile line lengths */
+body main:is(#main,#content):is(#main,#content) :is(h1,h2,h3){
+ white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word!important;
+ line-break:strict;text-wrap:wrap!important;hyphens:none!important;
+}
+body main:is(#main,#content):is(#main,#content) :is(p,li,dd,figcaption){
+ white-space:normal;word-break:keep-all!important;overflow-wrap:break-word!important;
+ line-break:strict;hyphens:none;
+}
+@supports (text-wrap:pretty){
+ body main:is(#main,#content):is(#main,#content) :is(p,.op-service__body,.sdp-activity__body,.orv-copy){text-wrap:pretty}
+}
+body main:is(#main,#content):is(#main,#content) :is(.orv-editorial-hero__heading,.orv-editorial-hero__detail,.op-hero__content,.pf-heading>*,.pfp-project__heading>*,.sdp-sectionhead>*,.v205-intro-head>*,.v206-split>*,.v208-split>*,.v211-intro>*){min-width:0}
+body main:is(#main,#content):is(#main,#content) :is(.orv-program-card__price strong,.v208-amount strong,.sdp-price__main strong,.pf-summary strong,.pfp-facts strong){word-break:normal;overflow-wrap:normal}
+body main:is(#main,#content):is(#main,#content) :is(.ux-contact-info dd,.sf-business dd){overflow-wrap:anywhere!important}
