@@ -47,14 +47,23 @@ if(desktop){
   const button=group.querySelector('.orv-nav-toggle');
   if(button){button.setAttribute('aria-expanded',String(on));button.setAttribute('aria-label',button.getAttribute('aria-controls')==='orv-drop-business'?'BUSINESS 하위 메뉴 '+(on?'닫기':'열기'):'SOLUTIONS 하위 메뉴 '+(on?'닫기':'열기'));}
  };
- desktop.querySelectorAll('.orv-nav-group').forEach(group=>{
-  group.addEventListener('mouseenter',()=>setOpen(group,true));
-  group.addEventListener('mouseleave',()=>setOpen(group,false));
-  group.addEventListener('focusin',()=>setOpen(group,true));
-  group.addEventListener('focusout',(e)=>{if(!group.contains(e.relatedTarget))setOpen(group,false)});
-  group.querySelector('.orv-nav-toggle')?.addEventListener('click',()=>setOpen(group,!group.classList.contains('is-open')));
-  group.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setOpen(group,false);group.querySelector('.orv-nav-parent')?.focus();}});
+ const groups=[...desktop.querySelectorAll('.orv-nav-group')];
+ const hoverMedia=matchMedia('(hover:hover) and (pointer:fine)');
+ const openOnly=group=>{groups.forEach(g=>setOpen(g,g===group));};
+ groups.forEach(group=>{
+  const toggle=group.querySelector('.orv-nav-toggle');
+  const dropdown=group.querySelector('.orv-nav-dropdown');
+  let timer=0;
+  const cancelClose=()=>{clearTimeout(timer);timer=0};
+  group.addEventListener('mouseenter',()=>{if(hoverMedia.matches){cancelClose();openOnly(group)}});
+  group.addEventListener('mouseleave',()=>{if(hoverMedia.matches){cancelClose();timer=setTimeout(()=>{if(!group.contains(document.activeElement))setOpen(group,false)},140)}});
+  group.addEventListener('focusout',e=>{if(!group.contains(e.relatedTarget)){cancelClose();setOpen(group,false)}});
+  toggle?.addEventListener('click',()=>{cancelClose();if(group.classList.contains('is-open'))setOpen(group,false);else openOnly(group)});
+  toggle?.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();openOnly(group);dropdown?.querySelector('a')?.focus()}});
+  group.addEventListener('keydown',e=>{if(e.key==='Escape'&&group.classList.contains('is-open')){e.preventDefault();cancelClose();setOpen(group,false);toggle?.focus()}});
  });
+ hoverMedia.addEventListener?.('change',()=>groups.forEach(g=>setOpen(g,false)));
+
  document.addEventListener('pointerdown',e=>{desktop.querySelectorAll('.orv-nav-group.is-open').forEach(g=>{if(!g.contains(e.target))setOpen(g,false)})});
 }
 const mobile=document.querySelector('.site-mobile-menu, .mobile-nav');
@@ -71,6 +80,7 @@ if(mobile){
   button.setAttribute('aria-expanded',String(next));button.nextElementSibling.hidden=!next;
  }));
  mobile.setAttribute('aria-hidden',mobile.classList.contains('open')?'false':'true');
+ mobile.querySelectorAll('a').forEach(link=>{if(new URL(link.href,location.href).pathname===location.pathname)link.setAttribute('aria-current','page')});
  const mobileToggle=document.querySelector('.site-menu-toggle, .mobile-toggle');
  mobileToggle?.addEventListener('click',()=>requestAnimationFrame(()=>mobile.setAttribute('aria-hidden',mobile.classList.contains('open')?'false':'true')));
  mobile.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
