@@ -81,6 +81,37 @@ body:has(.orv-editorial-hero) .orv-editorial-hero h1{font-family:Pretendard,sans
 @media(max-width:900px){.orv-editorial-hero__panel{grid-template-columns:1fr;gap:22px;padding-bottom:36px;}.orv-editorial-hero__detail p{max-width:650px;}}
 @media(max-width:760px){body:has(.orv-editorial-hero) main>.orv-editorial-hero{padding-top:68px!important;}.orv-editorial-hero__photo{height:clamp(250px,44vh,390px);}.orv-editorial-hero__photo figcaption{right:20px;bottom:38px;font-size:10px;}.orv-editorial-hero__panel{width:calc(100% - 40px);margin-top:-22px;padding:24px 0 32px;}.orv-editorial-hero__heading,.orv-editorial-hero__detail{padding-inline:4px;}.orv-editorial-hero__category{font-size:12px!important;margin-bottom:12px!important;}body:has(.orv-editorial-hero) .orv-editorial-hero h1{font-size:clamp(26px,6.7vw,36px)!important;}.orv-editorial-hero h1 br{display:none;}.orv-editorial-hero__detail p{font-size:15px!important;}.orv-editorial-hero__actions a{flex:1;padding:11px 8px;font-size:13px;}}
 </style>
+<style id="orv-v204-home">
+body:has(.orv-editorial-hero){background:#fff!important}
+body:has(.orv-editorial-hero) main>.orv-section{height:auto!important;min-height:0!important;max-height:none!important;padding:clamp(64px,7vw,110px) 0!important;overflow:visible!important;display:block!important}
+body:has(.orv-editorial-hero) main>.orv-section>.orv-wrap{width:min(1440px,calc(100% - 2 * var(--orv-gutter,48px)))!important;max-width:1440px!important}
+body:has(.orv-editorial-hero) :is(.orv-intro,.orv-home-proof,.orv-solutions--premium,.orv-process,.orv-home-network){background:#fff!important}
+body:has(.orv-editorial-hero) .orv-v2-problems{background:#F5F5F5!important}
+body:has(.orv-editorial-hero) :is(.orv-top,.orv-home-proof__head){border-top:0!important;padding-top:0!important}
+body:has(.orv-editorial-hero) .orv-title{font-size:clamp(28px,2.65vw,39px)!important;line-height:1.35!important;letter-spacing:-.035em!important;font-weight:550!important;margin:0 0 20px!important}
+body:has(.orv-editorial-hero) .orv-copy{font-size:16px!important;line-height:1.75!important;color:#45515E!important}
+body:has(.orv-editorial-hero) .orv-cases .orv-copy{color:#DCE2EA!important}
+.orv-v2-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+.orv-v2-list{border-top:1px solid #DDE1E5}
+.orv-v2-list article{padding:20px 0;border-bottom:1px solid #DDE1E5}
+.orv-v2-list h3,.orv-v2-capabilities h3{font-size:21px!important;line-height:1.4;font-weight:600;margin:0 0 8px!important;color:#101F35}
+.orv-v2-list p,.orv-v2-capabilities p{font-size:15px;line-height:1.7;color:#45515E;margin:0}
+.orv-v2-head{margin-bottom:38px}
+.orv-v2-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:1px solid #DDE1E5}
+.orv-v2-capabilities a{position:relative;display:block;padding:28px 36px 28px 0;border-bottom:1px solid #DDE1E5}
+.orv-v2-capabilities a span{position:absolute;right:4px;top:28px;font-size:25px;color:#101F35}
+.orv-v2-capabilities a:hover h3,.orv-v2-textlink:hover{color:#A54C21}
+.orv-v2-textlink{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:4px;font-size:14px;font-weight:600;color:#101F35}
+.orv-v2-note{font-size:13px;line-height:1.65;color:#45515E;margin:20px 0 0}
+body:has(.orv-editorial-hero) .orv-intro__grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;gap:clamp(28px,5vw,72px)!important}
+body:has(.orv-editorial-hero) .orv-intro__image{height:auto!important;aspect-ratio:5/4}
+body:has(.orv-editorial-hero) .orv-intro__image img{width:100%;height:100%;object-fit:cover}
+body:has(.orv-editorial-hero) .orv-program-card{min-height:0!important}
+body:has(.orv-editorial-hero) .orv-process__sticky{position:static!important}
+body:has(.orv-editorial-hero) .orv-motion-reveal{opacity:1!important;transform:none!important;transition:none!important}
+body:has(.orv-editorial-hero) .orv-final{min-height:0!important;height:auto!important;padding:80px 0!important}
+@media(max-width:760px){body:has(.orv-editorial-hero) main>.orv-section{padding:56px 0!important}.orv-v2-split,.orv-v2-capabilities,body:has(.orv-editorial-hero) .orv-intro__grid{grid-template-columns:1fr!important;gap:24px!important}.orv-v2-capabilities{gap:0!important}.orv-v2-capabilities a{padding-block:22px}.orv-v2-list h3,.orv-v2-capabilities h3{font-size:19px!important}.orv-v2-head{margin-bottom:24px}.orv-v2-list p,.orv-v2-capabilities p{font-size:15px}.orv-v2-capabilities a span{top:22px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -115,43 +146,23 @@ body:has(.orv-editorial-hero) .orv-editorial-hero h1{font-family:Pretendard,sans
     </div>
   </div>
 </section>
-<section class="orv-section orv-home-proof" id="experience" aria-labelledby="orv-proof-title">
- <div class="orv-wrap">
-  <div class="orv-home-proof__head"><div><p class="orv-kicker">ORIENT GROUP EXPERIENCE</p><h2 class="orv-title" id="orv-proof-title">객실 한 개에서 시작한,<br>숙박사업의 실제 기록.</h2></div><p class="orv-copy">오리엔티브의 기반에는 오리엔트그룹이 직접 숙박시설을 인수하고 운영하며 쌓아온 경험이 있습니다. 작은 객실의 운영에서 리조트와 숙박자산으로 사업을 확장해 온 이력을 소개합니다.</p></div>
-  <div class="orv-home-proof__grid">
-   <article><p class="orv-home-proof__year">2006</p><h3>경포콘도 객실 운영</h3><p>강릉 경포콘도 객실 한 개의 인수에서 출발했습니다. 객실을 관리하고 판매하며 숙박사업의 현장을 직접 경험했습니다.</p><span>사업 출발 시점</span></article>
-   <article><p class="orv-home-proof__year">167<small>실</small></p><h3>평창 오리엔트리조트</h3><p>2011년 평창 리조트 인수 이후 객실 관리와 고객 서비스, 회원제 숙박사업을 함께 다루며 운영 범위를 넓혔습니다.</p><span>2011년 인수 이력 기준</span></article>
-   <article><p class="orv-home-proof__year">17<small>개월</small></p><h3>태안 숙박사업 운영 기록</h3><p>태안 오션더힐의 2025년 5월부터 2026년 9월까지 월별 매출 기록을 확보했습니다. 운영 성과는 기간과 집계 조건을 명시해 소개합니다.</p><span>2025.05~2026.09 · 2025년 5월 부분 집계 포함</span></article>
-  </div>
-  <div class="orv-home-proof__bottom"><p>위 이력은 오리엔트그룹의 사업 경험으로, 오리엔티브가 수행한 외부 고객사 실적과 구분됩니다.</p><a class="orv-link" href="./performance/">사업 기록 자세히 보기</a></div>
- </div>
-</section>
+<section class="orv-section orv-v2-problems" id="challenges"><div class="orv-wrap orv-v2-split"><div><h2 class="orv-title">숙박시설을 운영하며<br>이런 고민을 하고 계신가요?</h2><p class="orv-copy">객실 판매와 운영은 분리된 문제가 아닙니다. 시설별 상황에 맞춰 개선이 필요한 영역부터 파악합니다.</p></div><div class="orv-v2-list"><article><h3>온라인 노출과 예약 전환</h3><p>시설의 장점이 검색 결과와 예약 페이지에서 충분히 전달되지 않는 경우</p></article><article><h3>객실 판매와 수익성</h3><p>비수기와 평일의 객실 판매, 요금 설정 및 판매 수수료 관리가 어려운 경우</p></article><article><h3>신규 고객과 재방문</h3><p>기존 예약채널 외의 고객 접점과 숙박상품 판매 기회가 필요한 경우</p></article><article><h3>운영 및 사업 확장</h3><p>시설 관리, 운영 비용, 공간 개선과 새로운 수익원에 대한 검토가 필요한 경우</p></article></div></div></section>
 <section class="orv-section orv-intro" id="about">
  <div class="orv-wrap orv-intro__grid">
-  <div class="orv-intro__image"><img loading="lazy" src="./assets/images/operations/taean-coast.jpg" alt="태안 오션더힐 해안 숙박시설의 공간 전경"></div>
+  <div class="orv-intro__image"><img loading="lazy" src="./assets/images/operations/taean-dusk.jpg" alt="태안 오션더힐 숙박시설 전경"></div>
   <div>
-   <p class="orv-kicker">ABOUT ORIENTIVE</p>
+   
    <h2 class="orv-title">숙박시설의 운영부터<br>매출과 마케팅까지.</h2>
-   <p class="orv-copy">오리엔티브는 오리엔트그룹의 직접 운영과 회원제 숙박사업 경험을 바탕으로 시작한 성장지원 서비스 브랜드입니다. 객실 운영과 판매, 고객 서비스, 시설의 사업성을 함께 살펴 숙소마다 필요한 개선 방향을 찾습니다.</p>
+   <p class="orv-copy">오리엔티브는 오리엔트그룹의 직접 운영과 회원제 숙박사업 경험을 기반으로 출범한 숙박사업 전문 서비스입니다. 객실 판매, 고객 서비스, 시설 운영과 사업성을 종합적으로 분석하고 시설에 적합한 개선 전략을 수립합니다.</p>
    <p class="orv-intro__detail">객실이 팔리는 방식과 현장에서 발생하는 비용, 고객이 머문 뒤 남기는 경험은 서로 연결되어 있습니다. 오리엔티브는 그 관계를 실제 사업의 관점에서 검토합니다.</p>
    <a class="orv-link" href="./about/">브랜드 소개</a>
-  </div>
- </div>
-</section>
-<section class="orv-section orv-expertise" id="expertise">
- <div class="orv-wrap">
-  <div class="orv-expertise__head"><div><p class="orv-kicker">OUR APPROACH</p><h2 class="orv-title">숙소의 경쟁력을 높이는<br>세 가지 접근 방식.</h2></div><p class="orv-copy">예약, 판매, 브랜드, 운영 관리까지. 서로 연결된 과제를 종합적으로 검토하고 숙박시설에 필요한 변화를 설계합니다.</p></div>
-  <div class="orv-steps">
-   <article><span class="num">ANALYZE</span><div class="orv-step__image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261112-203457-1-10c6a2c8.webp" alt="숙소 운영 현황 분석을 위한 업무 환경" loading="lazy" decoding="async"></div><h3>현황 진단</h3><p>시설 특성과 운영 현황을 파악하고 우선적으로 살펴야 할 문제를 정리합니다.</p></article>
-   <article><span class="num">OPTIMIZE</span><div class="orv-step__image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261112-203457-2-0546c370.webp" alt="숙소 개선 계획과 공간 소재 검토" loading="lazy" decoding="async"></div><h3>개선 설계</h3><p>판매 방식, 브랜드 전달, 운영 관리 등 필요한 개선 방향을 구체화합니다.</p></article>
-   <article><span class="num">MANAGE</span><div class="orv-step__image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261112-203458-3-2f4044da.webp" alt="체계적인 숙박시설 운영 현장" loading="lazy" decoding="async"></div><h3>실행과 점검</h3><p>협의된 업무 범위에 따라 개선 활동을 진행하고 그 과정을 지속적으로 살펴봅니다.</p></article>
   </div>
  </div>
 </section>
 <section class="orv-section orv-solutions orv-solutions--premium" id="solutions" aria-labelledby="orv-solutions-title">
  <div class="orv-wrap">
   <div class="orv-top orv-solutions__intro">
-   <div><p class="orv-kicker">OUR SOLUTIONS</p><h2 class="orv-title" id="orv-solutions-title">숙소의 운영 과제에 맞춘<br>세 가지 성장지원 프로그램.</h2></div>
+   <div><h2 class="orv-title" id="orv-solutions-title">숙박시설에 필요한<br>세 가지 성장지원 프로그램.</h2></div>
    <p class="orv-copy">온라인 노출 개선, 객실 판매 전략, 신규 고객 확보까지. 필요한 업무 범위에 따라 프로그램을 선택할 수 있습니다.</p>
   </div>
   <div class="orv-program-grid" aria-label="숙박사업 성장지원 프로그램">
@@ -160,28 +171,40 @@ body:has(.orv-editorial-hero) .orv-editorial-hero h1{font-family:Pretendard,sans
     <h3>우리 숙소를<br>더 잘 알리고 싶다면</h3>
     <p class="orv-program-card__description">네이버·SNS·예약채널에서 우리 숙소가 어떻게 보이는지 진단합니다. 고객이 선택할 이유를 발견하고, 홍보 콘텐츠와 후기 운영의 개선 방향을 정리합니다.</p>
     <ul class="orv-program-card__features"><li>네이버 플레이스·SNS·OTA 노출 진단</li><li>대표 이미지·검색 문구·후기 개선</li><li>경쟁 숙소 비교 및 실행 우선순위</li></ul>
-    <div class="orv-program-card__bottom"><p class="orv-program-card__price"><span>월</span><strong>100</strong><span>만 원</span></p><p class="orv-program-card__tax">VAT 별도</p><a class="orv-program-card__action" href="./solutions/basic/" aria-label="BASIC 온라인 환경 진단 자세히 보기">프로그램 자세히 보기</a></div>
+    <div class="orv-program-card__bottom"><p class="orv-program-card__price"><span>월</span><strong>100</strong><span>만 원</span></p><p class="orv-program-card__tax">VAT 별도 · 기본 월 1회</p><a class="orv-program-card__action" href="./solutions/basic/" aria-label="BASIC 온라인 환경 진단 자세히 보기">프로그램 자세히 보기</a></div>
    </article>
    <article class="orv-program-card">
     <div class="orv-program-card__top"><span class="orv-program-card__code">GROWTH</span><span class="orv-program-card__type">판매 구조 개선</span></div>
     <h3>예약과 매출을<br>개선하고 싶다면</h3>
-    <p class="orv-program-card__description">객실별 판매 현황과 가격 운영을 분석합니다. 요일·시즌별 수요에 맞춰 예약채널과 상품 구성을 개선하고, 실제 매출에 도움이 되는 전략을 검토합니다.</p>
+    <p class="orv-program-card__description">객실별 판매 현황과 가격 운영을 분석합니다. 요일·시즌별 수요에 맞춰 예약채널과 상품 구성을 개선하고, 판매 데이터에 기반한 매출 개선 전략을 수립합니다.</p>
     <ul class="orv-program-card__features"><li>객실별 가격·판매 현황 분석</li><li>예약채널 구성 및 전환 개선</li><li>시즌 패키지·비수기 판매 전략</li></ul>
-    <div class="orv-program-card__bottom"><p class="orv-program-card__price"><span>월</span><strong>150</strong><span>만 원</span></p><p class="orv-program-card__tax">VAT 별도</p><a class="orv-program-card__action" href="./solutions/middle/" aria-label="GROWTH 판매 구조 개선 자세히 보기">프로그램 자세히 보기</a></div>
+    <div class="orv-program-card__bottom"><p class="orv-program-card__price"><span>월</span><strong>150</strong><span>만 원</span></p><p class="orv-program-card__tax">VAT 별도 · 기본 월 1회</p><a class="orv-program-card__action" href="./solutions/middle/" aria-label="GROWTH 판매 구조 개선 자세히 보기">프로그램 자세히 보기</a></div>
    </article>
    <article class="orv-program-card">
     <div class="orv-program-card__top"><span class="orv-program-card__code">PREMIUM</span><span class="orv-program-card__type">고객 접점 확대</span></div>
     <h3>새로운 고객을<br>확보하고 싶다면</h3>
     <p class="orv-program-card__description">회원 네트워크와 숙박상품을 연결해 새로운 방문 기회를 모색합니다. 체험·특별가 캠페인과 실제 투숙객의 후기, 재방문 흐름까지 함께 설계합니다.</p>
     <ul class="orv-program-card__features"><li>회원 기반 고객 접점·상품 연계</li><li>체험 숙박·시즌별 방문 캠페인</li><li>후기 확보·재방문 전략 검토</li></ul>
-    <div class="orv-program-card__bottom"><p class="orv-program-card__price"><span>월</span><strong>250</strong><span>만 원</span></p><p class="orv-program-card__tax">VAT 별도</p><a class="orv-program-card__action" href="./solutions/premium/" aria-label="PREMIUM 고객 접점 확대 자세히 보기">프로그램 자세히 보기</a></div>
+    <div class="orv-program-card__bottom"><p class="orv-program-card__price"><span>월</span><strong>250</strong><span>만 원</span></p><p class="orv-program-card__tax">VAT 별도 · 기본 월 1회</p><a class="orv-program-card__action" href="./solutions/premium/" aria-label="PREMIUM 고객 접점 확대 자세히 보기">프로그램 자세히 보기</a></div>
    </article>
   </div>
  </div>
 </section>
+<section class="orv-section orv-v2-business" id="business-capabilities"><div class="orv-wrap"><div class="orv-v2-split orv-v2-head"><h2 class="orv-title">숙박사업을 위한<br>여섯 가지 전문 역량.</h2><div><p class="orv-copy">오리엔트그룹의 운영 및 사업개발 경험을 바탕으로 시설의 운영, 판매, 자산과 사업 확장을 함께 검토합니다.</p><a class="orv-v2-textlink" href="./business/">전체 사업 역량 보기</a></div></div><div class="orv-v2-capabilities"><a href="./business/hotel-operations/"><h3>호텔 운영·위탁관리</h3><p>객실·시설 관리, 고객 서비스, 인력 및 고정비 구조 개선</p><span aria-hidden="true">›</span></a><a href="./business/hotel-sales-marketing/"><h3>호텔 매출·마케팅</h3><p>객실 가격, 예약채널, 시즌별 판매 전략과 고객 유입</p><span aria-hidden="true">›</span></a><a href="./business/hospitality-development/"><h3>숙박자산 개발·공간개선</h3><p>리모델링, 공간 재구성, 숙박시설 개발 및 사업성 검토</p><span aria-hidden="true">›</span></a><a href="./business/real-estate-investment/"><h3>부동산·금융·투자</h3><p>숙박자산 인수, 금융 연계, 지분참여 및 공동사업 검토</p><span aria-hidden="true">›</span></a><a href="./business/membership-partnerships/"><h3>멤버십·제휴 네트워크</h3><p>회원 전용 상품, 제휴 판매 및 고객 접점 확대</p><span aria-hidden="true">›</span></a><a href="./business/brand-complex-development/"><h3>브랜드·복합사업 개발</h3><p>브랜드 구축, F&B, 부대시설 및 신규 수익모델 검토</p><span aria-hidden="true">›</span></a></div><p class="orv-v2-note">위탁운영, 투자·개발 및 회원망 연계는 시설 조건과 계약 범위에 따라 별도 협의합니다.</p></div></section>
+<section class="orv-section orv-home-proof" id="experience" aria-labelledby="orv-proof-title">
+ <div class="orv-wrap">
+  <div class="orv-home-proof__head"><div><h2 class="orv-title" id="orv-proof-title">객실 한 개에서 시작한,<br>숙박사업의 실제 기록.</h2></div><p class="orv-copy">오리엔티브의 기반에는 오리엔트그룹이 직접 숙박시설을 인수하고 운영하며 쌓아온 경험이 있습니다. 작은 객실의 운영에서 리조트와 숙박자산으로 사업을 확장해 온 이력을 소개합니다.</p></div>
+  <div class="orv-home-proof__grid">
+   <article><p class="orv-home-proof__year">2006</p><h3>경포콘도 객실 운영</h3><p>강릉 경포콘도 객실 한 개의 인수에서 출발했습니다. 객실을 관리하고 판매하며 숙박사업의 현장을 직접 경험했습니다.</p><span>사업 출발 시점</span></article>
+   <article><p class="orv-home-proof__year">167<small>실</small></p><h3>평창 오리엔트리조트</h3><p>2011년 평창 리조트 인수 이후 객실 관리와 고객 서비스, 회원제 숙박사업을 함께 다루며 운영 범위를 넓혔습니다.</p><span>2011년 인수 이력 기준</span></article>
+   <article><p class="orv-home-proof__year">약 12<small>억 원</small></p><h3>태안 오션더힐 누적매출</h3><p>2025년 5월부터 2026년 9월까지 17개월간 기록된 실제 숙박사업 매출입니다.</p><span>2025.05~2026.09 · 2025년 5월 부분 집계 포함</span></article>
+  </div>
+  <div class="orv-home-proof__bottom"><p>위 이력은 오리엔트그룹의 사업 경험으로, 오리엔티브가 수행한 외부 고객사 실적과 구분됩니다.</p><a class="orv-link" href="./performance/">사업 기록 자세히 보기</a></div>
+ </div>
+</section>
 <section class="orv-section orv-cases" id="cases">
  <div class="orv-wrap">
-  <div class="orv-top"><div><p class="orv-kicker">OPERATING EXPERIENCE</p><h2 class="orv-title">직접 운영하며 쌓아온<br>숙박사업의 경험.</h2></div><p class="orv-copy">오리엔트그룹이 인수하고 운영해 온 숙박시설을 통해 객실 운영과 판매, 공간의 변화가 어떻게 연결되는지 소개합니다.</p></div>
+  <div class="orv-top"><div><h2 class="orv-title">직접 운영하며 쌓아온<br>숙박사업의 경험.</h2></div><p class="orv-copy">오리엔트그룹이 인수하고 운영해 온 숙박시설을 통해 객실 운영과 판매, 공간의 변화가 어떻게 연결되는지 소개합니다.</p></div>
   <div class="orv-casegrid">
    <a class="orv-case" href="./portfolio/#pyeongchang"><div class="orv-case__image"><img loading="lazy" src="./assets/images/operations/pyeongchang-catalog.jpg" alt="평창 오리엔트리조트 라운지와 테라스" width="2200" height="989"></div><div class="orv-case__meta"><span>평창 오리엔트리조트</span><span>2011년 인수</span></div><h3>167실 리조트 운영과<br>회원제 숙박사업</h3><p class="orv-case__note">객실 관리, 고객 서비스, 회원제 판매를 연결하며 축적한 사업 경험입니다.</p></a>
    <a class="orv-case" href="./portfolio/#taean"><div class="orv-case__image"><img loading="lazy" src="./assets/images/operations/taean-dusk.jpg" alt="태안 오션더힐 숙박시설 전경" width="1920" height="1080"></div><div class="orv-case__meta"><span>태안 오션더힐</span><span>숙박시설 인수·운영</span></div><h3>시설과 숙박상품을<br>함께 바라보는 운영</h3><p class="orv-case__note">시설 개선과 고객 경험, 판매 방향을 함께 검토해 온 숙박사업 사례입니다.</p></a>
@@ -191,12 +214,12 @@ body:has(.orv-editorial-hero) .orv-editorial-hero h1{font-family:Pretendard,sans
 </section>
 <section class="orv-section orv-home-network" id="network" aria-labelledby="orv-network-title">
 <div class="orv-wrap orv-home-network__layout">
- <div class="orv-home-network__copy"><p class="orv-kicker">MEMBERSHIP &amp; SALES NETWORK</p><h2 class="orv-title" id="orv-network-title">예약채널 밖에도,<br>고객과 만나는 길이 있습니다.</h2><p class="orv-copy">오리엔트그룹은 리조트 운영과 함께 회원권을 통한 숙박상품 판매 경험을 축적해 왔습니다. 회원 대상 상품과 자체 판매 접점, 제휴 협력은 시설에 따라 새로운 판매 기회를 검토할 수 있는 기반입니다.</p><p class="orv-home-network__note">실제 회원망 연계 가능 여부는 숙박시설과 상품 조건에 따라 달라집니다.</p><a class="orv-link" href="./business/membership-partnerships/">멤버십·제휴 역량 보기</a></div>
+ <div class="orv-home-network__copy"><h2 class="orv-title" id="orv-network-title">예약채널 밖에도,<br>고객과 만나는 길이 있습니다.</h2><p class="orv-copy">오리엔트그룹은 리조트 운영과 함께 회원권을 통한 숙박상품 판매 경험을 축적해 왔습니다. 회원 대상 상품과 자체 판매 접점, 제휴 협력은 시설에 따라 새로운 판매 기회를 검토할 수 있는 기반입니다.</p><p class="orv-home-network__note">실제 회원망 연계 가능 여부는 숙박시설과 상품 조건에 따라 달라집니다.</p><a class="orv-link" href="./business/membership-partnerships/">멤버십·제휴 역량 보기</a></div>
  <div class="orv-network-record" aria-label="오리엔트그룹의 과거 회원 및 제휴 사업 기록"><p class="orv-network-record__label">MEMBERSHIP &amp; PARTNERSHIP</p><div><strong>150<small>곳</small></strong><p>제휴 숙소 규모 · 2014–2017년 기준</p></div><div><strong>10만<small>명</small></strong><p>유료회원 규모 · 2022년 기준</p></div><p class="orv-network-record__note">과거 사업 이력이며 현재 회원 및 제휴 규모와 구분됩니다.</p></div>
 </div></section>
 <section class="orv-section orv-process orv-process--active" id="process" aria-labelledby="orv-process-title">
  <div class="orv-wrap orv-process__grid">
-  <div class="orv-process__sticky"><p class="orv-kicker">HOW WE WORK</p><h2 class="orv-title" id="orv-process-title">상담부터 실행까지<br>서비스 진행 절차.</h2><p class="orv-copy">숙소마다 다른 상황을 먼저 듣고,<br>필요한 변화를 단계적으로 설계합니다.</p></div>
+  <div class="orv-process__sticky"><h2 class="orv-title" id="orv-process-title">상담부터 실행까지<br>서비스 진행 절차.</h2><p class="orv-copy">숙소마다 다른 상황을 먼저 듣고,<br>필요한 변화를 단계적으로 설계합니다.</p></div>
   <div class="orv-timeline" aria-label="오리엔티브 업무 진행 단계">
    <article class="orv-timeline__step" style="--step-order:0"><span class="orv-timeline__icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="7" y="6" width="18" height="22" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M11 12h10m-10 5h10m-10 5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><div class="orv-timeline__text"><span class="orv-timeline__label">STEP 01</span><h3>상담 및 시설 정보 접수</h3><p>숙소의 운영 환경과 현재 고민을 확인합니다.</p></div></article>
    <article class="orv-timeline__step" style="--step-order:1"><span class="orv-timeline__icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26V6m0 20h20M11 21l5-6 4 3 6-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="1.7" fill="currentColor"/></svg></span><div class="orv-timeline__text"><span class="orv-timeline__label">STEP 02</span><h3>운영 현황 진단</h3><p>판매·운영·브랜드 영역에서 개선 과제를 파악합니다.</p></div></article>
@@ -206,7 +229,7 @@ body:has(.orv-editorial-hero) .orv-editorial-hero h1{font-family:Pretendard,sans
  </div>
 </section>
 <section class="orv-final" id="contact">
- <div class="orv-wrap"><p class="orv-kicker">START WITH ORIENTIVE</p><h2>우리 숙소에 필요한 개선,<br>무료 진단부터 시작하세요.</h2><p>시설의 운영 현황과 판매 과제를 확인하고<br>적합한 서비스 범위를 함께 검토합니다.</p><a class="orv-link" href="./contact/">무료 진단 신청</a></div>
+ <div class="orv-wrap"><h2>우리 숙소에 필요한 개선,<br>무료 진단부터 시작하세요.</h2><p>시설의 운영 현황과 판매 과제를 확인하고<br>적합한 서비스 범위를 함께 검토합니다.</p><a class="orv-link" href="./contact/">무료 진단 신청</a></div>
 </section>
 </main>
 <footer class="footer site-footer" id="footer"><div class="sf-shell">
@@ -233,7 +256,7 @@ const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.
 </script>
 <script defer src="./assets/js/navigation.js"></script>
 <script defer src="./assets/js/motion-2026.js?v=20261113-programcards"></script>
-<script defer src="./assets/js/fullpage-2026.js?v=20261113-scene"></script>
+
 <script defer src="./assets/js/home-process-motion.js?v=20261113"></script>
 <script defer src="assets/js/cursor-accent.js?v=20261113"></script>
 
