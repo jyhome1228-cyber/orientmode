@@ -505,3 +505,10 @@ body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,
  .site-header.header .site-logo img{width:140px!important;}
 }
 @media(prefers-reduced-motion:reduce){.orv-nav-dropdown{transition:none!important;}}
+
+
+/* Editorial typography baseline — compact, consistent headings */
+body main h1{font-size:clamp(26px,2.25vw,34px)!important;font-weight:500!important;line-height:1.4!important;letter-spacing:-.03em!important}
+body main h2{font-size:clamp(23px,1.85vw,28px)!important;font-weight:500!important;line-height:1.45!important;letter-spacing:-.03em!important}
+body main h3{font-size:clamp(17px,1.3vw,21px)!important;font-weight:550!important;line-height:1.5!important;letter-spacing:-.03em!important}
+@media(max-width:760px){body main h1{font-size:26px!important}body main h2{font-size:23px!important}body main h3{font-size:18px!important}}
