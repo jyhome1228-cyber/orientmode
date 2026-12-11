@@ -653,3 +653,45 @@ body main:is(#main,#content):is(#main,#content) :is(p,li,dd,figcaption){
 body main:is(#main,#content):is(#main,#content) :is(.orv-editorial-hero__heading,.orv-editorial-hero__detail,.op-hero__content,.pf-heading>*,.pfp-project__heading>*,.sdp-sectionhead>*,.v205-intro-head>*,.v206-split>*,.v208-split>*,.v211-intro>*){min-width:0}
 body main:is(#main,#content):is(#main,#content) :is(.orv-program-card__price strong,.v208-amount strong,.sdp-price__main strong,.pf-summary strong,.pfp-facts strong){word-break:normal;overflow-wrap:normal}
 body main:is(#main,#content):is(#main,#content) :is(.ux-contact-info dd,.sf-business dd){overflow-wrap:anywhere!important}
+
+
+/* V3.04 — one editorial alignment grid, including hero and footer */
+:root{--orv-content-width:1440px;--orv-edge:max(var(--orv-gutter),calc((100% - var(--orv-content-width))/2));--orv-shell-width:min(var(--orv-content-width),calc(100% - 2 * var(--orv-gutter)))}
+body .site-header.site-header.header,body .site-header.site-header.header.scrolled,body .site-header.site-header.header.is-home.at-top:not(.menu-active){
+ box-sizing:border-box!important;width:100%!important;padding-inline:var(--orv-edge)!important;margin:0!important;
+}
+body .site-header.header .site-logo{display:flex!important;align-items:center!important;margin:0!important;padding:0!important;flex-shrink:0}
+body .site-header.header .site-logo img{display:block!important;width:144px!important;max-width:144px!important;height:auto!important;object-fit:contain!important}
+body .site-header.header .site-nav{margin-right:0!important;padding-right:0!important}
+body .site-header.header .site-nav>.site-cta{margin-right:0!important}
+body .site-footer.footer{padding-inline:0!important}
+body .site-footer.footer .sf-shell{
+ box-sizing:border-box!important;width:var(--orv-shell-width)!important;max-width:var(--orv-content-width)!important;
+ margin-inline:auto!important;padding-inline:0!important;
+}
+body main:is(#main,#content):is(#main,#content) :is(.op-container,.biz-shell,.pf-wrap,.pfp-wrap,.sol-wrap,.sdp-wrap,.ux-wrap,.journal-shell,.orv-wrap,.v205-wrap,.v206-wrap,.v208-wrap){
+ box-sizing:border-box!important;width:var(--orv-shell-width)!important;max-width:var(--orv-content-width)!important;
+ margin-inline:auto!important;padding-inline:0!important;min-width:0;
+}
+body main#main#main .orv-editorial-hero__panel{
+ box-sizing:border-box!important;width:var(--orv-shell-width)!important;max-width:var(--orv-content-width)!important;
+ margin-inline:auto!important;margin-top:-36px!important;padding:36px 0 48px!important;
+ grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;align-items:start!important;
+ isolation:isolate;
+}
+body main#main#main .orv-editorial-hero__panel::before{
+ content:"";position:absolute;inset:0 calc(-1 * min(20px,var(--orv-gutter))) 0;z-index:-1;background:#fff;pointer-events:none;
+}
+body main#main#main :is(.orv-editorial-hero__heading,.orv-editorial-hero__detail){padding-inline:0!important;margin-inline:0!important;min-width:0}
+body main:is(#main,#content):is(#main,#content) :is(.pf-heading,.pfp-head,.pfp-project__heading,.op-section__head,.sdp-sectionhead,.orv-top,.orv-home-proof__head,.v205-intro-head,.v206-introhead,.v208-head,.v210-head,.v211-intro){align-items:start!important}
+body main:is(#main,#content):is(#main,#content) :is(.pf-heading,.pfp-head,.pfp-project__heading,.op-section__head,.sdp-sectionhead,.orv-top,.orv-home-proof__head,.v205-intro-head,.v206-introhead,.v208-head,.v210-head,.v211-intro)>*{min-width:0;margin-top:0!important}
+body main#main#main .orv-program-grid{box-sizing:border-box;min-width:0}
+@media(max-width:900px){
+ body main#main#main .orv-editorial-hero__panel{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+}
+@media(max-width:760px){
+ body .site-header.header .site-logo img{width:140px!important;max-width:140px!important}
+ body main#main#main .orv-editorial-hero__panel{margin-top:0!important;padding:24px 0 32px!important}
+ body main#main#main .orv-editorial-hero__panel::before{content:none}
+ body .site-footer.footer .sf-shell{padding-inline:0!important}
+}
