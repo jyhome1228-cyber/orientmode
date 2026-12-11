@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="assets/css/interaction-polish.css?v=20261112-cta-premium">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/orientive-favicon.svg?v=20261113">
 <link rel="stylesheet" href="assets/css/cursor-accent.css?v=20261113">
-<link rel="stylesheet" href="assets/css/home-program-hover.css?v=20261113">
 <link rel="stylesheet" href="assets/css/orientive-section-images.css?v=20261113">
 <link rel="stylesheet" href="assets/css/growth-hero.css?v=20261113-photohover02">
 <link rel="stylesheet" href="assets/css/home-approach-refine.css?v=20261113-align">
@@ -111,6 +110,33 @@ body:has(.orv-editorial-hero) .orv-process__sticky{position:static!important}
 body:has(.orv-editorial-hero) .orv-motion-reveal{opacity:1!important;transform:none!important;transition:none!important}
 body:has(.orv-editorial-hero) .orv-final{min-height:0!important;height:auto!important;padding:80px 0!important}
 @media(max-width:760px){body:has(.orv-editorial-hero) main>.orv-section{padding:56px 0!important}.orv-v2-split,.orv-v2-capabilities,body:has(.orv-editorial-hero) .orv-intro__grid{grid-template-columns:1fr!important;gap:24px!important}.orv-v2-capabilities{gap:0!important}.orv-v2-capabilities a{padding-block:22px}.orv-v2-list h3,.orv-v2-capabilities h3{font-size:19px!important}.orv-v2-head{margin-bottom:24px}.orv-v2-list p,.orv-v2-capabilities p{font-size:15px}.orv-v2-capabilities a span{top:22px}}
+</style>
+<style id="orv-program-contrast-fix">
+/* Stable card palette: do not invert foreground/background on hover. */
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card,
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:hover,
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:focus-within{
+ --program-ink:#101F35;--program-muted:#45515E;--program-rule:#DDE1E5;
+ background:#FFFFFF!important;color:#101F35!important;
+ border:0!important;border-right:1px solid #DDE1E5!important;
+ box-shadow:none!important;transform:none!important;transition:background-color .18s ease!important;
+}
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:last-child{border-right:0!important}
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:hover,
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:focus-within{background:#F5F7F9!important}
+body #solutions .orv-program-grid .orv-program-card .orv-program-card__code{color:#A54C21!important}
+body #solutions .orv-program-grid .orv-program-card :is(h3,.orv-program-card__features li,.orv-program-card__price,.orv-program-card__price strong){color:#101F35!important}
+body #solutions .orv-program-grid .orv-program-card :is(.orv-program-card__type,.orv-program-card__description,.orv-program-card__tax,.orv-program-card__price span){color:#45515E!important}
+body #solutions .orv-program-grid .orv-program-card .orv-program-card__features{border-top-color:#DDE1E5!important}
+body #solutions .orv-program-grid .orv-program-card .orv-program-card__features li::before{background:#66788B!important}
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card .orv-program-card__action,
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:hover .orv-program-card__action,
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:focus-within .orv-program-card__action{background:#101F35!important;color:#FFFFFF!important;border-color:#101F35!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important;min-height:46px!important}
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card .orv-program-card__action:hover,
+body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card .orv-program-card__action:focus-visible{background:#29435F!important;color:#FFFFFF!important;border-color:#29435F!important}
+body #solutions .orv-program-card__action:focus-visible{outline:2px solid #A54C21!important;outline-offset:4px}
+@media(max-width:760px){body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card,body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:hover,body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:focus-within{border-right:0!important;border-bottom:1px solid #DDE1E5!important;padding-inline:16px!important}body #solutions.orv-solutions--premium .orv-program-grid .orv-program-card:last-child{border-bottom:0!important}}
+@media(prefers-reduced-motion:reduce){body #solutions .orv-program-card,body #solutions .orv-program-card__action{transition:none!important}}
 </style>
 </head>
 <body>
