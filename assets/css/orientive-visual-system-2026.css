@@ -429,3 +429,28 @@ main :is(p,li,dd,figcaption){overflow-wrap:break-word}
 .site-header :is(a,button):focus-visible,.site-footer :is(a,button):focus-visible{outline:2px solid #F09A65!important;outline-offset:4px}
 @media(max-width:760px){:root{--orv-gutter:6vw}.site-footer.footer .sf-cta h2{font-size:28px!important}.site-footer.footer .sf-cta-button{max-width:100%;white-space:normal;min-height:44px}.site-footer.footer .sf-cta>*{min-width:0}}
 @media(max-width:380px){.site-footer.footer .sf-cta h2{font-size:25px!important}}
+
+
+/* V2.01 — editorial foundation / 2026-12-11 */
+:root {
+ --orv-paper:#FFFFFF; --orv-quiet:#F5F5F5; --orv-line:#DDE1E5;
+ --orv-ink:#101F35; --orv-slate:#45515E; --orv-accent:#DC763D;
+ --orv-content-width:1440px; --orv-gutter:clamp(20px,4.5vw,72px);
+ --orv-section-space:clamp(64px,7vw,112px);
+}
+body {background:#fff; font-family:var(--orv-ui-font)!important; letter-spacing:-.03em;}
+main :is(h1,h2,h3,h4) {font-family:var(--orv-ui-font)!important; letter-spacing:-.03em!important; text-wrap:balance;}
+main :is(p,li) {overflow-wrap:break-word;}
+main :is(p,li,a,button) {font-family:inherit;}
+main :is(.biz-page,.op-detail,.sol-page,.sdp,.pf-page,.pf-portfolio,.ux-page,.journal-page),
+body :is(.biz-page,.op-detail,.sol-page,.sdp,.pf-page,.pf-portfolio,.ux-page,.journal-page) {background:#fff!important;--op-line:#DDE1E5;--op-tint:#F5F5F5;--op-body:#45515E;}
+body :is(.biz-page .biz-section,.op-detail .op-section,.sol-page .sol-programs,.sdp .sdp-head,.ux-page:has(#orientContactForm) .ux-section){background:#fff!important;padding-block:var(--orv-section-space)!important;}
+body .ux-page:has(#orientContactForm) .ux-section.is-ice{background:#F5F5F5!important;}
+body :is(.biz-page .biz-shell,.op-detail .op-container,.sol-page .sol-wrap,.sdp .sdp-wrap,.sdp-close .sdp-wrap){width:min(var(--orv-content-width),calc(100% - 2 * var(--orv-gutter)))!important;}
+body :is(.biz-page .biz-section__head,.op-detail .op-section__head,.sol-page .sol-head,.sdp .sdp-sectionhead){border-top:0!important;padding-top:0!important;}
+body :is(.biz-page .biz-section__head p,.biz-page .biz-section__intro,.op-detail .op-section__lead,.op-detail .op-service__body,.sol-page .sol-copy,.sdp .sdp-intro,.sdp .sdp-sectionhead>p,.ux-page:has(#orientContactForm) .ux-body){font-size:16px!important;line-height:1.75!important;color:#45515E!important;}
+body :is(.op-button,.orv-link,.sol-editorial__primary,.sol-editorial__secondary,.sdp .sdp-cta,.orv-program-card__action){min-height:46px;border-radius:0!important;box-shadow:none!important;letter-spacing:-.025em!important;}
+body :is(.op-button,.orv-link,.sol-editorial__primary,.sol-editorial__secondary,.sdp .sdp-cta):focus-visible{outline:2px solid #A54C21!important;outline-offset:4px;}
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-family:var(--orv-ui-font);font-size:16px;letter-spacing:-.025em;border-radius:0;}
+@media(max-width:760px){:root{--orv-gutter:20px;--orv-section-space:56px;}body :is(.biz-page .biz-hero,.op-detail .op-hero){padding-block:48px!important;}main :is(h1,h2,h3){text-wrap:wrap;}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}}
