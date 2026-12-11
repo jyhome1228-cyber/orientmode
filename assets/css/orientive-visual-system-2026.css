@@ -512,3 +512,24 @@ body main h1{font-size:clamp(26px,2.25vw,34px)!important;font-weight:500!importa
 body main h2{font-size:clamp(23px,1.85vw,28px)!important;font-weight:500!important;line-height:1.45!important;letter-spacing:-.03em!important}
 body main h3{font-size:clamp(17px,1.3vw,21px)!important;font-weight:550!important;line-height:1.5!important;letter-spacing:-.03em!important}
 @media(max-width:760px){body main h1{font-size:26px!important}body main h2{font-size:23px!important}body main h3{font-size:18px!important}}
+
+
+/* V2.13 — predictable interaction states / 2026-12-11 */
+:root{--orv-interaction-duration:.18s;--orv-hover-navy:#29435F;--orv-hover-paper:#E8EDF2}
+.orv-cursor-dot,.orv-cursor-ring{display:none!important}
+body .site-header .site-nav a,body .site-header .orv-nav-toggle,body .site-footer a{transition:color var(--orv-interaction-duration) ease,background-color var(--orv-interaction-duration) ease,border-color var(--orv-interaction-duration) ease!important}
+body .site-header .site-nav .orv-nav-dropdown a:hover,body .site-header .site-nav .orv-nav-dropdown a:focus-visible{background:#F5F7F9!important;color:#A54C21!important}
+body .site-header .site-nav .orv-nav-dropdown a:focus-visible{outline:2px solid #A54C21!important;outline-offset:2px!important}
+body .site-header .site-nav .orv-nav-toggle:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+body .site-mobile-menu.overlaymenu a:hover,body .site-mobile-menu.overlaymenu a:focus-visible{color:#A54C21!important;background:#F5F7F9!important}
+body .site-mobile-menu.overlaymenu a:focus-visible,body .site-mobile-menu.overlaymenu button:focus-visible{outline:2px solid #A54C21!important;outline-offset:2px!important}
+body main :is(.orv-motion-reveal,.about-fade,.service-reveal,.sol-fade,.ux-fade){opacity:1!important;transform:none!important;transition:none!important}
+body main :is(.orv-program-card,.orv-solution,.op-service,.biz-item,.sdp-activity,.pfp-project,.journal-card):hover{transform:none!important;box-shadow:none!important}
+body main :is(.orv-case,.orv-intro__image,.op-project,.journal-card):hover img{transform:none!important}
+body main :is(.orv-link,.op-button,.sdp-cta,.sol-close__cta,.v208-button,.v205-actions a,.v206-button,.v209-results a,.sdp-head-cta,.pfp-close a,.pf-closing a){transition:background-color .18s ease,color .18s ease,border-color .18s ease!important;transform:none!important;box-shadow:none!important;filter:none!important}
+body main :is(.v208-price .v208-button,.sdp-head-cta,.op-hero .op-button):hover{background:#29435F!important;color:#fff!important;border-color:#29435F!important}
+body main :is(.v205-close .v205-actions a:last-child,.v206-close .v206-button,.v208-close .v208-button,.sdp-close .sdp-cta,.pfp-close a,.pf-closing a):hover{background:#E8EDF2!important;color:#101F35!important;border-color:#E8EDF2!important}
+body main :is(.v205-close,.v206-close,.v208-close,.sdp-close,.pfp-close,.pf-closing,.op-closing,.orv-final) :is(a,button):focus-visible{outline:2px solid #fff!important;outline-offset:4px!important}
+body main :is(.op-button,.orv-link,.sdp-cta,.v208-button,.v206-button):active{transform:none!important}
+@media(hover:none),(pointer:coarse){body main :is(.orv-case,.orv-intro__image,.op-project,.journal-card):hover img{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body :is(a,button,.orv-nav-dropdown){transition:none!important}}
