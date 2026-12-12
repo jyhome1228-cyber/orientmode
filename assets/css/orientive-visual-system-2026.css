@@ -774,3 +774,49 @@ body .site-footer.footer .sf-cta{padding-bottom:32px!important;gap:24px!importan
  body main#main#main .orv-v2-list article{padding-block:14px!important}
  body .site-footer.footer .sf-cta{padding-bottom:24px!important;gap:16px!important}
 }
+
+
+/* V3.07 — remove decorative and duplicate rules; retain useful row separators */
+body main#main#main :is(.orv-top,.orv-home-proof__head,.orv-v2-head){border:0!important}
+body main#main#main :is(.orv-steps,.orv-solutions__list,.orv-timeline,.orv-program-grid){border-top:0!important}
+body main#main#main .orv-steps{border-bottom:0!important}
+body main#main#main .orv-steps article{border-right:0!important;border-bottom:1px solid #E5E9ED!important}
+body main#main#main .orv-steps article:last-child{border-bottom:0!important}
+body main#main#main .orv-intro__detail{border-top:0!important;padding-top:0!important}
+body main#main#main .orv-program-grid .orv-program-card{border:0!important;border-right:1px solid #E5E9ED!important;border-radius:0!important}
+body main#main#main .orv-program-grid .orv-program-card:last-child{border-right:0!important}
+body main#main#main .orv-program-grid .orv-program-card__features{border-top:0!important;padding-top:0!important}
+body main#content.orv-v205 .v205-capabilities,body main#content.orv-v206 .v206-directory,body main#content.orv-v208 .v208-directory,body main#content.orv-v209 .sdp-activities{border-top:0!important}
+body main#content.orv-v205 .v205-relationship article,body main#content.orv-v206 .v206-item,body main#content.orv-v208 .v208-program,body main#content.orv-v209 .sdp-activity{border-top:0!important}
+body main#content.orv-v205 .v205-capabilities a,body main#content.orv-v206 .v206-item,body main#content.orv-v208 .v208-program,body main#content.orv-v209 .sdp-activity{border-bottom:1px solid #E5E9ED!important}
+body main#content.orv-v205 .v205-capabilities a:last-child,body main#content.orv-v206 .v206-item:last-child,body main#content.orv-v208 .v208-program:last-child{border-bottom:0!important}
+body main#content.orv-v205 .v205-history,body main#content.orv-v206 .v206-history{border-top:0!important}
+body main#content.orv-v205 .v205-history li,body main#content.orv-v206 .v206-history article{border-top:0!important}
+body main#content.orv-v206 .v206-history article{border-bottom:1px solid #E5E9ED!important}
+body main#content.orv-v206 .v206-history article:last-of-type{border-bottom:0!important}
+body main#content.orv-v210 :is(.pf-heading,.pfp-head,.pfp-project__heading){border-top:0!important}
+body main#content.orv-v210 .pf-summary{border-top:0!important}
+body main#content.orv-v210 .pf-summary>div{border-right:0!important}
+body main#content.orv-v210 .pf-peak{border-bottom:1px solid #E5E9ED!important}
+body main#content.orv-v211 .pfp-project{border-top:0!important}
+body main#content.orv-v211 .pfp-project__meta,body main#content.orv-v211 .pfp-project__detail,body main#content.orv-v211 .pfp-project__content--standalone{border-top:0!important;padding-top:0!important}
+body main#content.orv-v211 .pfp-facts{border-top:0!important}
+body main#content.orv-v211 .pfp-facts>div{border-right:0!important}
+body main#content.orv-v207 .op-service-grid{border-top:0!important}
+body main#content.orv-v207 .op-service{border-top:0!important;border-bottom:1px solid #E5E9ED!important}
+body main#content.orv-v207 .op-connected__grid article,body main#content.orv-v207 .op-journey__grid article{border-top:0!important}
+body main#content.orv-v207 .op-models__layout,body main#content.orv-v207 .op-dev-editorial{border-top:0!important;padding-top:0!important}
+body main#content.orv-v208 .v208-process,body main#content.orv-v209 .v209-list,body main#content.orv-v209 .v209-results{border-top:0!important}
+body main#content.orv-v208 .v208-process li:first-child,body main#content.orv-v209 .v209-list li:first-child,body main#content.orv-v209 .v209-results article:first-child{border-top:0!important}
+body main#content.orv-v212 .ux-contact-split,body main#content.orv-v212 .ux-contact-info,body main#content.orv-v212 .ux-diagnosis{border-top:0!important;padding-top:0!important}
+body main#content.orv-v212 .ux-email-notice{border:0!important}
+body main#content.journal-page .journal-head,body main#content.journal-page .journal-card{border-top:0!important;padding-top:0!important}
+body main#content.journal-page .journal-toolbar{border-bottom:0!important;padding-bottom:0!important}
+body main#content.journal-page .journal-article__body section{border-top:0!important}
+body .site-footer.footer .sf-label{border-bottom:0!important;padding-bottom:0!important}
+body .site-header .site-nav .orv-nav-dropdown,body .site-header .site-nav .orv-nav-dropdown--business{border-top:1px solid #DDE1E5!important}
+@media(max-width:760px){
+ body main#main#main .orv-program-grid .orv-program-card{border-right:0!important;border-bottom:1px solid #E5E9ED!important}
+ body main#main#main .orv-program-grid .orv-program-card:last-child{border-bottom:0!important}
+ body main#content.orv-v211 .pfp-facts>div{border-bottom:1px solid #E5E9ED!important}
+}
