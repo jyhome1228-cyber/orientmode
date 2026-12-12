@@ -897,3 +897,95 @@ body :is(.ux-email-actions,.v205-actions,.v206-actions,.v208-price,.orv-editoria
 @media(prefers-reduced-motion:reduce){
  body :is(a,button){transition:none!important}
 }
+
+
+/* V3.09 — page-specific editorial compositions; avoid repeating identical card grids */
+/* Business detail: shared service information, arranged as open editorial rows. */
+body main#content.op-detail.orv-v207 .op-service-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ column-gap:clamp(28px,5vw,72px)!important;row-gap:0!important;
+ border-top:0!important;
+}
+body main#content.op-detail.orv-v207 .op-service{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ gap:10px!important;align-content:start!important;padding:24px 0!important;
+ border:0!important;border-bottom:1px solid #E5E9ED!important;
+ min-height:0!important;position:relative!important;background:transparent!important;
+}
+body main#content.op-detail.orv-v207 .op-service h3{margin:0 0 4px!important}
+body main#content.op-detail.orv-v207 .op-service__body{margin:0!important;max-width:620px}
+body main#content.op-detail.orv-v207 .op-service__tasks{margin:0!important;padding:0!important;list-style:none!important}
+body main#content.op-detail.orv-v207 .op-service__tasks li{padding:6px 0!important;border:0!important;color:#596575!important;font-size:14px!important}
+body main#content.op-detail.orv-v207 .op-service__tasks li::before{content:"—";display:inline-block;margin-right:8px;color:#DC763D}
+body main#content.op-detail.orv-v207 .op-models__layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;gap:clamp(28px,6vw,90px)!important}
+body main#content.op-detail.orv-v207 .op-models__options{border-top:1px solid #E5E9ED}
+body main#content.op-detail.orv-v207 .op-models__options article{padding:20px 0!important;border-bottom:1px solid #E5E9ED!important}
+body main#content.op-detail.orv-v207 .op-connected__grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(18px,3vw,42px)!important}
+body main#content.op-detail.orv-v207 .op-connected__grid article{border:0!important;border-top:1px solid #E5E9ED!important;padding:18px 0 0!important}
+body main#content.op-detail.orv-v207 .op-projects{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(24px,4vw,56px)!important}
+body main#content.op-detail.orv-v207 .op-project{min-width:0!important}
+/* Marketing: three-stage conversion journey is the visual anchor. */
+body main#content.op-detail.op-detail.op-detail .op-journey__grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;border-top:1px solid #E5E9ED}
+body main#content.op-detail .op-journey__grid article{padding:22px 22px 0 0!important;border:0!important;border-right:1px solid #E5E9ED!important}
+body main#content.op-detail .op-journey__grid article+article{padding-left:22px!important}
+body main#content.op-detail .op-journey__grid article:last-child{border-right:0!important}
+body main#content.op-detail .op-journey__grid article>span{display:block;color:#A54C21!important;font-size:13px!important;font-weight:600!important;margin-bottom:15px}
+body main#content.op-detail .op-journey__grid h3{margin-bottom:10px!important}
+body main#content.op-detail.op-membership .op-journey__grid article{border-right:0!important;border-bottom:1px solid #E5E9ED!important;padding:18px 0!important}
+body main#content.op-detail.op-membership .op-journey__grid article+article{padding-left:0!important}
+/* Development: turn the journey into a vertical decision sequence. */
+body main#content.op-development .op-journey__grid{display:block!important;border-top:1px solid #E5E9ED}
+body main#content.op-development .op-journey__grid article{display:grid!important;grid-template-columns:minmax(120px,.35fr) minmax(0,1fr)!important;column-gap:32px!important;padding:22px 0!important;border:0!important;border-bottom:1px solid #E5E9ED!important}
+body main#content.op-development .op-journey__grid article>span{grid-column:1;grid-row:1/3;color:#A54C21!important;font-size:13px!important;font-weight:600!important}
+body main#content.op-development .op-journey__grid article h3,body main#content.op-development .op-journey__grid article p{grid-column:2}
+body main#content.op-development .op-dev-editorial{grid-template-columns:1.15fr .85fr!important;border:0!important;gap:clamp(28px,6vw,88px)!important}
+body main#content.op-development .op-dev-editorial article{padding:22px 0!important;border-top:1px solid #E5E9ED!important}
+body main#content.op-development .op-dev-editorial__index{color:#A54C21!important;font-size:13px!important;margin-bottom:14px}
+/* Investment: evidence and operating logic, not generic service cards. */
+body main#content.op-investment .op-fin-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(24px,4vw,56px)!important}
+body main#content.op-investment .op-fin-visual{min-height:190px!important;padding:22px!important;background:#101F35!important;color:#fff!important;border:0!important;border-radius:0!important}
+body main#content.op-investment .op-fin-visual>span{color:#F09A65!important;font-size:11px!important;letter-spacing:.04em}
+body main#content.op-investment .op-fin-visual__layers{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin-top:28px}
+body main#content.op-investment .op-fin-visual__layers i{display:flex;align-items:center;justify-content:center;min-height:54px;padding:7px!important;background:#263B53!important;color:#fff!important;font-size:12px!important;font-style:normal!important;text-align:center}
+body main#content.op-investment .op-fin-visual__layers i:nth-child(2){background:#DC763D!important;color:#101F35!important}
+body main#content.op-investment .op-fin-cards .op-project__meta{margin:18px 0 8px!important;color:#A54C21!important;font-size:12px!important}
+body main#content.op-investment .op-fin-cards h3{margin-bottom:8px!important}
+/* Membership: partner network shown as two clear relationship models. */
+body main#content.op-membership .op-member-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(22px,4vw,52px)!important}
+body main#content.op-membership .op-member-visual{min-height:210px!important;padding:22px!important;background:#F5F5F5!important;border:0!important;border-radius:0!important;color:#101F35!important}
+body main#content.op-membership .op-member-visual>span{color:#A54C21!important;font-size:11px!important;letter-spacing:.04em}
+body main#content.op-membership .op-member-visual__grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-top:34px}
+body main#content.op-membership .op-member-visual__grid i{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px!important;background:#fff!important;border:1px solid #DDE1E5!important;color:#101F35!important;font-size:13px!important;font-style:normal!important}
+body main#content.op-membership .op-member-cards .op-project__meta{margin:18px 0 8px!important;color:#A54C21!important;font-size:12px!important}
+/* Brand and complex development: two editorial concept boards. */
+body main#content.op-brand-development .op-brand-examples{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(22px,4vw,52px)!important}
+body main#content.op-brand-development .op-brand-example{min-height:220px!important;padding:22px!important;background:#F5F5F5!important;border:0!important;border-radius:0!important;color:#101F35!important}
+body main#content.op-brand-development .op-brand-example>span{color:#A54C21!important;font-size:11px!important;letter-spacing:.04em}
+body main#content.op-brand-development .op-brand-example__tiles{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-top:38px}
+body main#content.op-brand-development .op-brand-example__tiles b{display:flex;align-items:center;justify-content:center;min-height:62px;padding:8px!important;background:#101F35!important;color:#fff!important;font-size:12px!important;font-weight:550!important}
+body main#content.op-brand-development .op-brand-example__tiles b:nth-child(2){background:#DC763D!important;color:#101F35!important}
+/* Portfolio: project chapters receive distinct pacing rather than identical panels. */
+body main#content.orv-v211 .pfp-project--pyeongchang{background:#F5F5F5!important}
+body main#content.orv-v211 .pfp-project--pyeongchang .pfp-project__heading{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important}
+body main#content.orv-v211 .pfp-project--pyeongchang .pfp-project__image img{max-height:430px!important}
+body main#content.orv-v211 .pfp-project--gyeongpo .pfp-project__content{max-width:980px!important;margin-left:auto!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important}
+body main#content.orv-v211 .pfp-project--gyeongpo .pfp-project__note{max-width:980px!important;margin-left:auto!important}
+body main#content.orv-v211 .pfp-project--food{background:#F5F5F5!important}
+body main#content.orv-v211 .pfp-project--food .pfp-project__heading{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important}
+body main#content.orv-v211 .pfp-project--food .pfp-facts{border-top:0!important;border-bottom:0!important}
+body main#content.orv-v211 .pfp-project--food .pfp-project__content{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+body main#content.orv-v211 .pfp-development__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 clamp(24px,4vw,52px)!important}
+@media(max-width:900px){
+ body main#content.op-detail.orv-v207 .op-service-grid{grid-template-columns:1fr!important}
+ body main#content.op-detail.op-detail .op-journey__grid{grid-template-columns:1fr!important}
+ body main#content.op-detail .op-journey__grid article,body main#content.op-detail .op-journey__grid article+article{padding:18px 0!important;border-right:0!important;border-bottom:1px solid #E5E9ED!important}
+ body main#content.op-investment .op-fin-cards,body main#content.op-membership .op-member-cards,body main#content.op-brand-development .op-brand-examples{grid-template-columns:1fr!important}
+}
+@media(max-width:760px){
+ body main#content.op-detail.orv-v207 .op-connected__grid,body main#content.op-detail.orv-v207 .op-projects{grid-template-columns:1fr!important}
+ body main#content.op-development .op-journey__grid article{grid-template-columns:1fr!important;gap:8px!important}
+ body main#content.op-development .op-journey__grid article>span,body main#content.op-development .op-journey__grid article h3,body main#content.op-development .op-journey__grid article p{grid-column:1;grid-row:auto}
+ body main#content.op-investment .op-fin-visual__layers,body main#content.op-membership .op-member-visual__grid,body main#content.op-brand-development .op-brand-example__tiles{gap:5px!important}
+ body main#content.orv-v211 .pfp-project--gyeongpo .pfp-project__content{margin-left:0!important}
+ body main#content.orv-v211 .pfp-development__grid{grid-template-columns:1fr!important}
+}
