@@ -724,3 +724,53 @@ body main#content.journal-page img#articleImage{display:block;width:100%!importa
  body main#main#main .orv-editorial-hero__photo figcaption{position:static!important;display:block;background:#101F35!important;padding:7px var(--orv-gutter)!important;font-size:12px!important}
  body main#main#main .orv-editorial-hero__photo{aspect-ratio:auto!important}
 }
+
+
+/* V3.06 — compact editorial rhythm; keep touch targets intact */
+:root{
+ --orv-section-space:clamp(48px,5vw,76px);
+ --orv-intro-space:clamp(40px,4.5vw,64px);
+ --orv-heading-gap:28px;
+ --orv-paragraph-gap:14px;
+ --orv-closing-space:56px;
+}
+body main#main#main>.orv-section{
+ padding-block:var(--orv-section-space)!important;
+ min-height:0!important;height:auto!important;
+}
+body main#main#main .orv-editorial-hero__panel{padding-block:28px 36px!important}
+body main#main#main .orv-final{padding-block:var(--orv-closing-space)!important;min-height:0!important}
+body main:is(#main,#content):is(#main,#content) :is(.v205-section:not(.v205-close),.v206-section:not(.v206-close),.v208-section:not(.v208-close),.v209-section,.v207-prepare,.op-section,.sdp-overview,.sdp-f03,.sdp-scope,.sdp-other,.pf-section,.pfp-section,.pfp-project){
+ padding-block:var(--orv-section-space)!important;
+ min-height:0!important;
+}
+body main:is(#main,#content):is(#main,#content) :is(.v205-intro,.v206-intro){padding-block:var(--orv-intro-space) 0!important}
+body main#content#content .v208-intro{padding-block:var(--orv-intro-space) var(--orv-section-space)!important}
+body main#content#content :is(.op-hero,.sdp-head){padding-block:var(--orv-intro-space)!important;min-height:0!important}
+body main#content#content :is(.pf-hero,.pfp-hero,.v212-intro){padding-block:var(--orv-intro-space) 20px!important}
+body main#content#content .pf-revenue{padding-top:20px!important}
+body main#content#content .pfp-hero+.pfp-section{padding-block:20px 24px!important}
+body main#content.orv-v212.orv-v212 .ux-section{padding-block:28px var(--orv-section-space)!important}
+body main#content.orv-v212.orv-v212 .ux-section.is-ice{padding-block:var(--orv-section-space)!important}
+body main:is(#main,#content):is(#main,#content) :is(.v205-close,.v206-close,.v208-close,.op-closing,.sdp-close,.pf-closing,.pfp-close){padding-block:var(--orv-closing-space)!important;min-height:0!important}
+body main:is(#main,#content):is(#main,#content) :is(.orv-top,.orv-home-proof__head,.orv-v2-head,.v205-intro-head,.v205-head,.v206-introhead,.v206-head,.v208-head,.pf-heading,.pfp-head,.pfp-project__heading,.op-section__head,.sdp-sectionhead:not(h2)){
+ margin-bottom:var(--orv-heading-gap)!important;
+}
+body main:is(#main,#content):is(#main,#content) :is(h1,h2):not(.journal-card__title){margin-bottom:16px!important}
+body main:is(#main,#content):is(#main,#content) :is(.orv-copy,.orv-editorial-hero__detail p,.op-service__body,.sdp-activity__body,.v205-lead,.v206-lead){margin-bottom:var(--orv-paragraph-gap)!important}
+body main:is(#main,#content):is(#main,#content) :is(.v205-capabilities a,.v206-item,.v208-program,.op-service,.sdp-activity){padding-block:24px!important}
+body main#main#main .orv-v2-list article{padding-block:16px!important}
+body main#content#content .pfp-facts{margin-block:20px 24px!important}
+body main#content#content .pfp-project__content{margin-top:24px!important}
+body main#content#content .op-project__image{margin-bottom:14px!important}
+body main#content#content .sdp-price{margin-top:18px!important;padding-top:16px!important}
+body .site-footer.footer .sf-cta{padding-bottom:32px!important;gap:24px!important}
+@media(min-width:761px) and (max-width:1060px){:root{--orv-section-space:56px;--orv-intro-space:48px;--orv-heading-gap:24px;--orv-closing-space:48px}}
+@media(max-width:760px){
+ :root{--orv-section-space:40px;--orv-intro-space:32px;--orv-heading-gap:20px;--orv-paragraph-gap:12px;--orv-closing-space:40px}
+ body main#main#main .orv-editorial-hero__panel{padding-block:24px 28px!important}
+ body main:is(#main,#content):is(#main,#content) :is(h1,h2):not(.journal-card__title){margin-bottom:12px!important}
+ body main:is(#main,#content):is(#main,#content) :is(.v205-capabilities a,.v206-item,.v208-program,.op-service,.sdp-activity){padding-block:20px!important}
+ body main#main#main .orv-v2-list article{padding-block:14px!important}
+ body .site-footer.footer .sf-cta{padding-bottom:24px!important;gap:16px!important}
+}
