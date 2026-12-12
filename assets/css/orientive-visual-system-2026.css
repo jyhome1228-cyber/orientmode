@@ -695,3 +695,32 @@ body main#main#main .orv-program-grid{box-sizing:border-box;min-width:0}
  body main#main#main .orv-editorial-hero__panel::before{content:none}
  body .site-footer.footer .sf-shell{padding-inline:0!important}
 }
+
+
+/* V3.05 — preserve property photography; editorial crops only for article thumbnails */
+body main#main#main .orv-editorial-hero__photo{height:auto!important;aspect-ratio:2200/810!important;overflow:hidden!important}
+body main#main#main .orv-editorial-hero__photo img{display:block;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important}
+body main#main#main .orv-intro__grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;align-items:start!important}
+body main#main#main .orv-intro__heading h2{margin-top:0!important}
+body main#main#main .orv-intro__body{min-width:0}
+body main#main#main .orv-casegrid{grid-template-columns:minmax(0,2200fr) minmax(0,1758fr)!important;align-items:start!important}
+body main#main#main .orv-case .orv-case__image{height:auto!important;min-height:0!important;aspect-ratio:2200/989!important;margin:0!important;background:transparent!important}
+body main#main#main .orv-case:nth-child(2) .orv-case__image{aspect-ratio:16/9!important}
+body main#main#main .orv-case .orv-case__image img{position:static!important;display:block;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important}
+body main#content.orv-v205.orv-v205 .v205-photo img,body main#content.orv-v206.orv-v206 .v206-photo img{display:block;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important}
+body main#content.orv-v207.orv-v207 .op-hero__image,body main#content.orv-v207.orv-v207 .op-project__image{height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden!important;background:transparent!important}
+body main#content.orv-v207.orv-v207 .op-hero__image img,body main#content.orv-v207.orv-v207 .op-project__image img,body main#content.orv-v207.orv-v207 .op-project:hover .op-project__image--catalog img{position:static!important;inset:auto!important;display:block;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important}
+body main#content.orv-v207.orv-v207 .op-hero__layout{align-items:start!important}
+body main#content.orv-v211.orv-v211 .pfp-taean-gallery{grid-template-columns:minmax(0,144fr) minmax(0,220fr)!important;gap:20px!important;align-items:start!important}
+body main#content.orv-v211.orv-v211 .pfp-project__image{height:auto!important;aspect-ratio:auto!important;min-height:0!important;margin:0!important;background:transparent!important}
+body main#content.orv-v211.orv-v211 .pfp-project__image img{display:block;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important}
+body main#content.orv-v211.orv-v211 .pfp-project__image figcaption{margin:8px 0 0!important;padding:0!important;line-height:1.65!important}
+body main#content.journal-page .journal-card__media{aspect-ratio:4/3!important;overflow:hidden!important}
+body main#content.journal-page .journal-card__media img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:none!important;filter:none!important}
+body main#content.journal-page img#articleImage{display:block;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;transform:none!important;filter:none!important}
+@media(max-width:900px){body main#main#main .orv-intro__grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}}
+@media(max-width:760px){
+ body main#main#main .orv-casegrid,body main#content.orv-v211.orv-v211 .pfp-taean-gallery{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+ body main#main#main .orv-editorial-hero__photo figcaption{position:static!important;display:block;background:#101F35!important;padding:7px var(--orv-gutter)!important;font-size:12px!important}
+ body main#main#main .orv-editorial-hero__photo{aspect-ratio:auto!important}
+}
