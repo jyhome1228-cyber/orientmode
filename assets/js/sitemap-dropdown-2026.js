@@ -1,7 +1,10 @@
 /* ORIENTIVE – shared site navigation; release version. */
 (()=> {
 const src=document.currentScript || document.querySelector('script[src*="sitemap-dropdown-2026.js"]');
-const base=new URL('../../',src?.src || location.href);
+const srcUrl=new URL(src?.src || location.href);
+const assetRoot=srcUrl.pathname.indexOf('/assets/js/');
+const basePath=assetRoot>=0?srcUrl.pathname.slice(0,assetRoot+1):'/';
+const base=new URL(basePath,srcUrl.origin);
 const href=(path)=>{const u=new URL(path,base);return u.pathname+u.search+u.hash};
 const page=location.pathname.startsWith(base.pathname)?location.pathname.slice(base.pathname.length).split('/')[0]:'';
 const active=page==='service'?'business':page==='cases'?'portfolio':page;
