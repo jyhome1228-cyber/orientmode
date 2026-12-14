@@ -1,96 +1,53 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101F35">
-<title>숙박시설 무료 진단 및 상담 신청 | ORIENTIVE</title><meta name="description" content="오리엔티브 숙박사업 상담과 서비스 견적 문의. 이메일 orientgroup@naver.com."><link rel="stylesheet" href="../assets/css/brand.css?v=20261214-v312">
-<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}a{color:inherit;text-decoration:none}.brand{font-family:Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-1.4px}.nav{display:flex;gap:30px;font-size:12px;font-weight:700}@media(max-width:850px){.nav{display:none}}</style><link rel="stylesheet" href="../assets/css/layout.css?v=20261214-v312">
-<link rel="stylesheet" href="../assets/css/refinement.css?v=20261214-v312">
-<link rel="stylesheet" href="../assets/css/public-2026.css?v=20261214-v312">
-<link rel="stylesheet" href="../assets/css/final-polish.css?v=20261214-v312">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/css/interaction-polish.css?v=20261214-v312">
-<link rel="icon" type="image/svg+xml" sizes="any" href="../assets/images/orientive-favicon.svg?v=20261113">
-<link rel="stylesheet" href="../assets/css/cursor-accent.css?v=20261214-v312">
-<link rel="stylesheet" href="../assets/css/orient-hero-photo.css?v=20261214-v312">
-<link rel="stylesheet" href="../assets/css/mobile-finish-2026.css?v=20261214-v312">
-<link rel="stylesheet" href="../assets/css/site-footer-mobile-repair.css?v=20261214-v312">
-
-<link rel="stylesheet" href="../assets/css/orientive-visual-system-2026.css?v=20261214-v312"><style id="orv-contact-release09">.ux-email-notice{border-top:1px solid #D5D0C8;padding:18px 0;color:#101F35}.ux-email-notice h3{font-size:16px;margin:0 0 8px;font-weight:500}.ux-email-notice p{font-size:13px;line-height:1.8;color:#515D6C;margin:0 0 14px}.ux-confirm{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}.ux-confirm input{width:18px;height:18px;accent-color:#101F35;flex-shrink:0}.ux-email-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.ux-page:has(#orientContactForm) .ux-form #inqCopy{background:transparent!important;border-color:#101F35!important}.ux-email-actions button{min-height:48px;width:100%}#inqStatus{min-height:24px}@media(max-width:760px){.ux-email-actions{grid-template-columns:1fr}}</style><style id="orv-v212-contact">
-body main#content.orv-v212{background:#fff!important;color:#101F35!important;padding:0!important;font-family:Pretendard,sans-serif!important}
-body .orv-v212 .ux-wrap{width:min(1440px,calc(100% - 2 * var(--orv-gutter,48px)))!important;max-width:1440px!important;margin-inline:auto}
-body .orv-v212 .v212-intro{padding:clamp(48px,6vw,88px) 0 24px;background:#fff;color:#101F35}
-body main#content.orv-v212 h1{font-size:clamp(26px,2.15vw,34px)!important;font-weight:500!important;line-height:1.42!important;letter-spacing:-.03em!important;color:#101F35!important;margin:0 0 16px!important}
-body main#content.orv-v212 h2,body main#content.orv-v212 .ux-heading{font-size:clamp(23px,1.8vw,28px)!important;font-weight:500!important;line-height:1.45!important;letter-spacing:-.03em!important;color:#101F35!important}
-body main#content.orv-v212 h3{font-size:clamp(17px,1.3vw,21px)!important;font-weight:550!important;line-height:1.5!important;color:#101F35!important}
-body .orv-v212 :is(p,.ux-body){font-size:16px!important;line-height:1.75!important;color:#45515E!important}
-body .orv-v212 .v212-label{font-size:13px!important;color:#A54C21!important;font-weight:550;margin-bottom:12px}
-body .orv-v212:has(#orientContactForm) .ux-section{background:#fff!important;padding:40px 0 80px!important}
-body .orv-v212:has(#orientContactForm) .ux-section.is-ice{background:#F5F5F5!important;padding:56px 0!important}
-body .orv-v212 .ux-contact-split{display:grid!important;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;gap:clamp(30px,7vw,110px)!important;border:0!important;padding-top:0!important}
-body .orv-v212 .ux-form{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;min-width:0}
-body .orv-v212 .ux-field{margin-bottom:18px!important;min-width:0}
-body .orv-v212 .ux-field label{font-size:14px!important;color:#101F35!important;font-weight:550!important;margin-bottom:8px}
-body .orv-v212 .ux-field :is(input,select,textarea){background:#fff!important;color:#101F35!important;border:1px solid #B7C0CA!important;border-radius:0!important;box-shadow:none!important;min-height:46px!important;font-size:16px!important;padding:12px 14px!important;max-width:100%;width:100%}
-body .orv-v212 .ux-field textarea{min-height:140px!important;resize:vertical}
-body .orv-v212 .ux-field :is(input,textarea)::placeholder{color:#687482!important;opacity:1}
-body .orv-v212 .ux-field :is(input,textarea,select):focus{outline:2px solid #101F35!important;outline-offset:2px!important}
-body .orv-v212 .ux-field input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#101F35!important;caret-color:#101F35}
-body .orv-v212 .ux-field small,body .orv-v212 #inqStatus{font-size:13px!important;color:#45515E!important;line-height:1.65!important}
-body .orv-v212 .ux-diagnosis{border-top:1px solid #DDE1E5!important;margin-top:30px!important}
-body .orv-v212 .ux-diagnosis li:before{display:none!important}
-body .orv-v212 .ux-email-notice{background:#F5F5F5!important;border:0!important;border-radius:0!important;padding:18px!important}
-body .orv-v212 .ux-email-notice p{font-size:14px!important}
-body .orv-v212 .ux-confirm{display:flex!important;align-items:center!important;gap:8px!important;color:#101F35!important;font-size:14px!important}
-body .orv-v212 .ux-confirm input{accent-color:#101F35;width:18px;height:18px;flex:none}
-body .orv-v212 .ux-email-actions{display:flex!important;gap:10px!important;flex-wrap:wrap}
-body .orv-v212 .ux-email-actions button{min-height:46px!important;padding:12px 20px!important;background:#101F35!important;color:#fff!important;border:1px solid #101F35!important;border-radius:0!important;font-size:14px!important;box-shadow:none!important}
-body .orv-v212 .ux-email-actions button:hover{background:#29435F!important;color:#fff!important}
-body .orv-v212 .ux-email-actions button#inqCopy{background:#fff!important;color:#101F35!important}
-body .orv-v212 .ux-email-actions button#inqCopy:hover{background:#E8EDF2!important;color:#101F35!important}
-body .orv-v212 :is(a,button,input[type=checkbox]):focus-visible{outline:2px solid #A54C21!important;outline-offset:3px}
-body .orv-v212 .ux-contact-info dd{overflow-wrap:anywhere;color:#101F35!important}
-@media(max-width:760px){body main#content.orv-v212 h1{font-size:26px!important}body main#content.orv-v212 h2,body main#content.orv-v212 .ux-heading{font-size:23px!important}body main#content.orv-v212 h3{font-size:18px!important}body .orv-v212 .ux-contact-split,body .orv-v212 .ux-field-row{grid-template-columns:1fr!important;gap:20px!important}body .orv-v212 .v212-intro{padding:40px 0 10px}body .orv-v212:has(#orientContactForm) .ux-section{padding:32px 0 56px!important}body .orv-v212 .ux-email-actions button{flex:1 1 100%}}
-</style>
+<title>숙박시설 무료 진단 및 상담 신청 | ORIENTIVE</title>
+<meta name="description" content="오리엔티브 숙박시설 초기 진단 및 서비스 상담. 숙소 현황과 고민을 정리해 공식 이메일로 문의하세요. 무료 진단은 제출 자료 검토 후 대상 숙소를 선정합니다.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/orientive-favicon.svg">
 <link rel="canonical" href="https://orientive.co.kr/contact/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://orientive.co.kr/contact/">
-<meta property="og:title" content="숙박시설 무료 진단 및 상담 신청 | ORIENTIVE">
-<meta property="og:description" content="오리엔티브 숙박사업 상담과 서비스 견적 문의. 이메일 orientgroup@naver.com.">
-<meta property="og:site_name" content="ORIENTIVE">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://orientive.co.kr/assets/images/operations/taean-dusk.jpg">
-<meta property="og:image:alt" content="태안 오션더힐 숙박시설 전경">
-<meta property="og:image:width" content="1920">
-<meta property="og:image:height" content="1080">
+<meta property="og:type" content="website"><meta property="og:url" content="https://orientive.co.kr/contact/"><meta property="og:title" content="숙박시설 무료 진단 및 상담 신청 | ORIENTIVE"><meta property="og:description" content="숙소의 운영 현황과 주요 고민을 알려주시면 필요한 지원 범위를 함께 검토합니다."><meta property="og:site_name" content="ORIENTIVE"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://orientive.co.kr/assets/images/operations/taean-dusk.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="숙박시설 무료 진단 및 상담 신청 | ORIENTIVE">
-<meta name="twitter:description" content="오리엔티브 숙박사업 상담과 서비스 견적 문의. 이메일 orientgroup@naver.com.">
-<meta name="twitter:image" content="https://orientive.co.kr/assets/images/operations/taean-dusk.jpg">
-<style id="orv-contact-copy-fallback">
-body .orv-v212 .ux-copy-preview{margin-top:18px}
-body .orv-v212 .ux-copy-preview[hidden]{display:none}
-body .orv-v212 .ux-copy-preview label{display:block;margin-bottom:8px;font-size:14px;color:#101F35}
-body .orv-v212 .ux-copy-preview textarea{display:block;width:100%;min-height:240px;padding:14px;border:1px solid #B7C0CA;background:#fff;color:#101F35;font:inherit;font-size:15px;line-height:1.7;resize:vertical}
-</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/css/contact-editorial-2026.css?v=20261214-v316">
 <link rel="stylesheet" href="../assets/css/sitemap-dropdown-2026.css?v=20261214-v312">
 <link rel="stylesheet" href="../assets/css/footer-refinement-2026.css?v=20261214-v312">
-</head>
-<body><a class="skip" href="#content">본문 바로가기</a>
+</head><body class="orv-contact"><a class="skip" href="#content">본문 바로가기</a>
 <header class="header site-header" id="header"><a href="../" class="site-logo" aria-label="ORIENTIVE 홈"><img src="../assets/images/orientive-logo-white.svg?v=20261123-wordmark" alt="ORIENTIVE" width="428" height="73" decoding="async"></a><nav class="site-nav" aria-label="주요 메뉴"><a href="../about/">ABOUT</a><a href="../business/">BUSINESS</a><a href="../performance/">PERFORMANCE</a><a href="../portfolio/">PORTFOLIO</a><a href="../solutions/">SOLUTIONS</a><a href="../contact/" class="site-cta" aria-current="page">무료 진단 신청</a></nav><button class="hamb site-menu-toggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="메뉴 열기"><span class="menu-icon" aria-hidden="true"></span></button></header>
 <nav class="overlaymenu site-mobile-menu" id="mobileNav" aria-label="모바일 메뉴" aria-hidden="true"><a href="../about/">ABOUT</a><a href="../business/">BUSINESS</a><a href="../performance/">PERFORMANCE</a><a href="../portfolio/">PORTFOLIO</a><a href="../solutions/">SOLUTIONS</a><a href="../contact/" class="menu-contact" aria-current="page">CONTACT</a><span class="mobile-caption">ORIENTIVE · HOSPITALITY GROWTH PARTNER</span></nav>
-<main id="content" tabindex="-1" class="ux-page orv-v212">
-<section class="v212-intro"><div class="ux-wrap"><p class="v212-label">서비스 상담</p><h1>숙박시설 무료 진단 및 상담 신청</h1><p>시설의 운영 현황과 주요 과제를 알려주시면 필요한 지원 범위를 함께 검토합니다.</p></div></section>
-<section class="ux-section" id="inquiry"><div class="ux-wrap ux-contact-split"><div><h2 class="ux-heading">상담 안내</h2><p class="ux-body">숙소의 현재 운영 상황과 주요 고민을 알려주세요. 제출 자료를 검토해 무료 초기 진단 대상 숙소를 선정하고, 필요한 사항은 개별 안내드립니다.</p><div class="ux-diagnosis"><h3>상담 신청 시 준비 자료</h3><ol><li>시설명 및 소재지</li><li>객실 수와 시설 규모</li><li>숙소의 내·외부 사진</li><li>현재 운영 현황과 주요 고민</li><li>담당자 성함 및 연락처</li></ol><p>무료 초기 진단은 제출 자료 검토 후 선정된 숙박시설을 대상으로 진행합니다.</p></div></div>
-<noscript><p class="ux-body">상담 내용은 <a href="mailto:orientgroup@naver.com">orientgroup@naver.com</a>으로 보내주세요. 문의 양식은 JavaScript를 켜면 사용할 수 있습니다.</p><style>#orientContactForm{display:none!important}</style></noscript><form class="ux-form" id="orientContactForm"><div class="ux-field"><label for="inqType">문의 유형 *</label><select id="inqType" required><option value="숙소 성장 진단 상담">무료 진단 신청</option><option value="일반 상담">일반 상담</option><option value="서비스 견적 요청">서비스 견적 요청</option></select></div>
-<div class="ux-field-row"><div class="ux-field"><label for="inqName">담당자 성함 *</label><input id="inqName" required autocomplete="name" maxlength="80" placeholder="성함"></div><div class="ux-field"><label for="inqPhone">연락처 *</label><input id="inqPhone" required type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="010-0000-0000"></div></div>
-<div class="ux-field"><label for="inqEmail">이메일 *</label><input id="inqEmail" required type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="example@email.com"></div>
-<div class="ux-field"><label for="inqProperty">숙소명 *</label><input id="inqProperty" required maxlength="120" placeholder="운영 중인 숙소명"></div>
-<div class="ux-field-row"><div class="ux-field"><label for="inqCategory">시설 유형</label><select id="inqCategory"><option value="미선택">선택 안 함</option><option>펜션</option><option>풀빌라</option><option>호텔·리조트</option><option>글램핑·캠핑장</option><option>기타</option></select></div><div class="ux-field"><label for="inqRegion">소재 지역</label><input id="inqRegion" maxlength="100" placeholder="예: 강원도 평창군"></div></div>
-<div class="ux-field"><label for="inqRooms">객실 수 및 시설 규모</label><input id="inqRooms" maxlength="200" placeholder="예: 객실 25실, 부대시설 포함"></div><div class="ux-field"><label for="inqPhotos">숙소 사진 공유 링크 (선택)</label><input id="inqPhotos" type="url" maxlength="500" placeholder="https://"><small>사진은 이메일 작성 화면에서 직접 첨부하셔도 됩니다.</small></div><div class="ux-field"><label for="inqProgram">관심 프로그램</label><select id="inqProgram"><option value="미정">상담 후 추천받기</option><option value="BASIC">BASIC · 온라인 환경 진단</option><option value="GROWTH">GROWTH · 판매 구조 개선</option><option value="PREMIUM">PREMIUM · 고객 접점 확대</option></select></div>
-<div class="ux-field"><label for="inqMessage">현재 고민 및 문의 내용 *</label><textarea id="inqMessage" required maxlength="3000" placeholder="예약률, 매출, 마케팅, 운영 방식 등 주요 고민을 알려주세요."></textarea></div>
 
-<div class="ux-email-notice"><h3>이메일 접수 안내</h3><p>입력한 정보는 이메일 작성에 사용되며 홈페이지에 저장되지 않습니다. 이메일 앱에서 직접 발송해야 상담 요청이 전달됩니다.</p><label class="ux-confirm"><input id="inqConfirm" type="checkbox" required> 안내 내용을 확인했습니다.</label></div><div class="ux-email-actions"><button type="submit">이메일로 문의하기</button><button type="button" id="inqCopy">문의 내용 복사</button></div><p id="inqStatus" class="ux-disclaimer" role="status" aria-live="polite">이메일 앱이 열리지 않으면 문의 내용을 복사하여 orientgroup@naver.com으로 보내주세요.</p>
-<div class="ux-copy-preview" id="inqPreview" hidden><label for="inqPreviewText">복사할 문의 내용</label><textarea id="inqPreviewText" readonly rows="12" spellcheck="false" aria-describedby="inqStatus"></textarea></div>
-</form></div></section>
-<section class="ux-section is-ice"><div class="ux-wrap"><h2 class="ux-heading">직접 문의</h2><p class="ux-body">숙박사업 운영과 서비스 관련 문의는 공식 이메일로 전달해 주세요.</p><dl class="ux-contact-info"><div><dt>EMAIL</dt><dd><a href="mailto:orientgroup@naver.com">orientgroup@naver.com</a></dd></div><div><dt>COMPANY</dt><dd>주식회사 오리엔트리조트 · ORIENTIVE</dd></div><div><dt>ADDRESS</dt><dd>강원특별자치도 평창군 봉평면 태기로 80-56</dd></div></dl></div></section></main>
+<main class="contact-main" id="content" tabindex="-1">
+<section class="contact-hero"><div class="contact-shell"><p class="contact-kicker">숙박시설 상담</p><h1>숙박시설 무료 진단 및 상담 신청</h1><p>시설의 현황과 주요 과제를 알려주시면 필요한 지원 범위를 함께 검토합니다. 아래 양식은 이메일 작성에 활용되며 홈페이지에 자동 접수되지 않습니다.</p></div></section>
+<section><div class="contact-shell contact-layout">
+<div class="contact-guidance"><h2>상담 안내</h2><p>운영 중인 숙소와 주요 고민을 알려주세요. 자료를 토대로 상황을 살펴보고 필요한 서비스와 협력 범위를 논의합니다.</p>
+<h3>진행 방식</h3><ol class="contact-steps"><li><span>01</span>숙소 현황과 문의 내용을 작성합니다.</li><li><span>02</span>이메일 앱이 열리면 직접 발송합니다.</li><li><span>03</span>전달된 자료를 확인해 필요한 사항을 안내합니다.</li></ol>
+<div class="contact-eligibility"><strong>무료 초기 진단 대상 안내</strong>무료 초기 진단은 제출 자료 검토 후 선정된 숙박시설을 대상으로 진행합니다. 모든 신청에 진단 제공이 확정되는 것은 아닙니다.</div>
+<h3>준비하면 좋은 자료</h3><ol class="contact-steps"><li><span>·</span>시설명과 소재지, 객실 수</li><li><span>·</span>대표 사진이나 숙소를 확인할 수 있는 링크</li><li><span>·</span>현재 운영 상황과 가장 큰 고민</li></ol>
+</div>
+<form id="orientContactForm" class="contact-form" novalidate>
+<p class="contact-required-note">* 표시는 필수 입력 항목입니다.</p>
+<fieldset><legend>문의 및 담당자 정보</legend><div class="contact-fields">
+<div class="contact-field contact-field--wide"><label for="inqType">문의 유형 <span class="required">*</span></label><select id="inqType" name="type" required><option value="숙소 성장 진단 상담">무료 진단 신청</option><option value="일반 상담">일반 상담</option><option value="서비스 견적 요청">서비스 견적 요청</option></select></div>
+<div class="contact-field"><label for="inqName">담당자 성함 <span class="required">*</span></label><input id="inqName" name="name" required autocomplete="name" maxlength="80" placeholder="성함"></div>
+<div class="contact-field"><label for="inqPhone">연락처 <span class="required">*</span></label><input id="inqPhone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="010-0000-0000"></div>
+<div class="contact-field contact-field--wide"><label for="inqEmail">이메일 <span class="required">*</span></label><input id="inqEmail" name="email" required type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="example@email.com"></div>
+</div></fieldset>
+<fieldset><legend>시설 및 상담 내용</legend><div class="contact-fields">
+<div class="contact-field contact-field--wide"><label for="inqProperty">숙소명 <span class="required">*</span></label><input id="inqProperty" name="property" required maxlength="120" placeholder="운영 중인 숙소명"></div>
+<div class="contact-field"><label for="inqCategory">시설 유형</label><select id="inqCategory" name="category"><option value="미선택">선택 안 함</option><option>펜션</option><option>풀빌라</option><option>호텔·리조트</option><option>글램핑·캠핑장</option><option>기타</option></select></div>
+<div class="contact-field"><label for="inqRegion">소재 지역</label><input id="inqRegion" name="region" maxlength="100" placeholder="예: 강원도 평창군"></div>
+<div class="contact-field"><label for="inqRooms">객실 수 및 시설 규모</label><input id="inqRooms" name="rooms" maxlength="200" placeholder="예: 객실 25실"></div>
+<div class="contact-field"><label for="inqPhotos">숙소 사진 공유 링크</label><input id="inqPhotos" name="photos" type="url" inputmode="url" maxlength="500" placeholder="https://"><small>선택 항목입니다. 사진은 이메일 작성 화면에서 직접 첨부할 수 있습니다.</small></div>
+<div class="contact-field contact-field--wide"><label for="inqProgram">관심 프로그램</label><select id="inqProgram" name="program"><option value="미정">상담 후 추천받기</option><option value="BASIC">BASIC · 온라인 환경 진단</option><option value="GROWTH">GROWTH · 판매 구조 개선</option><option value="PREMIUM">PREMIUM · 고객 접점 확대</option></select></div>
+<div class="contact-field contact-field--wide"><label for="inqMessage">현재 고민 및 문의 내용 <span class="required">*</span></label><textarea id="inqMessage" name="message" rows="5" required maxlength="3000" placeholder="예약률, 매출, 운영 방식 등 가장 개선하고 싶은 내용을 적어 주세요."></textarea></div>
+</div></fieldset>
+<div class="contact-handoff"><h3>이메일 발송 안내</h3><p>입력한 정보는 <strong>이메일 작성 화면을 여는 데만 사용</strong>되며 이 웹사이트에는 저장되지 않습니다. 이메일 앱에서 <strong>직접 보내기</strong>를 눌러야 문의가 전달됩니다. 이 화면만 닫으면 접수되지 않습니다.</p>
+<label class="contact-confirm" for="inqConfirm"><input id="inqConfirm" name="confirm" type="checkbox" required><span>위 내용을 확인했습니다. <span class="required">*</span></span></label></div>
+<div class="contact-actions"><button type="submit">이메일 작성 화면 열기</button><button type="button" id="inqCopy">문의 내용 복사</button></div>
+<p class="contact-status" id="inqStatus" role="status" aria-live="polite">이메일 앱을 사용할 수 없다면 문의 내용을 복사해 orientgroup@naver.com으로 직접 보내주세요.</p>
+<div class="contact-preview" id="inqPreview" hidden><label for="inqPreviewText">복사할 문의 내용</label><textarea id="inqPreviewText" readonly rows="12" spellcheck="false" aria-describedby="inqStatus"></textarea></div>
+</form>
+</div></section>
+<section class="contact-direct"><div class="contact-shell"><div><h2>이메일로 직접 문의하기</h2><p>일반 상담이나 서비스 견적 문의는 공식 이메일로도 전달할 수 있습니다.</p></div><dl class="contact-info"><div><dt>이메일</dt><dd><a href="mailto:orientgroup@naver.com">orientgroup@naver.com</a></dd></div><div><dt>회사</dt><dd>주식회사 오리엔트리조트 · ORIENTIVE</dd></div><div><dt>주소</dt><dd>강원특별자치도 평창군 봉평면 태기로 80-56</dd></div></dl></div></section>
+</main>
 <footer class="footer site-footer" id="footer"><div class="sf-shell">
 
  <div class="sf-top">
@@ -102,6 +59,6 @@ body .orv-v212 .ux-copy-preview textarea{display:block;width:100%;min-height:240
   </div>
  </div>
  <div class="sf-bottom"><span>© 2026 <strong>ORIENTIVE</strong>. All rights reserved.</span><span>ORIENTIVE · 주식회사 오리엔트리조트</span><button class="site-back-top" type="button" aria-label="페이지 맨 위로 이동" title="맨 위로">↑</button></div>
- </div></footer><script defer src="../assets/js/navigation.js?v=20261214-v312"></script>
-<script defer src="../assets/js/contact.js?v=20261214-v311"></script><script defer src="../assets/js/cursor-accent.js?v=20261113"></script>
-<script defer src="../assets/js/sitemap-dropdown-2026.js?v=20261214-v312"></script></body></html>
+ </div></footer>
+<script defer src="../assets/js/navigation.js?v=20261214-v312"></script><script defer src="../assets/js/contact.js?v=20261214-v316"></script><script defer src="../assets/js/sitemap-dropdown-2026.js?v=20261214-v312"></script>
+</body></html>
