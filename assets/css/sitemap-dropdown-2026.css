@@ -46,7 +46,7 @@
 .site-header .orv-nav-dropdown{
  box-sizing:border-box;position:absolute;top:calc(100% + 10px);z-index:170;
  width:344px;max-width:calc(100vw - 48px);padding:8px;
- background:#fff;color:var(--orv-navigation-ink);border:1px solid #DDE1E5;border-radius:0;
+ background:#fff;color:var(--orv-navigation-ink);border:1px solid #DDE1E5;border-radius:8px;
  box-shadow:0 16px 35px #101F3514;
  opacity:0;visibility:hidden;transform:translateY(5px);
  transition:opacity .16s ease,visibility .16s ease,transform .16s ease;
@@ -59,14 +59,14 @@
 .site-header .orv-nav-dropdown .orv-nav-list-entry{
  box-sizing:border-box;display:flex;align-items:center;width:100%;min-height:46px;
  padding:10px 12px;border:0;border-bottom:1px solid #EEF0F2;
- background:transparent;color:#101F35;
+ background:transparent;color:#101F35;border-radius:5px;
  font:500 14px/1.55 var(--orv-navigation-font);letter-spacing:-.03em;
  white-space:normal;word-break:keep-all;overflow-wrap:break-word;text-decoration:none;
 }
 .site-header .orv-nav-dropdown .orv-nav-list-entry:last-child{border-bottom:0}
 .site-header .orv-nav-dropdown .orv-nav-list-overview{
  box-sizing:border-box;display:block;margin:6px 0 0;padding:12px;
- border:0;border-top:1px solid #DDE1E5;background:#F7F8FA;color:#45515E;
+ border:0;border-top:1px solid #DDE1E5;border-radius:5px;background:#F7F8FA;color:#45515E;
  font:500 12px/1.6 var(--orv-navigation-font);letter-spacing:-.025em;
 }
 .site-header .orv-nav-dropdown a:hover,.site-header .orv-nav-dropdown a:focus-visible{background:#F1F4F7;color:#101F35;transform:none}
