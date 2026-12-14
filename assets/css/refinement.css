@@ -3,16 +3,11 @@
 :root{--ref-ink:#242d2d;--ref-sub:#606d6b;--ref-paper:#f6f6f4;--ref-line:#d9ddda;--ref-accent:#91adbe}
 html{scroll-padding-top:72px}
 body{font-size:15px;line-height:1.7;letter-spacing:-.018em}
-.site-header.header,.site-header.header.scrolled{height:66px!important;padding:0 clamp(24px,4.4vw,74px)!important;gap:24px!important}
-.site-header .site-logo img{width:clamp(122px,9.4vw,148px)!important;height:auto!important;max-height:36px!important}
-.site-header .site-nav{gap:clamp(18px,2.3vw,34px)!important}
-.site-header .site-nav a{font-size:11px!important;letter-spacing:.095em!important;font-weight:500!important}
-.site-header .site-nav .site-cta{padding:11px 18px!important;gap:19px!important;font-size:11px!important;font-weight:700!important;min-height:38px}
-.site-header .site-nav .site-cta span{font-size:12px}
+
 .container{width:min(1320px,calc(100% - 11vw))}
-h1,h2,h3{font-weight:600!important;letter-spacing:-.052em!important}
-h1{font-size:clamp(43px,5.4vw,78px)!important;line-height:1.17!important;max-width:940px!important}
-h2{font-size:clamp(32px,3.4vw,52px)!important;line-height:1.24!important;margin:14px 0 24px!important}
+main h1,main h2,main h3{font-weight:600!important;letter-spacing:-.052em!important}
+main h1{font-size:clamp(43px,5.4vw,78px)!important;line-height:1.17!important;max-width:940px!important}
+main h2{font-size:clamp(32px,3.4vw,52px)!important;line-height:1.24!important;margin:14px 0 24px!important}
 .eyebrow{font-size:10px!important;letter-spacing:.18em!important}
 .lead{font-size:clamp(15px,1.2vw,17px)!important;line-height:1.8}
 .section{padding:clamp(80px,7.6vw,112px) 0!important}
@@ -61,27 +56,14 @@ h2{font-size:clamp(32px,3.4vw,52px)!important;line-height:1.24!important;margin:
 .site-card h2{font-size:clamp(22px,2.1vw,30px)!important;margin:10px 0!important}
 .site-card p{font-size:13px!important;line-height:1.8!important}
 .site-note{font-size:12px!important}
-.site-footer .sf-shell{padding:75px clamp(24px,4.4vw,74px) 25px!important}
-.site-footer .sf-cta{padding-bottom:55px!important}
-.site-footer .sf-cta h2{font-size:clamp(29px,3.3vw,49px)!important;line-height:1.25!important;font-weight:500!important}
-.site-footer .sf-cta-button{padding:16px 21px!important;font-size:12px!important}
-.site-footer .sf-top{padding:52px 0 65px!important}
-.site-footer .sf-brand img{width:clamp(185px,19vw,275px)!important}
-.site-footer .sf-tagline{font-size:15px!important}
-.site-footer .sf-desc{font-size:12px!important}
-.site-footer .sf-links a{font-size:13px!important}
-.site-back-top{width:38px!important;height:38px!important}
-@media(min-width:761px) and (max-width:1100px){.sectiontop h2{max-width:610px}.site-header .site-nav{gap:16px!important}.site-header .site-logo img{width:130px!important}}
+
+@media(min-width:761px) and (max-width:1100px){.sectiontop h2{max-width:610px}}
 @media(max-width:760px){
  html{scroll-padding-top:62px}
- .site-header.header,.site-header.header.scrolled{height:62px!important;padding:0 6vw!important}
- .site-header .site-logo img{width:126px!important;max-height:28px!important}
- .site-header .site-menu-toggle{width:37px!important;height:37px!important}
- .site-mobile-menu.overlaymenu{inset:62px 0 0!important;padding:28px 7vw 36px!important}
- .site-mobile-menu a{font-size:clamp(23px,6.5vw,32px)!important;min-height:60px!important}
+
  .container{width:calc(100% - 12vw)!important}
- h1{font-size:clamp(36px,8.5vw,52px)!important}
- h2{font-size:clamp(29px,7vw,40px)!important}
+ main h1{font-size:clamp(36px,8.5vw,52px)!important}
+ main h2{font-size:clamp(29px,7vw,40px)!important}
  .section{padding:74px 0!important}
  .sectiontop{margin-bottom:34px!important;display:block!important}
  .sectiontop p{margin-top:16px!important;font-size:14px!important;max-width:560px!important}
@@ -108,22 +90,13 @@ h2{font-size:clamp(32px,3.4vw,52px)!important;line-height:1.24!important;margin:
  .site-cards{grid-template-columns:1fr!important;margin-top:35px!important}
  .site-card{min-height:185px!important;padding:24px!important}
  .site-card h2{font-size:24px!important}
- .site-footer .sf-shell{padding:58px 7vw 25px!important}
- .site-footer .sf-cta h2{font-size:clamp(30px,7vw,43px)!important}
- .site-footer .sf-top{padding:43px 0 52px!important}
- .site-footer .sf-brand img{width:min(60vw,245px)!important}
+
 }
 @media(max-width:480px){.problems{grid-template-columns:1fr!important}.problem{border-right:0!important;padding:19px 0!important}.problem:first-child{padding-left:0!important}.problem h3{margin:14px 0 7px!important}.orient-story__heading{font-size:clamp(32px,8.2vw,42px)!important}.orient-story__cta{margin-top:24px!important}}
-@media(prefers-reduced-motion:reduce){.plan,.site-header,.orient-story__content{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.plan,.orient-story__content{transition:none!important}}
 
 /* CTA palette: orange is reserved for small brand accents, never button fills. */
-.site-header .site-nav .site-cta{
-  background:#f4f4f1!important;color:#152736!important;
-  border:1px solid rgba(255,255,255,.7)!important;
-}
-.site-header .site-nav .site-cta:hover{
-  background:#fff!important;color:#152736!important;
-}
+
 .orient-story__cta,.btn.teal{
   background:#f4f4f1!important;color:#132839!important;
   border:1px solid #f4f4f1!important;
@@ -131,14 +104,6 @@ h2{font-size:clamp(32px,3.4vw,52px)!important;line-height:1.24!important;margin:
 .orient-story__cta:hover,.btn.teal:hover{
   background:#fff!important;border-color:#fff!important;color:#132839!important;
 }
-.site-footer .sf-cta-button{
-  background:#f4f4f1!important;color:#132839!important;
-  border:1px solid #f4f4f1!important;
-}
-.site-footer .sf-cta-button:hover{
-  background:#fff!important;color:#132839!important;
-}
-.site-back-top:hover{background:#f4f4f1!important;color:#132839!important}
 
 /* 2026 refinement of interior pages: aligned editorial hierarchy, varied card rhythm */
 .site-page{background:#f7f7f4!important;color:#1f2d33!important}
@@ -162,37 +127,15 @@ h2{font-size:clamp(32px,3.4vw,52px)!important;line-height:1.24!important;margin:
 
 /* Navy and white-only palette: neutral primary interactions, no orange. */
 :root{--brand-orange:#a9bdc8;--hf-orange:#c4d3dd}
-.site-header .site-nav .site-cta{background:#f4f6f7!important;color:#102635!important;border-color:#f4f6f7!important}
-.site-header .site-nav .site-cta:hover{background:#fff!important;color:#102635!important}
-.site-header .site-nav a:not(.site-cta)::after{background:#c4d3dd!important}
-.site-header .site-nav a:hover,.site-header .site-nav a[aria-current="page"]{color:#c4d3dd!important}
-.site-footer .sf-cta-button,.orient-story__cta,.btn.teal{background:#f4f6f7!important;color:#102635!important;border-color:#f4f6f7!important}
-.site-footer .sf-cta-button:hover,.orient-story__cta:hover,.btn.teal:hover{background:#fff!important;color:#102635!important}
-.site-footer .sf-label,.site-footer .sf-overline{color:#b8cbd5!important}
-.site-mobile-menu a[aria-current="page"],.site-mobile-menu .menu-contact{color:#c4d3dd!important}
+
+.orient-story__cta,.btn.teal{background:#f4f6f7!important;color:#102635!important;border-color:#f4f6f7!important}
+.orient-story__cta:hover,.btn.teal:hover{background:#fff!important;color:#102635!important}
+
 .site-page .site-note{border-left-color:#9bb5c5!important}
 .site-page .site-kicker,.site-page .site-card .num{color:#557589!important}
 .orient-story__eyebrow,.orient-story__progress span.is-active{color:#c4d3dd!important;background-color:#c4d3dd}
 :focus-visible{outline-color:#91adbe!important}
 
 /* ORIENTIVE verified company footer · 2026 */
-.site-footer .sf-col-company{min-width:0}
-.site-footer .sf-business{display:grid;gap:11px;margin:0}
-.site-footer .sf-business>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
-.site-footer .sf-business dt{margin:0;color:#8ea3b0;font-size:11px;line-height:1.7;font-weight:400;white-space:nowrap}
-.site-footer .sf-business dd{margin:0;color:#d8e4e9;font-size:12px;line-height:1.7;overflow-wrap:anywhere;word-break:keep-all}
-.site-footer .sf-business dd a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(216,228,233,.45);padding-bottom:2px}
-.site-footer .sf-business dd a:hover{color:#fff;border-color:#fff}
-.site-footer .sf-top{grid-template-columns:minmax(0,1.45fr) minmax(130px,.45fr) minmax(295px,.85fr)!important;gap:clamp(28px,4vw,76px)!important}
-@media(max-width:1050px){.site-footer .sf-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}.site-footer .sf-col-brand{grid-column:1/-1}}
-@media(max-width:680px){.site-footer .sf-top{grid-template-columns:1fr!important;gap:35px!important}.site-footer .sf-col-brand{grid-column:auto}.site-footer .sf-business>div{grid-template-columns:92px minmax(0,1fr)}}
 
 /* Primary and mobile navigation typography: Pretendard */
-.site-header .site-nav,
-.site-header .site-nav a,
-.site-header .site-nav .site-cta,
-.site-mobile-menu,
-.site-mobile-menu a,
-.site-mobile-menu .menu-contact {
-  font-family: "Pretendard", "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif !important;
-}

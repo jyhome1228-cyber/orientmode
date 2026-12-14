@@ -10,7 +10,6 @@
     const scrolled=window.scrollY>28;
     header.classList.toggle('scrolled',scrolled);
     if(header.classList.contains('is-home')) header.classList.toggle('at-top',!scrolled);
-    backToTop?.classList.toggle('is-visible',window.scrollY>620);
   };
   setHeader();window.addEventListener('scroll',setHeader,{passive:true});
   let backgroundState=[];

@@ -1,10 +1,6 @@
 /* ORIENTIVE hotel operations — concrete services, connected expertise, operating experience */
 body.op-page{padding-top:76px!important}
-body.op-page>.site-header.header,
-body.op-page>.site-header.header.scrolled{
- height:76px!important;min-height:76px!important;
- padding-inline:max(4.5vw,calc((100% - 1440px)/2))!important
-}
+
 body.op-page a{text-decoration:none}
 .op-detail{
  --op-ink:#173343;--op-body:#405865;--op-muted:#536c79;
@@ -84,7 +80,7 @@ body.op-page a{text-decoration:none}
 .op-closing__content>p:first-child{font-size:16px;line-height:1.9;color:var(--op-body);margin-bottom:24px}
 .op-closing__note{font-size:12px;line-height:1.85;color:var(--op-muted);margin-top:19px!important;max-width:560px}
 @media(min-width:761px) and (max-width:1060px){
- body.op-page .site-mobile-menu.open{top:76px!important;inset-block-start:76px!important}
+
  .op-hero__layout{gap:28px}
  .op-detail h1{font-size:31px!important}
  .op-hero__lead{font-size:15px}
@@ -98,8 +94,7 @@ body.op-page a{text-decoration:none}
 }
 @media(max-width:760px){
  body.op-page{padding-top:70px!important}
- body.op-page>.site-header.header,body.op-page>.site-header.header.scrolled{height:70px!important;min-height:70px!important;padding-inline:6vw!important}
- body.op-page .site-mobile-menu,body.op-page .site-mobile-menu.open{top:70px!important;inset-block-start:70px!important}
+
  .op-container{width:calc(100% - 12vw)}
  .op-detail h1{font-size:clamp(27px,6.7vw,35px)!important;letter-spacing:-.045em!important}
  .op-detail h2{font-size:clamp(25px,6.1vw,31px)!important}
@@ -147,11 +142,9 @@ body.op-page a{text-decoration:none}
 }
 @media(prefers-reduced-motion:reduce){.op-button,.op-project__image img{transition:none}}
 
-
 /* 2026-11-23: single, legible detail category instead of breadcrumb */
 .op-detail .op-hero__category{margin:0 0 19px!important;font-size:17px!important;line-height:1.55!important;font-weight:600!important;letter-spacing:-.02em!important;color:#e0ecf1!important}
 @media(max-width:760px){.op-detail .op-hero__category{font-size:16px!important;margin-bottom:16px!important}}
-
 
 /* Distinct hotel sales and marketing booking journey */
 .op-journey{padding-top:54px!important;padding-bottom:72px!important;background:#f2f5f6}
@@ -161,7 +154,6 @@ body.op-page a{text-decoration:none}
 .op-journey__grid h3{font-size:23px!important;line-height:1.45!important}
 .op-journey__grid p{font-size:15px;line-height:1.85;color:#405865;margin-top:15px!important}
 @media(max-width:760px){.op-journey{padding:49px 0!important}.op-journey__grid{grid-template-columns:1fr;gap:29px}.op-journey__grid article{padding-top:20px}.op-journey__grid h3{font-size:21px!important}}
-
 
 /* Sales marketing: editorial visuals instead of repeated operation-site photography */
 .op-marketing-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.2vw,48px)}
@@ -179,7 +171,6 @@ body.op-page a{text-decoration:none}
 .op-marketing-principles h3{font-size:23px!important;line-height:1.48!important}
 .op-marketing-principles__note{font-size:11px;color:#667c87;line-height:1.7;margin-top:20px!important}
 @media(max-width:760px){.op-marketing-principles{grid-template-columns:1fr;gap:40px}.op-marketing-principles__visual-inner{padding:19px}.op-visual-bars{gap:9px}.op-visual-season{gap:5px}.op-visual-season span{font-size:9px}.op-marketing-principles h3{font-size:22px!important}}
-
 
 /* Lodging assets and space improvement — unique architectural graphics */
 .op-development .op-dev-hero-art{aspect-ratio:1.66;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:28px 34px;background:#dce7eb;color:#244a5e;overflow:hidden}
@@ -207,7 +198,6 @@ body.op-page a{text-decoration:none}
 .op-dev-stages{gap:5px}
 }
 
-
 /* Investment detail: conceptual asset and operating-value illustrations */
 .op-fin-hero{aspect-ratio:1.66;background:#dde7eb;color:#244858;display:flex;flex-direction:column;justify-content:space-between;padding:27px 31px;min-width:0}
 .op-fin-hero__eyebrow,.op-fin-hero__caption{font-size:11px;letter-spacing:.12em;font-weight:650}
@@ -226,7 +216,6 @@ body.op-page a{text-decoration:none}
 .op-fin-visual__layers i:nth-child(3){background:#91acb7;color:#193948}
 .op-fin-cards h3{font-size:23px!important}
 @media(max-width:760px){.op-fin-hero{padding:20px;aspect-ratio:1.65}.op-fin-hero__diagram{width:100%}.op-fin-hero__center{padding:13px;font-size:16px}.op-fin-hero__nodes span{font-size:11px;padding:12px 2px}.op-fin-cards{grid-template-columns:1fr;gap:35px}.op-fin-visual{padding:19px}.op-fin-visual__layers i{font-size:12px;padding:18px 4px}}
-
 
 /* Membership & partnerships: dedicated network-based visual language */
 .op-member-hero{aspect-ratio:1.66;min-width:0;background:#e3ecef;color:#22485d;padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
@@ -247,7 +236,6 @@ body.op-page a{text-decoration:none}
 .op-member-cards h3{font-size:23px!important}
 @media(max-width:760px){.op-member-hero{padding:20px;aspect-ratio:1.65}.op-member-hero__center{font-size:15px;padding:13px 23px}.op-member-hero__nodes{gap:6px}.op-member-hero__nodes span{padding:14px 3px;font-size:11px}.op-member-cards{grid-template-columns:1fr;gap:36px}.op-member-visual{padding:19px}.op-member-visual__grid{gap:6px}.op-member-visual__grid i{font-size:11px;padding:16px 2px}}
 
-
 /* Brand and mixed-use hospitality - distinct editorial diagram visual style */
 .op-brand-hero{aspect-ratio:1.66;background:#e4e9e7;color:#244451;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;min-width:0}
 .op-brand-hero__label,.op-brand-hero__foot,.op-brand-example>span{font-size:11px;letter-spacing:.13em;font-weight:650}
@@ -266,7 +254,6 @@ body.op-page a{text-decoration:none}
 .op-brand-example__tiles b:nth-child(3){background:#a4bdb6;color:#20464a}
 .op-brand-examples h3{font-size:23px!important}
 @media(max-width:760px){.op-brand-hero{aspect-ratio:1.65;padding:20px}.op-brand-hero__mosaic{width:90%;gap:6px}.op-brand-hero__mosaic span{padding:10px;font-size:11px}.op-brand-examples{grid-template-columns:1fr;gap:37px}.op-brand-example{padding:18px}.op-brand-example__tiles{gap:6px}.op-brand-example__tiles b{font-size:10px;padding:17px 3px}}
-
 
 /* Hospitality development editorial refinement — remove schematic, placeholder-like visuals */
 .op-development .op-hero__image--development{margin:0;overflow:hidden;aspect-ratio:1.66;background:#233947}

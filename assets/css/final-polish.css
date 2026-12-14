@@ -1,27 +1,12 @@
 /* Final sitewide visual hierarchy, typography and footer consistency */
 html{scroll-behavior:smooth}
 body{font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-.site-header .site-nav a,.site-mobile-menu a{font-family:"Pretendard","Pretendard Variable",sans-serif!important;letter-spacing:.025em!important;font-size:12px!important;font-weight:500!important}
-.site-header .site-nav .site-cta{font-size:12px!important;font-weight:550!important;padding:11px 18px!important;min-height:40px}
-.site-header .site-logo img{width:clamp(122px,9.3vw,145px)!important}
-.site-footer .sf-cta h2{font-family:"Pretendard","Pretendard Variable",sans-serif!important;font-size:clamp(29px,3vw,45px)!important;letter-spacing:-.05em!important;line-height:1.32!important;font-weight:500!important}
-.site-footer .sf-tagline{font-size:15px!important;font-weight:550!important}
-.site-footer .sf-desc,.site-footer .sf-business dd{font-size:12px!important;line-height:1.85!important}
-.site-footer .sf-label{font-size:11px!important;letter-spacing:.09em!important}
-.site-footer .sf-bottom{font-size:11px!important;line-height:1.8!important}
-.site-footer .sf-cta-button{padding:14px 21px!important;gap:26px!important;font-weight:550!important}
-.site-footer .sf-business dt{font-size:11px!important}
-@media(max-width:760px){.site-header .site-logo img{width:126px!important}.site-mobile-menu a{font-size:clamp(23px,6vw,31px)!important}.site-footer .sf-cta h2{font-size:clamp(29px,7vw,40px)!important}}
 
 /* V2 restrained visual hierarchy — 1440px reference, no oversized titles */
 :root{--page-navy:#102635;--page-ink:#263743;--page-sub:#637681;--page-line:#d8e1e4}
 html{scroll-padding-top:68px}
 body{font-size:15px!important;line-height:1.7}
-.site-header.header,.site-header.header.scrolled{height:60px!important;padding-inline:clamp(28px,3.6vw,66px)!important}
-.site-header .site-logo img{width:clamp(112px,8.1vw,132px)!important;max-height:26px!important}
-.site-header .site-nav{gap:clamp(17px,1.85vw,29px)!important}
-.site-header .site-nav a{font-size:11px!important;font-weight:500!important;letter-spacing:.025em!important}
-.site-header .site-nav .site-cta{font-size:11px!important;padding:9px 17px!important;min-height:36px!important}
+
 .ux-wrap,.about-wrap,.service-wrap,.sol-wrap,.orv-wrap{width:min(1190px,calc(100% - 12vw))!important}
 .ux-page .ux-hero,.about-page .about-intro,.service-page .service-hero,.sol-page .sol-intro{
  min-height:clamp(500px,74svh,680px)!important;height:auto!important;align-items:center!important;
@@ -69,11 +54,10 @@ body{font-size:15px!important;line-height:1.7}
 .sol-page .sol-tab strong{font-size:19px!important}
 .sol-page .sol-panel h3{font-size:25px!important}
 .sol-page .sol-panel__top b{font-size:25px!important}
-.site-footer .sf-brand img{width:clamp(180px,18vw,255px)!important}
+
 @media(max-width:760px){
  html{scroll-padding-top:60px}
- .site-header.header,.site-header.header.scrolled{height:60px!important;padding-inline:6vw!important}
- .site-header .site-logo img{width:119px!important}
+
  .ux-wrap,.about-wrap,.service-wrap,.sol-wrap,.orv-wrap{width:calc(100% - 12vw)!important}
  .ux-page .ux-hero,.about-page .about-intro,.service-page .service-hero,.sol-page .sol-intro{min-height:clamp(430px,70svh,590px)!important}
  .ux-page .ux-hero .ux-wrap,.about-page .about-intro .about-wrap,.service-page .service-hero .service-wrap,.sol-page .sol-intro .sol-wrap{
@@ -145,93 +129,19 @@ html.orv-fullpage-active main>.orv-final>.orv-wrap{
  max-width:var(--site-grid-max)!important;
  margin-inline:auto!important;
 }
-.site-header.header,.site-header.header.scrolled{
- padding-left:max(var(--site-grid-gutter),calc((100% - var(--site-grid-max))/2))!important;
- padding-right:max(var(--site-grid-gutter),calc((100% - var(--site-grid-max))/2))!important;
-}
-.site-footer .sf-shell{
- max-width:var(--site-grid-max)!important;
- width:min(var(--site-grid-max),calc(100% - var(--site-grid-gutter)*2))!important;
- padding:66px 0 27px!important;
- margin-inline:auto!important;
-}
-.site-footer .sf-top,.site-footer .sf-bottom,.site-footer .sf-cta{
- max-width:100%!important;margin-left:0!important;margin-right:0!important;
-}
+
 /* Last content section already calls for consultation; do not repeat the same huge CTA in footer. */
-.site-footer .sf-cta{display:none!important}
-.site-footer .sf-top{padding:0 0 48px!important}
+
 @media(max-width:900px){
  :root{--site-grid-gutter:28px}
- .site-footer .sf-shell{padding:52px 0 24px!important}
+
 }
 @media(max-width:760px){
  :root{--site-grid-gutter:6vw}
- .site-header.header,.site-header.header.scrolled{padding-left:6vw!important;padding-right:6vw!important}
- .site-footer .sf-shell{padding:44px 0 24px!important}
- .site-footer .sf-top{padding:0 0 35px!important}
+
 }
 
 /* Official wide ORIENTIVE wordmark 600:47 ratio */
-.site-header .site-logo img{width:clamp(148px,11.5vw,178px)!important;height:auto!important;max-height:22px!important}
-.site-footer .sf-brand img{width:clamp(200px,20vw,280px)!important;height:auto!important}
+
 .orv-opening .orv-opening__logo{width:clamp(170px,23vw,255px)!important;height:auto!important}
-@media(max-width:760px){.site-header .site-logo img{width:149px!important;max-height:18px!important}.site-footer .sf-brand img{width:min(65vw,235px)!important}.orv-opening .orv-opening__logo{width:min(68vw,225px)!important}}
-
-/* Header navigation readability adjustment — Nov 11 */
-@media(min-width:761px){
- .site-header .site-nav a:not(.site-cta){font-size:14px!important;font-weight:500!important;letter-spacing:.015em!important}
- .site-header .site-nav .site-cta{font-size:13px!important;font-weight:600!important;min-height:40px!important;padding:10px 19px!important}
- .site-header .site-nav{gap:clamp(19px,2vw,31px)!important}
-}
-
-/* Header consultation CTA — restrained editorial link, no white capsule */
-@media(min-width:761px){
- .site-header .site-nav a.site-cta{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  gap:17px!important;margin-left:8px!important;
-  border:0!important;border-bottom:1px solid rgba(224,235,242,.65)!important;
-  border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;color:#f2f6f9!important;
-  padding:8px 0 9px!important;min-height:0!important;height:auto!important;
-  font-family:"Pretendard","Pretendard Variable",sans-serif!important;
-  font-size:13px!important;font-weight:500!important;letter-spacing:0!important;
-  transform:none!important;transition:border-color .2s,color .2s!important;
- }
- .site-header .site-nav a.site-cta:hover,
- .site-header .site-nav a.site-cta:focus-visible{
-  background:transparent!important;color:#fff!important;
-  border-bottom-color:#fff!important;transform:none!important;
- }
- .site-header .site-nav a.site-cta span{font-size:15px!important;font-weight:400!important;line-height:1}
-}
-
-/* 2026-11-12 — compact header height and vertical centering */
-@media(min-width:761px){
- .site-header.header,.site-header.header.scrolled{
-  height:56px!important;min-height:56px!important;
-  padding-top:0!important;padding-bottom:0!important;
-  align-items:center!important;
- }
- .site-header .site-nav{height:100%!important;align-items:center!important}
- .site-header .site-logo{align-self:center!important}
- .site-header .site-nav a:not(.site-cta){padding-top:9px!important;padding-bottom:9px!important}
-}
-@media(max-width:760px){
- .site-header.header,.site-header.header.scrolled{height:58px!important;min-height:58px!important}
- .site-mobile-menu.overlaymenu{inset:58px 0 0!important;top:58px!important}
-}
-
-/* 2026-11-12: final header height adjustment requested: spacious 76px / mobile 70px */
-@media(min-width:761px){
- .site-header.header,.site-header.header.scrolled{
-  height:76px!important;min-height:76px!important;
-  padding-top:0!important;padding-bottom:0!important;align-items:center!important;
- }
- .site-header .site-nav{height:100%!important;align-items:center!important}
- .site-header .site-logo{align-self:center!important}
-}
-@media(max-width:760px){
- .site-header.header,.site-header.header.scrolled{height:70px!important;min-height:70px!important}
- .site-mobile-menu.overlaymenu{inset:70px 0 0!important;top:70px!important}
-}
+@media(max-width:760px){.orv-opening .orv-opening__logo{width:min(68vw,225px)!important}}
