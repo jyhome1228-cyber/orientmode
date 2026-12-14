@@ -66,3 +66,58 @@
   desktop.addEventListener('change',()=>closeMenu());
   backToTop?.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 })();
+
+
+/* ORIENTIVE maintenance notice — first page in each browser tab session */
+(()=>{
+  if(!document.body||document.getElementById('orvMaintenanceNotice'))return;
+  const key='orv-maintenance-notice-20261214-v1';
+  const force=new URLSearchParams(location.search).get('maintenance-preview')==='1';
+  try{if(!force&&sessionStorage.getItem(key)==='dismissed')return}catch(_){}
+  const previous=document.activeElement;
+  const overlay=document.createElement('div');
+  overlay.className='orv-maintenance-overlay';
+  overlay.id='orvMaintenanceNotice';
+  overlay.innerHTML=`<section class="orv-maintenance-panel" role="dialog" aria-modal="true" aria-labelledby="orvMaintenanceTitle" aria-describedby="orvMaintenanceDescription">
+    <p class="orv-maintenance-kicker">ORIENTIVE <span aria-hidden="true">·</span> HOMEPAGE NOTICE</p>
+    <h2 id="orvMaintenanceTitle">현재 사이트를 수정 중입니다.</h2>
+    <p id="orvMaintenanceDescription">더 나은 이용 경험을 위해 홈페이지의 디자인과 콘텐츠를 정비하고 있습니다. 일부 페이지의 내용과 화면 구성이 변경될 수 있으니 이용에 양해 부탁드립니다.</p>
+    <div class="orv-maintenance-rule" aria-hidden="true"></div>
+    <p class="orv-maintenance-contact">상담 및 사업 협력 문의는 공식 이메일로 보내주실 수 있습니다.</p>
+    <div class="orv-maintenance-actions">
+      <button type="button" class="orv-maintenance-primary">확인하고 둘러보기</button>
+      <a class="orv-maintenance-secondary" href="mailto:orientgroup@naver.com">이메일로 문의하기</a>
+    </div>
+  </section>`;
+  document.body.appendChild(overlay);
+  const background=[...document.body.children].filter(x=>x!==overlay&&x.tagName!=='SCRIPT'&&x.tagName!=='STYLE')
+    .map(el=>({el,wasInert:el.hasAttribute('inert')}));
+  background.forEach(({el})=>el.setAttribute('inert',''));
+  document.documentElement.classList.add('orv-maintenance-active');
+  document.body.classList.add('orv-maintenance-active');
+  const primary=overlay.querySelector('.orv-maintenance-primary');
+  const focusables=[...overlay.querySelectorAll('button,a[href]')];
+  function close(){
+    document.removeEventListener('keydown',handleKey,true);
+    background.forEach(({el,wasInert})=>{if(!wasInert)el.removeAttribute('inert')});
+    document.documentElement.classList.remove('orv-maintenance-active');
+    document.body.classList.remove('orv-maintenance-active');
+    overlay.remove();
+    try{sessionStorage.setItem(key,'dismissed')}catch(_){}
+    if(previous instanceof HTMLElement&&previous!==document.body&&previous.isConnected){
+      previous.focus({preventScroll:true});
+    }
+  }
+  function handleKey(e){
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return}
+    if(e.key!=='Tab')return;
+    const index=focusables.indexOf(document.activeElement);
+    if(index===-1){e.preventDefault();focusables[0]?.focus();return}
+    if(e.shiftKey&&index===0){e.preventDefault();focusables[focusables.length-1]?.focus()}
+    else if(!e.shiftKey&&index===focusables.length-1){e.preventDefault();focusables[0]?.focus()}
+  }
+  primary?.addEventListener('click',close);
+  overlay.querySelector('.orv-maintenance-secondary')?.addEventListener('click',close);
+  document.addEventListener('keydown',handleKey,true);
+  primary?.focus({preventScroll:true});
+})();

@@ -148,3 +148,65 @@ body .site-footer.footer .site-back-top:focus-visible{outline:2px solid #fff;out
 @media(prefers-reduced-motion:reduce){
  body .site-footer.footer .site-back-top{transition:none}
 }
+
+
+/* V3.19 — Shared interactive control corners and visitor maintenance modal. */
+:root{--orv-control-radius:6px}
+/* Rectangular controls share one subtle radius; content cards retain their own depth. */
+body :is(.home-button,.program-button,.business-button,.company-button,.v206-button,.contact-actions button,.home-needs__node,.home-needs__controls button,.orv-opening__skip,.journal-filter,.site-cta){
+  border-radius:var(--orv-control-radius)!important;
+}
+body .site-header .site-nav .site-cta,
+body .site-footer.footer .site-back-top,
+body .orv-v212 .ux-email-actions button{
+  border-radius:var(--orv-control-radius)!important;
+}
+/* Maintenance notice is a real first-entry dialog, not part of the page layout. */
+html.orv-maintenance-active,body.orv-maintenance-active{overflow:hidden!important}
+.orv-maintenance-overlay{
+ position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
+ overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,4vw,48px);
+ background:rgba(9,19,33,.76);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+ font-family:var(--orv-ui-font,"Pretendard","Apple SD Gothic Neo",sans-serif);
+ letter-spacing:-.03em;
+}
+.orv-maintenance-panel{
+ box-sizing:border-box;width:min(100%,540px);max-height:calc(100dvh - 36px);overflow-y:auto;
+ margin:auto;padding:clamp(27px,4vw,44px);border:1px solid #DEE3E9;border-radius:12px;
+ background:#fff;color:#101F35;box-shadow:0 26px 90px rgba(0,0,0,.24);
+ text-align:left;word-break:keep-all;overflow-wrap:break-word;
+}
+.orv-maintenance-kicker{
+ margin:0 0 16px!important;padding:0!important;color:#A54C21!important;
+ font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.025em!important;
+}
+.orv-maintenance-panel h2{
+ margin:0!important;padding:0!important;color:#101F35!important;
+ font-size:clamp(22px,2.2vw,27px)!important;font-weight:550!important;line-height:1.42!important;letter-spacing:-.03em!important;
+}
+.orv-maintenance-panel #orvMaintenanceDescription{
+ margin:16px 0 0!important;color:#45515E!important;font-size:15px!important;line-height:1.85!important;font-weight:400!important;
+}
+.orv-maintenance-rule{height:1px;background:#DEE3E9;margin:26px 0 20px}
+.orv-maintenance-panel .orv-maintenance-contact{
+ margin:0!important;color:#45515E!important;font-size:14px!important;line-height:1.75!important;
+}
+.orv-maintenance-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.orv-maintenance-panel .orv-maintenance-primary,.orv-maintenance-panel .orv-maintenance-secondary{
+ box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;
+ flex:1 1 170px;min-height:46px;margin:0;padding:11px 16px;border:1px solid #101F35;
+ border-radius:var(--orv-control-radius)!important;
+ font:500 14px/1.5 var(--orv-ui-font,"Pretendard",sans-serif)!important;letter-spacing:-.03em;
+ text-decoration:none!important;box-shadow:none!important;cursor:pointer;
+}
+.orv-maintenance-panel .orv-maintenance-primary{background:#101F35!important;color:#fff!important}
+.orv-maintenance-panel .orv-maintenance-primary:hover{background:#29435F!important}
+.orv-maintenance-panel .orv-maintenance-secondary{background:#fff!important;color:#101F35!important}
+.orv-maintenance-panel .orv-maintenance-secondary:hover{background:#F1F4F7!important}
+.orv-maintenance-panel :is(a,button):focus-visible{outline:2px solid #A54C21!important;outline-offset:3px!important}
+@media(max-width:540px){
+ .orv-maintenance-panel{padding:28px 23px}
+ .orv-maintenance-actions{gap:9px}
+ .orv-maintenance-panel .orv-maintenance-primary,.orv-maintenance-panel .orv-maintenance-secondary{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){.orv-maintenance-overlay{scroll-behavior:auto}}
