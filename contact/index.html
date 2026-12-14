@@ -40,8 +40,8 @@
 <div class="contact-field contact-field--wide"><label for="inqProgram">관심 프로그램</label><select id="inqProgram" name="program"><option value="미정">상담 후 추천받기</option><option value="BASIC">BASIC · 온라인 환경 진단</option><option value="GROWTH">GROWTH · 판매 구조 개선</option><option value="PREMIUM">PREMIUM · 고객 접점 확대</option></select></div>
 <div class="contact-field contact-field--wide"><label for="inqMessage">현재 고민 및 문의 내용 <span class="required">*</span></label><textarea id="inqMessage" name="message" rows="5" required maxlength="3000" placeholder="예약률, 매출, 운영 방식 등 가장 개선하고 싶은 내용을 적어 주세요."></textarea></div>
 </div></fieldset>
-<div class="contact-handoff"><h3>이메일 발송 안내</h3><p>입력한 정보는 <strong>이메일 작성 화면을 여는 데만 사용</strong>되며 이 웹사이트에는 저장되지 않습니다. 이메일 앱에서 <strong>직접 보내기</strong>를 눌러야 문의가 전달됩니다. 이 화면만 닫으면 접수되지 않습니다.</p>
-<label class="contact-confirm" for="inqConfirm"><input id="inqConfirm" name="confirm" type="checkbox" required><span>위 내용을 확인했습니다. <span class="required">*</span></span></label></div>
+<div class="contact-handoff"><h3>이메일 발송 안내</h3><p id="inqDeliveryNotice">입력한 정보는 <strong>이메일 작성 화면을 여는 데만 사용</strong>되며 이 웹사이트에는 저장되지 않습니다. 이메일 앱에서 <strong>직접 보내기</strong>를 눌러야 문의가 전달됩니다. 이 화면만 닫으면 접수되지 않습니다.</p>
+<label class="contact-confirm" for="inqConfirm"><input id="inqConfirm" name="confirm" type="checkbox" required><span>위 내용을 확인했습니다. <span class="required">*</span></span></label><div id="inqTurnstile" hidden style="margin-top:14px"></div></div>
 <div class="contact-actions"><button type="submit">이메일 작성 화면 열기</button><button type="button" id="inqCopy">문의 내용 복사</button></div>
 <p class="contact-status" id="inqStatus" role="status" aria-live="polite">이메일 앱을 사용할 수 없다면 문의 내용을 복사해 orientgroup@naver.com으로 직접 보내주세요.</p>
 <div class="contact-preview" id="inqPreview" hidden><label for="inqPreviewText">복사할 문의 내용</label><textarea id="inqPreviewText" readonly rows="12" spellcheck="false" aria-describedby="inqStatus"></textarea></div>
@@ -61,5 +61,5 @@
  </div>
  <div class="sf-bottom"><span>© 2026 <strong>ORIENTIVE</strong>. All rights reserved.</span><span>ORIENTIVE · 주식회사 오리엔트리조트</span><button class="site-back-top" type="button" aria-label="페이지 맨 위로 이동" title="맨 위로">↑</button></div>
  </div></footer>
-<script defer src="../assets/js/navigation.js?v=20261214-v312"></script><script defer src="../assets/js/contact.js?v=20261214-v316"></script><script defer src="../assets/js/sitemap-dropdown-2026.js?v=20261214-v312"></script>
+<script defer src="../assets/js/navigation.js?v=20261214-v312"></script><script src="../assets/js/contact-api-config.js?v=20261214-v317"></script><script defer src="../assets/js/contact.js?v=20261214-v317"></script><script defer src="../assets/js/sitemap-dropdown-2026.js?v=20261214-v312"></script>
 </body></html>
