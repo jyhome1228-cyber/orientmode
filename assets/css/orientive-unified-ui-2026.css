@@ -35,7 +35,7 @@ body :is(.home-section,.business-section,.company-section,.program-section){
 body :is(.home-section--tint,.business-section--tint,.company-section--tint,.program-section--tint){
  background:var(--orv-tint);
 }
-body .orv-home .home-section-heading,
+body.orv-home .home-section-heading,
 body .business-heading,body .company-heading,body .program-section-heading{
  margin-bottom:26px;
 }
