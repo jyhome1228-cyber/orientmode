@@ -941,6 +941,7 @@ body main#content.op-detail.op-membership .op-journey__grid article+article{padd
 /* Development: turn the journey into a vertical decision sequence. */
 body main#content.op-detail.op-detail.op-development .op-journey__grid{display:block!important;border-top:1px solid #E5E9ED}
 body main#content.op-development .op-journey__grid article{display:grid!important;grid-template-columns:minmax(120px,.35fr) minmax(0,1fr)!important;column-gap:32px!important;padding:22px 0!important;border:0!important;border-bottom:1px solid #E5E9ED!important}
+body main#content.op-development .op-journey__grid article+article{padding-left:0!important}
 body main#content.op-development .op-journey__grid article>span{grid-column:1;grid-row:1/3;color:#A54C21!important;font-size:13px!important;font-weight:600!important}
 body main#content.op-development .op-journey__grid article h3,body main#content.op-development .op-journey__grid article p{grid-column:2}
 body main#content.op-development .op-dev-editorial{grid-template-columns:1.15fr .85fr!important;border:0!important;gap:clamp(28px,6vw,88px)!important}
