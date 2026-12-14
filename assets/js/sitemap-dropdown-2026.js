@@ -62,7 +62,13 @@ if(desktop){
   group.addEventListener('mouseleave',()=>{if(hoverMedia.matches){cancelClose();timer=setTimeout(()=>{if(!group.contains(document.activeElement))setOpen(group,false)},140)}});
   group.addEventListener('focusout',e=>{if(!group.contains(e.relatedTarget)){cancelClose();setOpen(group,false)}});
   toggle?.addEventListener('click',()=>{cancelClose();if(group.classList.contains('is-open'))setOpen(group,false);else openOnly(group)});
-  toggle?.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();openOnly(group);dropdown?.querySelector('a')?.focus()}});
+  toggle?.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){
+   e.preventDefault();openOnly(group);
+   // Wait for the visibility transition to expose links before moving focus.
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(group.classList.contains('is-open')&&document.activeElement===toggle)dropdown?.querySelector('a')?.focus();
+   }));
+  }});
   group.addEventListener('keydown',e=>{if(e.key==='Escape'&&group.classList.contains('is-open')){e.preventDefault();cancelClose();setOpen(group,false);toggle?.focus()}});
  });
  hoverMedia.addEventListener?.('change',()=>groups.forEach(g=>setOpen(g,false)));
@@ -84,12 +90,7 @@ if(mobile){
  }));
  mobile.setAttribute('aria-hidden',mobile.classList.contains('open')?'false':'true');
  mobile.querySelectorAll('a').forEach(link=>{if(new URL(link.href,location.href).pathname===location.pathname)link.setAttribute('aria-current','page')});
- const mobileToggle=document.querySelector('.site-menu-toggle, .mobile-toggle');
- mobileToggle?.addEventListener('click',()=>requestAnimationFrame(()=>mobile.setAttribute('aria-hidden',mobile.classList.contains('open')?'false':'true')));
- mobile.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-  mobile.classList.remove('open');mobile.setAttribute('aria-hidden','true');document.body.classList.remove('menu-open');
-  document.querySelector('.site-menu-toggle, .mobile-toggle')?.setAttribute('aria-expanded','false');
- }));
+ // Opening, closing, focus and background isolation are owned by navigation.js.
 }
 
 })();

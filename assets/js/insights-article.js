@@ -1,19 +1,35 @@
 /* ORIENTIVE editorial article detail rendering */
 (()=>{
- const articles=window.ORIENTIVE_INSIGHTS||[];
+ const articles=Array.isArray(window.ORIENTIVE_INSIGHTS)?window.ORIENTIVE_INSIGHTS:[];
  const slug=new URLSearchParams(location.search).get('slug');
  const item=articles.find(a=>a.slug===slug);
  const root=document.getElementById('journalArticle');
  if(!root)return;
- if(!item){document.title='Insights | ORIENTIVE';root.querySelector('#articleTitle').textContent='콘텐츠를 찾을 수 없습니다.';root.querySelector('#articleLede').textContent='다른 콘텐츠를 살펴보세요.';root.querySelector('.journal-article__visual').hidden=true;root.querySelector('.journal-related').hidden=true;return}
- document.title=item.title+' | ORIENTIVE Insights';
- const canonicalUrl=new URL('./article.html?slug='+encodeURIComponent(item.slug),location.href).href;
+ const origin='https://orientive.co.kr';
+ const meta=(name,value,attribute='property')=>{let element=document.querySelector('meta['+attribute+'="'+name+'"]');if(!element){element=document.createElement('meta');element.setAttribute(attribute,name);document.head.appendChild(element)}element.content=value};
  let canonical=document.querySelector('link[rel="canonical"]');
  if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}
+ if(!item){
+  const title='콘텐츠를 찾을 수 없습니다 | ORIENTIVE Insights';
+  const description='요청하신 인사이트가 없습니다. 전체 인사이트에서 다른 콘텐츠를 살펴보세요.';
+  document.title=title;
+  canonical.href=origin+'/insights/';
+  meta('robots','noindex,follow','name');
+  meta('description',description,'name');
+  meta('og:type','website');meta('og:url',canonical.href);meta('og:title',title);meta('og:description',description);
+  meta('twitter:title',title,'name');meta('twitter:description',description,'name');
+  root.querySelector('#articleTitle').textContent='콘텐츠를 찾을 수 없습니다.';
+  root.querySelector('#articleLede').textContent=description;
+  root.querySelector('.journal-article__visual').hidden=true;
+  root.querySelector('.journal-related').hidden=true;
+  return;
+ }
+ const title=item.title+' | ORIENTIVE Insights';
+ document.title=title;
+ const canonicalUrl=origin+'/insights/article.html?slug='+encodeURIComponent(item.slug);
  canonical.href=canonicalUrl;
- const meta=(name,value)=>{let element=document.querySelector('meta[property="'+name+'"]');if(!element){element=document.createElement('meta');element.setAttribute('property',name);document.head.appendChild(element)}element.content=value};
- meta('og:type','article');meta('og:url',canonicalUrl);meta('og:title',item.title+' | ORIENTIVE Insights');meta('og:description',item.desc);
- const description=document.querySelector('meta[name="description"]');if(description)description.content=item.desc;
+ meta('og:type','article');meta('og:url',canonicalUrl);meta('og:title',title);meta('og:description',item.desc);
+ meta('description',item.desc,'name');meta('twitter:title',title,'name');meta('twitter:description',item.desc,'name');
  root.querySelector('#articleCategory').textContent=item.en;
  root.querySelector('#articleTitle').textContent=item.title;
  root.querySelector('#articleLede').textContent=item.desc;
@@ -26,7 +42,9 @@
   h.textContent=heading;p.textContent=copy;section.append(h,p);body.append(section);
  });
  const related=root.querySelector('#articleRelated');
- articles.filter(a=>a.slug!==slug).slice(0,3).forEach(a=>{
+ const suggestions=articles.filter(a=>a.slug!==slug);
+ suggestions.sort((a,b)=>Number(b.category===item.category)-Number(a.category===item.category));
+ suggestions.slice(0,3).forEach(a=>{
   const link=document.createElement('a'),img=document.createElement('img'),title=document.createElement('strong');
   link.href='./article.html?slug='+encodeURIComponent(a.slug);
   img.src='https://images.unsplash.com/'+a.image+'?auto=format&fit=crop&w=480&h=360&q=78';

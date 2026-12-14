@@ -1,4 +1,5 @@
 User-agent: *
-Allow: /orientmode/
+Allow: /
+Disallow: /admin/
 Disallow: /orientmode/admin/
-Sitemap: https://jyhome1228-cyber.github.io/orientmode/sitemap.xml
+Sitemap: https://orientive.co.kr/sitemap.xml
