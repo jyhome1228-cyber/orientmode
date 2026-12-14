@@ -7,6 +7,30 @@
  const previewText=document.getElementById('inqPreviewText');
  const recipient='orientgroup@naver.com';
  const fields=['inqName','inqPhone','inqEmail','inqProperty','inqMessage'];
+ const apiUrl=(window.ORIENTIVE_CONTACT_API_URL||'').trim();
+ const siteKey=(window.ORIENTIVE_TURNSTILE_SITE_KEY||'').trim();
+ const apiMode=apiUrl.startsWith('https://')&&Boolean(siteKey);
+ let captchaId=null;
+ const captchaContainer=document.getElementById('inqTurnstile');
+ const notice=document.getElementById('inqDeliveryNotice');
+ const submitButton=form.querySelector('button[type="submit"]');
+ const fallback='이메일 앱에서 직접 발송하거나 문의 내용을 복사해 전송해 주세요.';
+ if(apiMode){
+  submitButton.textContent='상담 신청서 접수하기';
+  if(notice)notice.textContent='상담 내용을 안전하게 접수 서버에 전송합니다. 접수가 완료되면 접수번호가 표시됩니다. 자동 접수가 실패하면 이메일로 직접 문의하실 수 있습니다.';
+  if(captchaContainer){
+   captchaContainer.hidden=false;
+   const loader=document.createElement('script');
+   loader.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+   loader.async=true;loader.defer=true;
+   loader.addEventListener('load',()=>{
+    if(window.turnstile?.render)captchaId=window.turnstile.render(captchaContainer,{sitekey:siteKey,theme:'light'});
+   });
+   loader.addEventListener('error',()=>{message('스팸 검증을 불러오지 못했습니다. 문의 내용 복사 기능으로 이메일을 보내주세요.')});
+   document.head.appendChild(loader);
+  }
+ }
+
  const params=new URLSearchParams(location.search);const requested=(params.get('program')||'').toLowerCase();
  const programs={basic:'BASIC',middle:'GROWTH',growth:'GROWTH',premium:'PREMIUM'};
  if(Object.prototype.hasOwnProperty.call(programs,requested))document.getElementById('inqProgram').value=programs[requested];
@@ -45,12 +69,40 @@
  }
  form.addEventListener('input',e=>{if(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)e.target.setCustomValidity('');refresh()});
  form.addEventListener('change',refresh);
- form.addEventListener('submit',e=>{
+ form.addEventListener('submit',async e=>{
   e.preventDefault();if(!validate())return;
-  const {subject,body}=compose();
-  message('이메일 앱이 열리면 직접 발송해 주세요. 아직 상담 신청이 접수된 것은 아닙니다.');
-  const a=document.createElement('a');a.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  a.click();
+  if(!apiMode){
+   const {subject,body}=compose();
+   message('이메일 앱이 열리면 직접 발송해 주세요. 아직 상담 신청이 접수된 것은 아닙니다.');
+   const a=document.createElement('a');a.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);a.click();
+   return;
+  }
+  const token=captchaId!==null&&window.turnstile?.getResponse?.(captchaId);
+  if(!token){message('스팸 방지 확인을 완료해 주세요. 확인이 어렵다면 문의 내용을 복사해 이메일로 보내주세요.');return}
+  const payload={
+   type:get('inqType'),name:get('inqName'),phone:get('inqPhone'),email:get('inqEmail'),
+   property:get('inqProperty'),category:get('inqCategory'),region:get('inqRegion'),
+   rooms:get('inqRooms'),photos:get('inqPhotos'),program:get('inqProgram'),
+   message:get('inqMessage'),website:'',turnstileToken:token
+  };
+  submitButton.disabled=true;message('접수 서버에 전송 중입니다.');
+  try{
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),15000);
+   let response;
+   try{response=await fetch(apiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal,credentials:'omit'})}
+   finally{clearTimeout(timer)}
+   const result=await response.json().catch(()=>({}));
+   if(response.status===201&&result.ok===true&&result.id){
+    message('접수가 완료되었습니다. 접수번호: '+result.id+'. 담당자 확인 후 안내드리겠습니다.');
+    form.reset();preview.hidden=true;
+   }else throw Error('submission_failed');
+  }catch{
+   message('자동 접수가 완료되지 않았습니다. 접수된 것으로 간주하지 말고 문의 내용을 복사해 '+recipient+'으로 직접 보내주세요.');
+  }finally{
+   submitButton.disabled=false;
+   if(captchaId!==null&&window.turnstile?.reset)window.turnstile.reset(captchaId);
+  }
  });
  copyButton.addEventListener('click',async()=>{
   if(!validate())return;
