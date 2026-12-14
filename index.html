@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/images/orientive-favicon.svg?v=20261113">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="./assets/css/home-editorial-2026.css?v=20261214-v312">
+<link rel="stylesheet" href="./assets/css/home-editorial-2026.css?v=20261214-v316">
 <link rel="stylesheet" href="./assets/css/sitemap-dropdown-2026.css?v=20261214-v312">
 <link rel="stylesheet" href="./assets/css/footer-refinement-2026.css?v=20261214-v312">
 </head>
@@ -64,15 +64,25 @@
 
   <section class="home-section home-challenges" id="challenges" aria-labelledby="challenges-title">
     <div class="home-shell">
-      <div class="home-section-heading">
-        <h2 id="challenges-title">숙소의 과제에 맞춰 개선을 시작합니다.</h2>
-        <p>현재 운영 상황을 살펴보고, 먼저 해결할 과제와 필요한 지원 범위를 정합니다.</p>
-      </div>
-      <div class="home-challenges__grid">
-        <article><h3>온라인 노출과 예약 전환</h3><p>검색 결과와 예약 페이지에서 숙소의 장점이 충분히 전달되고 있는지 확인합니다.</p></article>
-        <article><h3>객실 판매와 수익성</h3><p>평일·비수기 판매 현황, 객실 요금과 예약채널별 수수료를 함께 살펴봅니다.</p></article>
-        <article><h3>신규 고객과 재방문</h3><p>기존 예약채널 외의 고객 접점과 숙박상품, 후기·재방문 전략을 검토합니다.</p></article>
-        <article><h3>운영과 사업 확장</h3><p>시설 관리와 운영 비용, 공간 개선과 새로운 수익원의 가능성을 검토합니다.</p></article>
+      <div class="home-section-heading"><p class="home-eyebrow">숙소의 현재 상황부터</p><h2 id="challenges-title">이런 고민이 반복되고 있으신가요?</h2><p>다섯 가지 상황 가운데 우리 숙소에 가까운 고민을 선택해 보세요. 먼저 살펴볼 개선 과제를 안내합니다.</p></div>
+      <div class="home-needs" data-home-needs>
+        <div class="home-needs__visual" aria-label="다섯 가지 대표 고민 선택">
+          <svg class="home-needs__shape" viewBox="0 0 500 500" fill="none" aria-hidden="true" focusable="false"><polygon points="250,92 404,202 346,386 154,386 96,202" stroke="#9BAABC" stroke-width="1.2"/><path d="M250 92L250 250L404 202M250 250L346 386M250 250L154 386M250 250L96 202" stroke="#DCE2E8" stroke-width="1"/><circle cx="250" cy="250" r="3" fill="#DC763D"/></svg>
+          <p class="home-needs__center">어디부터<br>개선할까요?</p>
+          <div class="home-needs__points" aria-label="상황 선택">
+            <button class="home-needs__node is-active" type="button" data-need-index="0" aria-pressed="true">검색·예약</button>
+            <button class="home-needs__node" type="button" data-need-index="1" aria-pressed="false">평일·비수기</button>
+            <button class="home-needs__node" type="button" data-need-index="2" aria-pressed="false">객실 가격</button>
+            <button class="home-needs__node" type="button" data-need-index="3" aria-pressed="false">후기·콘텐츠</button>
+            <button class="home-needs__node" type="button" data-need-index="4" aria-pressed="false">재방문 고객</button>
+          </div>
+        </div>
+        <div class="home-needs__detail">
+          <p class="home-needs__counter"><span id="homeNeedCount">01</span> / 05 <span class="home-needs__counter-label">현재 고민</span></p>
+          <div class="home-needs__copy"><h3 id="homeNeedQuestion">검색에는 보이는데 예약으로 이어지지 않으시나요?</h3><p id="homeNeedDescription">숙소 소개 사진과 정보, 예약 페이지와 후기 등 고객이 실제로 확인하는 접점부터 점검할 필요가 있습니다.</p></div>
+          <div class="home-needs__recommend"><p class="home-needs__recommend-label">먼저 살펴볼 지원 영역</p><strong id="homeNeedSolution">BASIC · 온라인 환경 진단</strong><a id="homeNeedLink" class="home-text-link" href="./solutions/basic/">관련 프로그램 보기</a></div>
+          <div class="home-needs__controls"><button type="button" class="home-needs__prev" aria-label="이전 고민 보기">이전</button><button type="button" class="home-needs__next" aria-label="다음 고민 보기">다음</button><a class="home-text-link" href="./contact/">우리 숙소 상담하기</a></div>
+        </div>
       </div>
     </div>
   </section>
@@ -188,6 +198,7 @@
  </div></footer>
 <script defer src="./assets/js/navigation.js?v=20261214-v312"></script>
 <script defer src="./assets/js/motion-2026.js?v=20261214-v311"></script>
+<script defer src="./assets/js/home-needs-2026.js?v=20261214-v316"></script>
 <script defer src="./assets/js/sitemap-dropdown-2026.js?v=20261214-v312"></script>
 </body>
 </html>
