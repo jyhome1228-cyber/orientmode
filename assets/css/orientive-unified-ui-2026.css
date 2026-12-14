@@ -1,0 +1,173 @@
+/* ORIENTIVE public site / V3.22
+   Common editorial tokens and carefully scoped page-level normalization.
+   Loaded after each page's main stylesheet; avoid overriding tables, charts or functional dialogs. */
+:root{
+ --orv-ui-font:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --orv-content-width:1440px;
+ --orv-gutter:clamp(24px,4.5vw,72px);
+ --orv-ink:#101F35;
+ --orv-body:#45515E;
+ --orv-muted:#657383;
+ --orv-tint:#F6F7F8;
+ --orv-line:#DDE1E5;
+ --orv-accent:#DC763D;
+ --orv-accent-ink:#A54C21;
+ --orv-control-radius:6px;
+ --orv-card-radius:12px;
+ --orv-section-rhythm:56px;
+}
+body.orv-home,body.orv-company-page,body.orv-business-detail,
+body.orv-programs,body.orv-contact,body:has(> main.biz-page),
+body:has(> main.journal-page){
+ font-family:var(--orv-ui-font);
+ color:var(--orv-ink);
+ background:#fff;
+ letter-spacing:-.03em;
+ word-break:keep-all;
+ overflow-wrap:break-word;
+}
+body :is(.home-shell,.business-shell,.company-shell,.program-shell,.contact-shell){
+ max-width:var(--orv-content-width);
+}
+body :is(.home-section,.business-section,.company-section,.program-section){
+ padding-block:var(--orv-section-rhythm);
+}
+body :is(.home-section--tint,.business-section--tint,.company-section--tint,.program-section--tint){
+ background:var(--orv-tint);
+}
+body .orv-home .home-section-heading,
+body .business-heading,body .company-heading,body .program-section-heading{
+ margin-bottom:26px;
+}
+body :is(.home-section-heading,.business-heading,.company-heading,.program-section-heading)>p,
+body .home-section-heading>div>p{
+ max-width:840px;
+ line-height:1.75;
+ color:var(--orv-body);
+}
+body .home-main .home-section-heading h2,
+body .business-main .business-heading h2,
+body .company-main .company-heading h2,
+body .program-main .program-section-heading h2{
+ font-size:clamp(23px,1.7vw,27px);
+ font-weight:500;
+ line-height:1.48;
+ letter-spacing:-.03em;
+}
+/* Shared actionable controls: no mixture of square and rounded corners. */
+body :is(.home-button,.business-button,.company-button,.program-button,.v206-button,.site-cta,.journal-filter,.journal-back,.contact-actions button){
+ min-height:46px;
+ border-radius:var(--orv-control-radius)!important;
+}
+body .site-header .site-nav .site-cta{min-height:46px;border-radius:var(--orv-control-radius)!important}
+body :is(.home-button,.business-button,.company-button,.program-button,.v206-button){
+ padding:11px 18px;
+ font-size:14px;
+ font-weight:500;
+ letter-spacing:-.03em;
+}
+body :is(.home-button,.business-button,.company-button,.program-button,.v206-button,.journal-filter):focus-visible{
+ outline:2px solid var(--orv-accent-ink);
+ outline-offset:3px;
+}
+body .home-needs__controls button,
+body .home-needs__node{min-height:44px;border-radius:var(--orv-control-radius)!important}
+/* Cards: slightly rounded on primary choice surfaces; editorial lists remain line-based. */
+body :is(.home-program,.program-choice-card){border-radius:var(--orv-card-radius)}
+body :is(.business-service,.business-models>article,.business-focus,
+ .business-consult-grid>div:last-child,.company-story,.record-peak,
+ .portfolio-plans,.home-network,.program-fit){border-radius:10px}
+body :is(.home-property img,.business-property img,.portfolio-photo img,.journal-card__media){border-radius:8px}
+/* Harmonize legacy BUSINESS overview with the existing modern page family. */
+body main#content.orv-v206 .v206-intro{padding-top:48px!important}
+body main#content.orv-v206 .v206-section{padding-block:var(--orv-section-rhythm)!important}
+body main#content.orv-v206 .v206-head{margin-bottom:26px!important}
+body main#content.orv-v206 .v206-item{padding-block:25px!important}
+body main#content.orv-v206 .v206-item p{line-height:1.75}
+body main#content.orv-v206 .v206-button{
+ background:#fff;color:var(--orv-ink);border:1px solid #fff;
+ border-radius:var(--orv-control-radius)!important;
+}
+body main#content.orv-v206 .v206-photo img{border-radius:8px}
+body main#content.orv-v206 .v206-tint{background:var(--orv-tint)!important}
+body main#content.orv-v206 .v206-case{gap:clamp(24px,4vw,56px)}
+/* INSIGHTS: move the remaining warm/compact archive into the cool editorial grid. */
+body main#content.journal-page{background:#fff!important;color:var(--orv-ink)!important;min-height:70vh}
+body main#content.journal-page .journal-shell{
+ box-sizing:border-box;
+ width:min(var(--orv-content-width),calc(100% - 2 * var(--orv-gutter)))!important;
+ margin-inline:auto!important;
+ padding-top:50px!important;
+ padding-bottom:70px!important;
+}
+body main#content.journal-page .journal-shell.journal-article{
+ max-width:860px;
+ width:min(860px,calc(100% - 2 * var(--orv-gutter)))!important;
+ padding-top:54px!important;
+ padding-bottom:76px!important;
+}
+body main#content.journal-page .journal-head{margin-bottom:28px}
+body main#content.journal-page .journal-head__eyebrow,
+body main#content.journal-page .journal-article__category{
+ color:var(--orv-accent-ink)!important;
+ letter-spacing:.02em;
+ font-size:12px;
+}
+body main#content.journal-page .journal-head__desc,
+body main#content.journal-page .journal-card__desc,
+body main#content.journal-page .journal-article__lede,
+body main#content.journal-page .journal-article__body p{
+ color:var(--orv-body)!important;
+}
+body main#content.journal-page .journal-head__desc{font-size:15px;line-height:1.7}
+body main#content.journal-page .journal-card__desc{font-size:14px;line-height:1.7}
+body main#content.journal-page .journal-article__body p{font-size:15px;line-height:1.9}
+body main#content.journal-page .journal-toolbar{gap:6px 8px;margin-bottom:26px}
+body main#content.journal-page .journal-filter{
+ min-height:42px;
+ border:1px solid var(--orv-line);
+ border-radius:6px!important;
+ background:#fff;
+ color:var(--orv-body);
+ font-size:13px;
+ padding:9px 14px;
+}
+body main#content.journal-page .journal-filter[aria-pressed="true"],
+body main#content.journal-page .journal-filter.is-active{
+ background:var(--orv-ink)!important;
+ border-color:var(--orv-ink)!important;
+ color:#fff!important;
+}
+body main#content.journal-page .journal-grid{column-gap:24px;row-gap:38px}
+body main#content.journal-page .journal-card__media,
+body main#content.journal-page .journal-article__visual{border-radius:8px}
+body main#content.journal-page .journal-card__meta{color:var(--orv-accent-ink)!important}
+body main#content.journal-page .journal-card__title{color:var(--orv-ink)!important}
+body main#content.journal-page .journal-back{
+ min-height:42px;
+ padding:10px 15px;
+ border-radius:6px!important;
+ border:1px solid var(--orv-line);
+ color:var(--orv-ink);
+}
+body main#content.journal-page .journal-article__body section{border-color:var(--orv-line)}
+/* Keep dialog and site footer styling independent from page styles. */
+@media(max-width:1060px){
+ :root{--orv-gutter:32px;--orv-section-rhythm:48px}
+ body main#content.orv-v206 .v206-intro{padding-top:38px!important}
+}
+@media(max-width:760px){
+ :root{--orv-gutter:20px;--orv-section-rhythm:40px}
+ body :is(.home-section-heading,.business-heading,.company-heading,.program-section-heading){margin-bottom:22px}
+ body main#content.orv-v206 .v206-intro{padding-top:30px!important}
+ body main#content.orv-v206 .v206-section{padding-block:40px!important}
+ body main#content.orv-v206 .v206-item{padding-block:22px!important}
+ body main#content.journal-page .journal-shell{padding-top:32px!important;padding-bottom:48px!important}
+ body main#content.journal-page .journal-shell.journal-article{padding-top:36px!important;padding-bottom:52px!important}
+ body main#content.journal-page .journal-card__desc{font-size:13px}
+ body main#content.journal-page .journal-grid{row-gap:28px}
+}
+@media(max-width:360px){:root{--orv-gutter:16px}}
+@media(prefers-reduced-motion:reduce){
+ body main#content.journal-page .journal-card__media img{transition:none}
+}
