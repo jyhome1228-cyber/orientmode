@@ -33,9 +33,12 @@ const items=[
 ];
 const a=(name,path,extra='')=>'<a href="'+href(path)+'"'+extra+'>'+name+'</a>';
 function drop(item){
- const overview='<div class="orv-dropdown-heading">'+a(item.label,item.url,' class="orv-dropdown-overview"')+'</div>';
- if(item.groups)return '<div class="orv-nav-dropdown orv-nav-dropdown--business" id="orv-drop-business">'+overview+'<div class="orv-mega-columns">'+item.groups.map(g=>'<div class="orv-mega-column"><h3>'+g.name+'</h3>'+g.items.map(x=>a(x.name,x.url)).join('')+'</div>').join('')+'</div></div>';
- return '<div class="orv-nav-dropdown orv-nav-dropdown--solutions" id="orv-drop-solutions">'+overview+item.programs.map(p=>'<a class="orv-program-link" href="'+href(p.url)+'"><strong>'+p.name+'</strong><span>'+p.description+'</span></a>').join('')+'</div>';
+ const business=Boolean(item.groups);
+ const entries=business?item.groups.flatMap(group=>group.items):item.programs;
+ const list=entries.map(entry=>a(business?entry.name:entry.name+' · '+entry.description,entry.url,' class="orv-nav-list-entry"')).join('');
+ const label=business?'사업 역량 전체 보기':'프로그램 전체 보기';
+ return '<div class="orv-nav-dropdown '+(business?'orv-nav-dropdown--business':'orv-nav-dropdown--solutions')+'" id="orv-drop-'+item.name.toLowerCase()+'">'
+  +'<div class="orv-nav-list">'+list+'</div>'+a(label,item.url,' class="orv-nav-list-overview"')+'</div>';
 }
 const desktop=document.querySelector('.site-nav, .head .links');
 if(desktop){
@@ -81,7 +84,9 @@ if(mobile){
  mobile.innerHTML=items.map((item,i)=>{
   if(!item.groups&&!item.programs)return a(item.name,item.url,' class="orv-mobile-parent orv-mobile-direct"'+(active===item.url.replace('/','')?' aria-current="page"':''));
   const key='orv-accordion-'+item.name.toLowerCase();
-  const content=item.groups?item.groups.map(g=>'<div class="orv-mobile-group"><p>'+g.name+'</p>'+g.items.map(x=>a(x.name,x.url)).join('')+'</div>').join(''):item.programs.map(p=>a(p.name+' <span>'+p.description+'</span>',p.url)).join('');
+  const content=item.groups?
+   item.groups.flatMap(group=>group.items).map(link=>a(link.name,link.url)).join(''):
+   item.programs.map(p=>a(p.name+' · '+p.description,p.url)).join('');
   return '<div class="orv-mobile-section"><button type="button" class="orv-mobile-parent" aria-controls="'+key+'" aria-expanded="false"><span class="orv-mobile-parent-label">'+item.name+'<span class="orv-mobile-parent-description">'+item.label+'</span></span><span class="orv-mobile-chevron" aria-hidden="true"></span></button><div class="orv-mobile-subnav" id="'+key+'" hidden>'+a(item.name==='BUSINESS'?'사업 역량 전체 보기':'프로그램 전체 보기',item.url,' class="orv-mobile-overview"')+content+'</div></div>';
  }).join('')+a('무료 진단 신청','contact/',' class="orv-mobile-parent orv-mobile-contact"')+a('INSIGHTS','insights/',' class="orv-mobile-insights"');
  mobile.querySelectorAll('.orv-mobile-section>button').forEach(button=>button.addEventListener('click',()=>{
