@@ -177,7 +177,16 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   .business-terms > div { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
 }
 @media (max-width: 900px) {
-  .business-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .business-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  /* Tablet: keep full-length work headings above descriptions instead of squeezing them into a left column. */
+  .business-service-row { grid-template-columns: minmax(0,1fr); gap: 10px; padding-block: 22px; }
+  .business-service-row > h3 { max-width: none; }
+  .business-service-row > div > .business-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 20px; margin-top: 12px; }
+  .business-steps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 24px; }
+  .business-steps > li, .business-steps > article { padding-top: 17px; }
+  .business-consult-grid > div:last-child { max-width: 760px; }
+  .business-related-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 24px; }
+  .business-related-grid--four { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .business-hero-photo { max-width: 760px; }
   .business-focus { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 28px; align-items: start; }
   .business-focus h2 { margin: 0; }
@@ -193,13 +202,13 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   .business-main h1 { font-size: 25px; }
   .business-main h2 { font-size: 22px; }
   .business-main h3 { font-size: 18px; }
-  .business-section { padding-block: 36px; }
+  .business-section { padding-block: 34px; }
   .business-heading { margin-bottom: 22px; }
   .business-heading p { margin-top: 10px; }
   .business-subnav { gap: 18px; padding-block: 6px; }
   .business-subnav a { font-size: 12px; }
   .business-hero { padding-block: 30px 32px; }
-  .business-hero-grid {gap:24px;}
+  .business-hero-grid {gap:22px;}
   .business-hero-question{font-size:19px;margin-top:18px!important;}
   .business-lead { margin-top: 12px; }
   .business-actions { gap: 14px 22px; margin-top: 22px; }
@@ -210,10 +219,10 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   .business-focus h2 { font-size: 17px; margin-bottom: 16px; }
   .business-facts { gap: 20px; }
   .business-facts strong { font-size: 25px; }
-  .business-service-row {grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 16px;}
+  .business-service-row {grid-template-columns:minmax(0,1fr);gap:10px;padding:20px 16px;}
   .business-service-row h3 { font-size: 19px; }
-  .business-service-row .business-list {margin-top:14px;}
-  .business-service-row > div > .business-list {grid-template-columns:minmax(0,1fr);gap:9px;}
+  .business-service-row .business-list {margin-top:12px;}
+  .business-service-row > div > .business-list {grid-template-columns:minmax(0,1fr);gap:9px;margin-top:12px;}
   .business-service-grid {grid-template-columns:minmax(0,1fr);gap:12px;}
   .business-service {padding:22px 20px;}
   .business-service:last-child {padding-bottom:22px;}
@@ -224,7 +233,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   .business-models h3 { font-size: 19px; margin-bottom: 10px; }
   .business-mini-facts { margin-top: 18px; }
   .business-mini-facts > div { grid-template-columns: 70px minmax(0, 1fr); gap: 16px; }
-  .business-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .business-steps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .business-steps > li, .business-steps > article { padding-top: 18px; }
   .business-steps h3 { margin-bottom: 8px; }
   .business-evidence-band { margin-top: 26px; padding: 22px 20px; }
@@ -232,13 +241,13 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   .business-property .business-eyebrow { margin-top: 16px; }
   .business-property h3 { font-size: 19px; }
   .business-consult-grid {gap:22px;}
-  .business-consult-grid > div:last-child {padding:22px 20px;}
+  .business-consult-grid > div:last-child {padding:22px 20px;max-width:none;}
   .business-consult-grid h3 { font-size: 19px; margin-bottom: 18px; }
   .business-terms { margin-top: 18px; }
   .business-terms > div { grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding-block: 14px; }
   .business-terms dt { font-size: 13px; }
   .business-related-grid, .business-related-grid--four { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .business-related-grid > a { padding-block: 20px; }
+  .business-related-grid > a { padding: 18px 8px; }
   .business-related-grid > a:last-child { padding-bottom: 0; }
   .business-related-grid h3 { font-size: 18px; margin-bottom: 8px; }
   .business-close { padding-block: 32px; }
@@ -253,5 +262,5 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .business-button { transition: none; }
+  .business-button, .business-related-grid > a { transition: none; }
 }
