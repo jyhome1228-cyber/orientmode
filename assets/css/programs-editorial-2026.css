@@ -109,7 +109,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 .program-section--tint .program-term-grid p{font-size:14px;line-height:1.75}
 @media(max-width:1060px){.program-choice-grid{gap:12px}.program-choice-card{padding:24px 20px}.program-choice-card__hook{font-size:16px}}
 @media(max-width:900px){.program-intro-grid{grid-template-columns:1fr;gap:26px}.program-choice-grid{grid-template-columns:1fr}.program-choice-card{min-height:0}.program-choice-card__hook{min-height:0}.program-directory{padding-block:40px}.program-choice-card__list{margin-bottom:18px}}
-@media(max-width:760px){.program-overview-hero{padding-block:30px 34px}.program-intro-aside{padding:18px}.program-intro-aside h2{font-size:18px}.program-jumps{margin-top:16px;gap:8px 18px}.program-directory{padding-block:34px}.program-choice-card{padding:22px 20px}.program-choice-card h3{font-size:21px}.program-choice-card__hook{font-size:16px;margin-top:15px}.program-choice-card__list{padding-top:16px;margin-top:16px}.program-directory-terms{display:block}.program-directory-terms p+p{margin-top:6px}.program-section--tint .program-term-grid article{padding:18px 20px}}
+@media(max-width:760px){.program-overview-hero{padding-block:30px 34px}.program-intro-aside{padding:18px}.program-intro-aside h2{font-size:18px}.program-jumps{margin-top:16px;gap:8px 18px}.program-directory{padding-block:34px}.program-choice-card{padding:22px 20px}.program-choice-card__fit-label{margin-top:15px}.program-choice-card__hook{font-size:16px;margin-top:5px}.program-choice-card__list{padding-top:16px;margin-top:16px}.program-directory-terms{display:block}.program-directory-terms p+p{margin-top:6px}.program-section--tint .program-term-grid article{padding:18px 20px}}
 
 .program-comparison { padding-top: 44px; border-top: 1px solid var(--program-line); }
 .program-table-hint { display: none; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
@@ -208,6 +208,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   .program-main h1 { font-size: 25px; }
   .program-main h2 { font-size: 22px; }
   .program-main h3 { font-size: 18px; }
+  .program-overview .program-choice-card h3 { font-size: 21px; }
   .program-section { padding-block: 36px; }
   .program-section-heading { margin-bottom: 22px; }
   .program-section-heading--link { display: block; }
