@@ -35,7 +35,10 @@
  };
  skip?.addEventListener('click',finish);
  let seen=false;try{seen=sessionStorage.getItem('orvOpeningSeen')==='1'}catch(_){}
- if(reduce||seen||!intro){finish();}
+ // A first-visit maintenance dialog takes precedence over the welcome animation.
+ // Do not inert the dialog or steal its keyboard focus with the intro.
+ const maintenanceActive=Boolean(document.getElementById('orvMaintenanceNotice'));
+ if(reduce||seen||!intro||maintenanceActive){finish();}
  else {
    // The markup stays hidden unless initialization succeeds, so script failures
    // cannot leave a permanent overlay covering the website.
