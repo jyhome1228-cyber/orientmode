@@ -29,3 +29,9 @@ body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo img{width:100%!imp
 .business-main .orv-provided-visual{display:none!important}
 .business-main .orv-provided-visual figure,.business-main .orv-provided-visual figure img{background:transparent!important}
 .business-main .orv-provided-visual figcaption{display:none!important;background:none!important}
+
+/* Final image-only rule: no tinted empty letterboxing behind any photo. */
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo{height:auto!important;aspect-ratio:auto!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo img{display:block!important;position:static!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;transform:none!important;background:transparent!important}
+.business-main .business-hero-photo,.business-main .business-hero-photo img{background:transparent!important;box-shadow:none!important}
+.business-main .business-hero-photo img{display:block!important;width:100%!important;height:auto!important}
