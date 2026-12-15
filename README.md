@@ -1,27 +1,36 @@
 # ORIENTIVE Website
 
-Official website foundation for ORIENTIVE, a hospitality growth service brand.
+오리엔티브(ORIENTIVE)의 공식 숙박사업 서비스 홈페이지입니다.
 
-## Current scope
-- Responsive home-page scroll prototype (index.html)
-- Shared visual theme and public-page structure
-- About, Solutions, Cases, Insights and Contact page foundations
-- Client / Admin feature planning only; no authentication or private data services yet
+## Published site
+- Canonical: https://orientive.co.kr/
+- GitHub repository: `jyhome1228-cyber/orientmode`
+- Deployment: GitHub Pages from `main` branch, root directory; `CNAME` contains `orientive.co.kr`.
 
-## Brand
-- ORIENTIVE / 오리엔티브 (canonical spelling)
-- Hospitality Growth Partner
-- Performance / Growth / Expertise
-- Deep Navy / Signal Orange / Cool White (web values are provisional pending final color tokens)
-- Final logo asset still to be supplied; temporary text wordmark is not an approved logo file
+## Public pages
+- Home / About / Business (six service-detail pages)
+- Performance / Portfolio
+- Solutions (BASIC, GROWTH, PREMIUM)
+- Insights / Contact
+- `cases/`, `service/`: legacy URL redirects, not standalone content.
 
-## Preview
-Publish using GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root).
+## Front-end implementation
+- Static HTML, CSS and JavaScript (no mandatory build step).
+- Global navigation: `assets/js/navigation.js` and `assets/js/sitemap-dropdown-2026.js`.
+- Consultation invitation: `assets/js/site-consult-float-2026.js`.
+- Main concern selector: `assets/js/home-needs-2026.js` (user-controlled; no automatic rotation).
+- Images include project-supplied CDN photographs and repository assets. Do not describe visualization/concept images as proven completed projects.
 
-## Next steps
-1. Confirm final SVG brand asset and color HEX values
-2. Confirm names and deliverables of three programs (100 / 150 / 250, VAT excluded)
-3. Provide permission-cleared real case studies and media
-4. Implement CMS, consultation API, secure client authentication and admin backend
+## Contact delivery — IMPORTANT
+`assets/js/contact-api-config.js` currently has **no API URL or Turnstile site key**. The contact form therefore opens the visitor's email application or supports copying the inquiry text. **Opening the email composer does not mean submission.** Visitors must send the email themselves. Do not claim automatic submissions, database persistence, or admin notifications are live.
 
-Never publish fictional case results or fake customer dashboard metrics as actual evidence.
+## Temporary maintenance notice
+`assets/js/navigation.js` currently displays a once-per-tab-session maintenance announcement until dismissed. Review this behaviour before treating the site as fully launched.
+
+## Evidence and claims
+- Keep the Orient Group's historical operating record distinct from ORIENTIVE third-party client case performance.
+- Respect historical date ranges and partial-month inclusion in revenue figures.
+- Use verified source data for claims and avoid fabricated increases or customer performance.
+
+## Quality assurance
+See `docs/QA-2026-12-15.md` for the latest static review, issues and still-required real-device/browser verification.
