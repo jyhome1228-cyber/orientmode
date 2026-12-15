@@ -138,3 +138,11 @@ body main#content.orv-v206 .v206-image-examples img{display:block;width:100%;hei
 body main#content.orv-v206 .v206-image-examples figcaption{padding:10px 1px;color:#647080;font-size:11px;line-height:1.6}
 body main#content.orv-v206 .v206-image-examples__note{font-size:11px;line-height:1.7;color:#647080;margin:11px 0 0}
 @media(max-width:760px){body main#content.orv-v206 .v206-image-examples{padding:20px 0 38px}body main#content.orv-v206 .v206-image-examples__heading{display:block}body main#content.orv-v206 .v206-image-examples__heading h2{margin-top:8px!important}body main#content.orv-v206 .v206-image-examples__grid{grid-template-columns:1fr;gap:12px}}
+
+/* Business imagery is presented without backdrop panels or footnote banners. */
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo{height:auto!important;aspect-ratio:auto!important;min-height:0!important;background:transparent!important;overflow:visible!important}
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo img{position:static!important;display:block!important;width:100%!important;height:auto!important;object-fit:contain!important;max-width:100%!important}
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo figcaption{display:none!important}
+body main#content.orv-v206 .v206-image-examples figure{background:transparent!important}
+body main#content.orv-v206 .v206-image-examples img{height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
+body main#content.orv-v206 .v206-image-examples figcaption,body main#content.orv-v206 .v206-image-examples__note{display:none!important}
