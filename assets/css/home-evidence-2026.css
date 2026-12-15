@@ -105,3 +105,23 @@ html.has-proof-motion .home-revenue__month:nth-child(9) .home-revenue__bar{trans
 .home-history__entry--featured .home-history__story h3{color:#a54c21}
 @media(max-width:760px){.home-history{margin-top:20px}.home-history__entry{grid-template-columns:1fr;gap:20px;padding:26px 0}.home-history__story{padding:0}.home-history__story h3{font-size:25px;margin:12px 0}.home-history__story>p:not(.home-history__fact):not(.home-history__fine){font-size:14px}.home-history__story .home-text-link{margin-top:16px}.home-history__origin-art{min-height:210px}.home-history__image{height:auto;min-height:0;aspect-ratio:16/10}.home-history__fact strong{font-size:42px}}
 @media(prefers-reduced-motion:reduce){.home-history__image img{transition:none}}
+
+
+/* Financial evidence layout: labels and values always map to documented revenue */
+.home-revenue__highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:25px;padding:21px 0;border-top:1px solid #dce2e8;border-bottom:1px solid #dce2e8}
+.home-revenue__highlights>div{display:flex;flex-direction:column;gap:10px;min-width:0;padding:0 18px}
+.home-revenue__highlights>div:first-child{padding-left:0}
+.home-revenue__highlights>div+div{border-left:1px solid #dce2e8}
+.home-revenue__highlights span{color:#657383;font-size:12px;line-height:1.5}
+.home-revenue__highlights strong{color:#102635;font-size:clamp(17px,1.85vw,25px);font-weight:600;line-height:1.35;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.home-revenue__highlights strong small{font-size:13px;font-weight:500}
+.home-revenue__highlights strong em{display:block;font-size:13px;font-weight:500;font-style:normal;letter-spacing:0;line-height:1.7;color:#546171}
+.home-revenue__scale{display:flex;justify-content:space-between;color:#677588;font-size:11px;line-height:1.5;margin-top:18px}
+.home-revenue__chart{margin-top:9px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#edf0f3 calc(25% - 1px),#edf0f3 25%);background-size:100% 135px;background-position:center 19px;background-repeat:no-repeat}
+.home-revenue__month{border-radius:3px;outline-offset:4px}
+.home-revenue__month:focus-visible{outline:2px solid #a54c21}
+.home-revenue__month:is(:hover,:focus-visible) .home-revenue__bar{background:#a54c21}
+.home-revenue__month:is(:hover,:focus-visible) .home-revenue__value{color:#a54c21;font-weight:600}
+.home-revenue__tip{font-size:11px!important;color:#546171!important;line-height:1.6!important;margin-top:12px}
+@media(max-width:760px){.home-revenue__highlights{grid-template-columns:1fr 1fr;padding:15px 0;gap:16px 0;margin-top:18px}.home-revenue__highlights>div{padding:0 12px}.home-revenue__highlights>div:first-child{padding-left:0}.home-revenue__highlights>div:last-child{grid-column:span 2;border-left:0;border-top:1px solid #dce2e8;padding:12px 0 0}.home-revenue__highlights strong{font-size:19px}.home-revenue__chart{background-size:100% 98px;background-position:center 19px}.home-revenue__tip{font-size:10px!important}}
+@media(max-width:440px){.home-revenue__chart{background-size:100% 85px;background-position:center 19px}}
