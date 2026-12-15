@@ -34,6 +34,16 @@
  const params=new URLSearchParams(location.search);const requested=(params.get('program')||'').toLowerCase();
  const programs={basic:'BASIC',middle:'GROWTH',growth:'GROWTH',premium:'PREMIUM'};
  if(Object.prototype.hasOwnProperty.call(programs,requested))document.getElementById('inqProgram').value=programs[requested];
+ const selectedService=(params.get('service')||'').toLowerCase();
+ const serviceMap={
+  'hotel-operations':'호텔 운영·위탁관리',
+  'hotel-sales-marketing':'호텔 매출·마케팅',
+  'hospitality-development':'숙박자산 개발·공간개선',
+  'real-estate-investment':'부동산·금융·투자',
+  'membership-partnerships':'멤버십·제휴 네트워크',
+  'brand-complex-development':'브랜드·복합사업 개발'
+ };
+ if(Object.prototype.hasOwnProperty.call(serviceMap,selectedService))document.getElementById('inqService').value=serviceMap[selectedService];
  const get=id=>document.getElementById(id).value.trim();
  const message=(text)=>{status.textContent=text};
  function compose(){
@@ -41,9 +51,11 @@
   const body=[
    '문의 유형: '+get('inqType'),'담당자: '+get('inqName'),
    '연락처: '+get('inqPhone'),'이메일: '+get('inqEmail'),
+   '사업자명·운영 주체: '+get('inqBusinessName'),
+   '사업자등록번호 (선택): '+get('inqBusinessRegistration'),
    '숙소명: '+get('inqProperty'),'시설 유형: '+get('inqCategory'),
    '소재 지역: '+get('inqRegion'),'객실 수 및 규모: '+get('inqRooms'),
-   '숙소 사진 링크: '+get('inqPhotos'),'관심 프로그램: '+get('inqProgram'),
+   '숙소 사진 링크: '+get('inqPhotos'),'관심 사업 분야: '+get('inqService'),'관심 프로그램: '+get('inqProgram'),
    '','문의 내용:',get('inqMessage')
   ].join('\n');
   return {subject,body,text:'받는 사람: '+recipient+'\n제목: '+subject+'\n\n'+body};
@@ -83,6 +95,7 @@
    type:get('inqType'),name:get('inqName'),phone:get('inqPhone'),email:get('inqEmail'),
    property:get('inqProperty'),category:get('inqCategory'),region:get('inqRegion'),
    rooms:get('inqRooms'),photos:get('inqPhotos'),program:get('inqProgram'),
+   business_name:get('inqBusinessName'),business_registration:get('inqBusinessRegistration'),service:get('inqService'),
    message:get('inqMessage'),website:'',turnstileToken:token
   };
   submitButton.disabled=true;message('접수 서버에 전송 중입니다.');
