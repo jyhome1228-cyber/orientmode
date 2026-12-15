@@ -35,3 +35,16 @@ body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo{height:auto!import
 body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo img{display:block!important;position:static!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;transform:none!important;background:transparent!important}
 .business-main .business-hero-photo,.business-main .business-hero-photo img{background:transparent!important;box-shadow:none!important}
 .business-main .business-hero-photo img{display:block!important;width:100%!important;height:auto!important}
+
+
+/* Shared constraint to keep hero media proportional and backgrounds clean. */
+.business-main .business-hero-photo{aspect-ratio:4/3!important;background:transparent!important}
+.business-main .business-hero-photo img{width:100%!important;height:100%!important;object-fit:cover!important}
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo{aspect-ratio:16/9!important;overflow:hidden!important}
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo img{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important
+}
+@media(max-width:760px){
+ .business-main .business-hero-photo,
+ body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo{aspect-ratio:4/3!important}
+}
