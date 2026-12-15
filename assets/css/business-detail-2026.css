@@ -288,3 +288,9 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 @media(max-width:760px){
  .business-main .business-hero-photo,.business-main .business-hero-photo--clean{aspect-ratio:4/3!important}
 }
+
+
+/* Actual Pyeongchang standalone photo, clear 3:2 supporting property image. */
+.business-main .business-property figure{margin:0!important;background:transparent!important;overflow:hidden}
+.business-main .business-property figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center}
+@media(max-width:760px){.business-main .business-property figure img{aspect-ratio:4/3}}
