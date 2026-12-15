@@ -21,7 +21,7 @@
   copy.classList.remove('is-entering');if(!reduced.matches){void copy.offsetWidth;copy.classList.add('is-entering')}
   if(user){manual=true;stop()}
  }
- function play(){stop();if(manual||reduced.matches||!visible||document.hidden)return;timer=setInterval(()=>draw(active+1),5200)}
+ function play(){stop()}
  buttons.forEach((b,i)=>b.addEventListener('click',()=>draw(i,true)));
  root.querySelector('.home-needs__prev')?.addEventListener('click',()=>draw(active-1,true));
  root.querySelector('.home-needs__next')?.addEventListener('click',()=>draw(active+1,true));
