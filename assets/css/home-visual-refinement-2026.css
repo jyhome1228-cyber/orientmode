@@ -143,3 +143,8 @@
 /* Pyeongchang: clean photograph replaces the original brochure spread. */
 .orv-home .home-history__entry:nth-child(2) .home-history__image{background:transparent!important}
 .orv-home .home-history__entry:nth-child(2) .home-history__image img{object-fit:cover!important;object-position:center!important;background:transparent!important}
+
+
+/* Preserve intentional sentence separation in the experience introduction. */
+.orv-home .home-experience #about .home-experience-break{display:block;content:""}
+@media(max-width:760px){.orv-home .home-experience #about .home-experience-break{display:none}}
