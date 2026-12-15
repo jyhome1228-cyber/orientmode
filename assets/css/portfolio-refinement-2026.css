@@ -79,3 +79,10 @@ body .company-portfolio{background:#fff;color:#102635}
  .company-portfolio .portfolio-facts>div:last-child{grid-column:span 2}
 }
 @media(prefers-reduced-motion:reduce){.company-portfolio .portfolio-index a{transition:none}}
+
+/* Respect full archival brochure photograph instead of enlarged, severed crop. */
+.company-portfolio .portfolio-photo--pyeongchang{background:#e9ebed}
+.company-portfolio .portfolio-photo--pyeongchang picture{width:100%;height:100%;aspect-ratio:auto;background:#e9ebed}
+.company-portfolio .portfolio-photo--pyeongchang img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;max-width:100%}
+.company-portfolio .portfolio-feature>.portfolio-photo:not(.portfolio-photo--pyeongchang) img{object-position:center}
+@media(max-width:760px){.company-portfolio .portfolio-feature>.portfolio-photo.portfolio-photo--pyeongchang{aspect-ratio:16/9}}
