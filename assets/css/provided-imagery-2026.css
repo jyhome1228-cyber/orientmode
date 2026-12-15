@@ -24,3 +24,8 @@ body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo img{width:100%!imp
  .business-main .orv-provided-visual--editorial figure{aspect-ratio:16/10}
  body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo{height:auto!important;aspect-ratio:16/9!important}
 }
+
+/* Retire the standalone inserted image panel and all its overlay treatments. */
+.business-main .orv-provided-visual{display:none!important}
+.business-main .orv-provided-visual figure,.business-main .orv-provided-visual figure img{background:transparent!important}
+.business-main .orv-provided-visual figcaption{display:none!important;background:none!important}
