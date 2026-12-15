@@ -108,3 +108,11 @@ body .company-portfolio{background:#fff;color:#102635}
  .company-portfolio .portfolio-feature>.portfolio-photo,
  .company-portfolio .portfolio-photo--coast{aspect-ratio:4/3!important}
 }
+
+
+/* Remove old brochure-preserving letterbox rules for the new standalone image. */
+.company-portfolio .portfolio-photo--pyeongchang,
+.company-portfolio .portfolio-photo--pyeongchang picture{background:transparent!important}
+.company-portfolio .portfolio-feature>.portfolio-photo.portfolio-photo--pyeongchang img{
+ object-fit:cover!important;object-position:center!important;transform:none!important;background:transparent!important
+}
