@@ -269,3 +269,22 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 .business-main .business-hero-photo,.business-main .business-hero-photo--clean{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important;min-width:0}
 .business-main .business-hero-photo img{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
 .business-main .business-hero-photo figcaption{display:none!important}
+
+
+/* Consistent media rhythm: portrait-friendly 4:3 beside service copy. */
+.business-main .business-hero-photo,
+.business-main .business-hero-photo--clean{
+  width:100%!important;aspect-ratio:4/3!important;overflow:hidden!important;
+  display:block!important;background:transparent!important
+}
+.business-main .business-hero-photo img{
+  display:block!important;width:100%!important;height:100%!important;
+  aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important
+}
+/* Very wide architecture presentations retain their complete building silhouette. */
+.business-main .business-hero-photo img[src*="20261215-070034"]{
+  object-fit:contain!important;background:transparent!important
+}
+@media(max-width:760px){
+ .business-main .business-hero-photo,.business-main .business-hero-photo--clean{aspect-ratio:4/3!important}
+}
