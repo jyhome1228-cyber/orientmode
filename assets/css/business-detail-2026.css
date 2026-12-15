@@ -264,3 +264,8 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   html { scroll-behavior: auto; }
   .business-button, .business-related-grid > a { transition: none; }
 }
+
+/* Image-only hero: no grey cards, gradients or captions. */
+.business-main .business-hero-photo,.business-main .business-hero-photo--clean{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important;min-width:0}
+.business-main .business-hero-photo img{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.business-main .business-hero-photo figcaption{display:none!important}
