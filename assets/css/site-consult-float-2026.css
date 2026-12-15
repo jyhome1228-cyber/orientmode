@@ -54,3 +54,19 @@
 @media(prefers-reduced-motion:reduce){
  .orv-consult-float,.orv-consult-float__link{transition:none}
 }
+
+/* Minimal invitation: no eyebrow, repeated qualification or footnote. */
+.orv-consult-float{width:min(300px,calc(100vw - 28px));}
+.orv-consult-float__inner{padding:21px 21px 18px}
+.orv-consult-float__eyebrow,.orv-consult-float__fine{display:none!important}
+.orv-consult-float__intro{margin-bottom:17px}
+.orv-consult-float__title{font-size:18px!important;line-height:1.48!important;padding-right:18px!important}
+.orv-consult-float__note{font-size:12px!important;line-height:1.7!important;margin-top:9px!important}
+.orv-consult-float__link{min-height:44px}
+@media(max-width:760px){
+ .orv-consult-float{width:min(285px,calc(100vw - 24px))}
+ .orv-consult-float__inner{padding:16px 15px 14px}
+ .orv-consult-float__title{font-size:16px!important}
+ .orv-consult-float__note{font-size:11px!important;line-height:1.6!important}
+ .orv-consult-float__intro{margin-bottom:12px}
+}
