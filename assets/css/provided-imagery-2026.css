@@ -1,0 +1,13 @@
+/* ORIENTIVE · user-supplied photographic assets 2026-12-15
+   This gallery is illustrative. Do not imply a render is a completed site. */
+.business-main .orv-provided-visual{margin-block:0 18px}
+.business-main .orv-provided-visual figure{position:relative;overflow:hidden;width:100%;height:clamp(205px,24vw,330px);margin:0;background:#e8ebee;border-radius:3px}
+.business-main .orv-provided-visual figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%}
+.business-main .orv-provided-visual figcaption{position:absolute;bottom:0;left:0;right:0;padding:30px 17px 13px;background:linear-gradient(transparent,rgba(0,0,0,.58));font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;font-size:11px;line-height:1.6;letter-spacing:-.015em;color:#fff}
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo img{width:100%;max-width:100%;left:0;object-fit:cover;object-position:center 48%;filter:none}
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo figcaption{max-width:100%}
+@media(max-width:760px){
+ .business-main .orv-provided-visual{margin-bottom:8px}
+ .business-main .orv-provided-visual figure{height:clamp(190px,49vw,300px)}
+ .business-main .orv-provided-visual figcaption{font-size:10px;padding:26px 12px 10px}
+}
