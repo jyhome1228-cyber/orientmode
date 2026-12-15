@@ -86,3 +86,25 @@ body .company-portfolio{background:#fff;color:#102635}
 .company-portfolio .portfolio-photo--pyeongchang img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;max-width:100%}
 .company-portfolio .portfolio-feature>.portfolio-photo:not(.portfolio-photo--pyeongchang) img{object-position:center}
 @media(max-width:760px){.company-portfolio .portfolio-feature>.portfolio-photo.portfolio-photo--pyeongchang{aspect-ratio:16/9}}
+
+
+/* Portfolio image system: 3:2 projects, 4:3 supporting images. */
+.company-portfolio .portfolio-feature>.portfolio-photo{
+  position:relative!important;aspect-ratio:3/2!important;height:auto!important;overflow:hidden!important
+}
+.company-portfolio .portfolio-feature>.portfolio-photo:not(.portfolio-photo--pyeongchang) img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important
+}
+.company-portfolio .portfolio-feature>.portfolio-photo.portfolio-photo--pyeongchang picture{
+  width:100%!important;height:100%!important;aspect-ratio:auto!important
+}
+.company-portfolio .portfolio-feature>.portfolio-photo.portfolio-photo--pyeongchang img{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  object-position:center!important;transform:none!important
+}
+.company-portfolio .portfolio-photo--coast{aspect-ratio:4/3!important;height:auto!important;overflow:hidden!important}
+.company-portfolio .portfolio-photo--coast img{width:100%!important;height:100%!important;object-fit:cover!important}
+@media(max-width:760px){
+ .company-portfolio .portfolio-feature>.portfolio-photo,
+ .company-portfolio .portfolio-photo--coast{aspect-ratio:4/3!important}
+}
