@@ -1,0 +1,14 @@
+/* ORIENTIVE / 2026-12-15 / persistent inquiry invitation.
+   This is a link to the actual contact page, not a claim of automatic submission. */
+.orv-consult-float{position:fixed;right:clamp(16px,2.4vw,38px);bottom:max(18px,env(safe-area-inset-bottom,0px) + 18px);z-index:86;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:min(342px,calc(100vw - 32px));min-height:84px;padding:15px 43px 15px 17px;background:#fff;border:1px solid #C9D2DD;border-left:3px solid #A54C21;border-radius:10px;box-shadow:0 13px 34px rgba(12,25,43,.14);font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;letter-spacing:-.03em}
+.orv-consult-float__copy{min-width:0;flex:1}
+.orv-consult-float__title{margin:0;color:#101F35!important;font-size:14px;font-weight:550;line-height:1.5}
+.orv-consult-float__note{margin:4px 0 0;color:#596575!important;font-size:12px;line-height:1.5}
+.orv-consult-float__link{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:41px;flex:0 0 auto;padding:9px 12px;border-radius:6px;border:1px solid #101F35;background:#101F35;color:#fff!important;text-decoration:none!important;font-size:12px;font-weight:500;white-space:nowrap}
+.orv-consult-float__link:hover{background:#2B435B}
+.orv-consult-float__close{appearance:none;position:absolute;right:7px;top:6px;display:grid;place-items:center;width:30px;height:30px;min-height:30px;padding:0;border:0;background:transparent;color:#6C7785;font-size:19px;line-height:1;cursor:pointer;border-radius:6px}
+.orv-consult-float__close:hover{background:#F0F2F4;color:#101F35}
+.orv-consult-float :is(button,a):focus-visible{outline:2px solid #A54C21;outline-offset:2px}
+.orv-maintenance-active .orv-consult-float{display:none!important}
+@media(max-width:760px){.orv-consult-float{right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px) + 12px);width:min(310px,calc(100vw - 24px));min-height:64px;padding:10px 38px 10px 13px;gap:10px}.orv-consult-float__title{font-size:13px}.orv-consult-float__note{font-size:11px}.orv-consult-float__link{font-size:11px;min-height:38px;padding:8px 10px}}
+@media(max-width:390px){.orv-consult-float__note{display:none}.orv-consult-float{width:min(300px,calc(100vw - 24px))}}
