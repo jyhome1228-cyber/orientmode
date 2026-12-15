@@ -66,3 +66,10 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,inp
 .contact-handoff{border-radius:10px}
 .contact-preview textarea{border-radius:6px}
 @media(max-width:760px){.contact-eligibility{padding:18px 20px}}
+
+
+/* Selective diagnosis consultation – concise scope statement */
+.contact-hero__scope{display:inline-block;margin-top:18px!important;padding-top:12px;border-top:1px solid #cfd7df;font-size:12px!important;line-height:1.7!important;letter-spacing:-.01em;color:#a54c21!important}
+.contact-guidance .contact-steps{margin-bottom:18px}
+.contact-guidance .contact-steps li{line-height:1.65}
+@media(max-width:760px){.contact-hero__scope{font-size:11px!important;margin-top:12px!important}}
