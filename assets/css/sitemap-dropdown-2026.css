@@ -128,3 +128,24 @@ body.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .site-header .orv-nav-dropdown,.site-header .site-nav .site-cta,.site-header .menu-icon,.site-header .menu-icon::before,.site-header .menu-icon::after{transition:none}
 }
+
+
+/* One compact dropdown design for both BUSINESS and SOLUTIONS */
+.site-header .orv-nav-dropdown--business,.site-header .orv-nav-dropdown--solutions{
+  width:320px!important;max-width:calc(100vw - 32px)!important;
+  padding:8px!important;background:#fff!important;border:1px solid #e0e4e8!important;
+  border-radius:4px!important;box-shadow:0 12px 30px rgba(13,29,47,.12)!important
+}
+.site-header .orv-nav-dropdown--business{left:0;right:auto}
+.site-header .orv-nav-dropdown--solutions{right:0;left:auto}
+.site-header .orv-nav-list{display:flex!important;flex-direction:column!important;gap:0!important}
+.site-header .orv-nav-dropdown .orv-nav-list-entry{
+  display:flex!important;align-items:center!important;min-height:46px!important;
+  padding:12px 13px!important;border-radius:2px!important;border-bottom:1px solid #e9edf0!important;
+  background:#fff!important;color:#102635!important;font:500 13px/1.5 Pretendard,sans-serif!important;
+  box-shadow:none!important;letter-spacing:-.025em!important
+}
+.site-header .orv-nav-dropdown .orv-nav-list-entry:last-child{border-bottom:0!important}
+.site-header .orv-nav-dropdown .orv-nav-list-entry:hover,.site-header .orv-nav-dropdown .orv-nav-list-entry:focus-visible{background:#f2f4f5!important;color:#102635!important}
+.site-header .orv-nav-dropdown .orv-nav-list-overview{display:none!important}
+@media(max-width:1060px){.site-mobile-menu .orv-mobile-overview{display:none!important}}
