@@ -80,3 +80,28 @@ html.has-proof-motion .home-revenue__month:nth-child(9) .home-revenue__bar{trans
 .home-hero__evidence-note{margin-top:13px!important;font-size:10px!important;line-height:1.6!important;opacity:.72}
 @media(max-width:760px){.home-hero__evidence{margin-top:21px;grid-template-columns:repeat(3,minmax(0,1fr))}.home-hero__evidence>a{padding-top:12px}.home-hero__evidence>a+a{padding-left:10px}.home-hero__evidence span{font-size:10px}.home-hero__evidence strong{font-size:23px}.home-hero__evidence strong small{font-size:11px}.home-hero__evidence-note{font-size:10px!important}}
 @media(max-width:380px){.home-hero__evidence strong{font-size:20px}.home-hero__evidence span{font-size:9px}}
+
+
+/* Editorial proof timeline: Gyeongpo -> Pyeongchang -> Taean */
+.home-history{margin-top:30px;border-top:1px solid #d6dce2}
+.home-history__entry{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:stretch;gap:clamp(26px,5vw,76px);padding:34px 0;border-bottom:1px solid #d6dce2}
+.home-history__story{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:12px 0}
+.home-history__year{font-size:12px;letter-spacing:.08em;color:#a54c21;font-weight:600}
+.home-history__story h3{font-size:clamp(23px,2.3vw,37px);line-height:1.36;letter-spacing:-.04em;font-weight:550;margin:18px 0 16px;color:#102635}
+.home-history__story>p:not(.home-history__fact):not(.home-history__fine){font-size:15px;line-height:1.85;color:#475363;max-width:510px}
+.home-history__story .home-text-link{margin-top:23px}
+.home-history__fact{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:20px;color:#102635;font-size:16px}
+.home-history__fact strong{font-weight:600;font-size:clamp(36px,4vw,60px);line-height:1.1;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.home-history__fact small,.home-history__fine{font-size:12px;color:#667483;line-height:1.6}
+.home-history__image{margin:0;position:relative;min-width:0;min-height:300px;overflow:hidden;background:#e8eaec}
+.home-history__image img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .7s ease}
+.home-history__entry:hover .home-history__image img{transform:scale(1.025)}
+.home-history__image figcaption{position:absolute;bottom:0;left:0;right:0;padding:38px 17px 14px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:11px}
+.home-history__origin-art{display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;min-height:320px;padding:25px;background:#102635;color:#fff}
+.home-history__origin-art:after{content:"";position:absolute;right:-75px;bottom:-160px;border:1px solid rgba(255,255,255,.25);border-radius:50%;width:440px;height:440px;box-shadow:0 0 0 65px rgba(255,255,255,.025),0 0 0 130px rgba(255,255,255,.025)}
+.home-history__origin-art>span{font-size:13px;color:#e7a37a}
+.home-history__origin-art>strong{font-size:clamp(32px,4.8vw,70px);font-weight:400;line-height:1;letter-spacing:-.055em;position:relative;z-index:1}
+.home-history__origin-art>small{font-size:13px;opacity:.7;position:relative;z-index:1}
+.home-history__entry--featured .home-history__story h3{color:#a54c21}
+@media(max-width:760px){.home-history{margin-top:20px}.home-history__entry{grid-template-columns:1fr;gap:20px;padding:26px 0}.home-history__story{padding:0}.home-history__story h3{font-size:25px;margin:12px 0}.home-history__story>p:not(.home-history__fact):not(.home-history__fine){font-size:14px}.home-history__story .home-text-link{margin-top:16px}.home-history__origin-art{min-height:210px}.home-history__image{height:auto;min-height:0;aspect-ratio:16/10}.home-history__fact strong{font-size:42px}}
+@media(prefers-reduced-motion:reduce){.home-history__image img{transition:none}}
