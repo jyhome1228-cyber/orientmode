@@ -119,3 +119,22 @@
  .orv-home .home-needs__node,.orv-home .home-needs__node:nth-child(n){font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.orv-home .home-needs__node{transition:none}}
+
+
+/* Stable 4:3 history images rather than ultrawide slivers. */
+.orv-home .home-history__image,.orv-home .home-history__origin-art{
+  width:100%;height:auto!important;aspect-ratio:4/3!important;min-height:0!important
+}
+.orv-home .home-history__image img{
+  position:absolute!important;inset:0;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important
+}
+.orv-home .home-history__entry:nth-child(2) .home-history__image img{
+  object-fit:contain!important;background:#f5f5f5!important
+}
+.orv-home .home-concept-visuals__item figure{aspect-ratio:4/3!important}
+.orv-home .home-concept-visuals__item figure img{width:100%!important;height:100%!important;object-fit:cover!important}
+@media(max-width:760px){
+ .orv-home .home-history__image,.orv-home .home-history__origin-art{aspect-ratio:4/3!important}
+ .orv-home .home-concept-visuals__item figure{aspect-ratio:4/3!important}
+}
