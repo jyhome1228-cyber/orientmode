@@ -58,3 +58,18 @@ body main#content h3{font-size:clamp(17px,1.3vw,21px)!important;font-weight:550!
 @media(max-width:760px){:root{--orv-gutter:20px;--orv-header-height:68px}}
 @media(max-width:360px){:root{--orv-gutter:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Verified group history immediately after BUSINESS hero. */
+.orv-v206 .v206-proof{padding:36px 0 34px;background:#F6F7F8}
+.orv-v206 .v206-proof h2{font-size:20px!important;font-weight:500!important;line-height:1.5!important;margin:0 0 18px!important}
+.orv-v206 .v206-proof__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:0;padding:0}
+.orv-v206 .v206-proof__grid>div{min-width:0;padding-top:14px;border-top:1px solid #CCD5DF}
+.orv-v206 .v206-proof__grid dt{font-size:13px;color:#596575}
+.orv-v206 .v206-proof__grid dd{font-size:clamp(22px,2.2vw,32px);line-height:1.5;font-weight:500;color:#101F35;margin-top:7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.orv-v206 .v206-proof__grid dd span{font-size:14px;font-weight:400;margin-left:3px}
+.orv-v206 .v206-proof__grid small{font-size:11px;color:#596575;line-height:1.65}
+.orv-v206 .v206-proof__foot{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:21px}
+.orv-v206 .v206-proof__foot p{font-size:12px;margin:0}
+.orv-v206 .v206-proof__foot .v206-link{font-size:13px}
+@media(max-width:900px){.orv-v206 .v206-proof__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.orv-v206 .v206-proof{padding:30px 0}}
+@media(max-width:440px){.orv-v206 .v206-proof__grid dd{font-size:24px}.orv-v206 .v206-proof__grid small{font-size:10px}}

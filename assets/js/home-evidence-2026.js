@@ -2,6 +2,14 @@
 (()=>{
  const nodes=[...document.querySelectorAll('[data-proof-count]')];if(!nodes.length)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const chart=document.querySelector('.home-revenue__chart');
+ if(chart&&!reduced&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('has-proof-motion');
+  const barObserver=new IntersectionObserver(entries=>{
+   for(const entry of entries){if(entry.isIntersecting){chart.classList.add('is-visible');barObserver.disconnect();break}}
+  },{threshold:.25});
+  barObserver.observe(chart);
+ }
  const fmt=new Intl.NumberFormat('ko-KR');
  function animate(el){
   if(el.dataset.counted)return;el.dataset.counted='1';
