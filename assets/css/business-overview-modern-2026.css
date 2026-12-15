@@ -146,3 +146,23 @@ body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo figcaption{display
 body main#content.orv-v206 .v206-image-examples figure{background:transparent!important}
 body main#content.orv-v206 .v206-image-examples img{height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
 body main#content.orv-v206 .v206-image-examples figcaption,body main#content.orv-v206 .v206-image-examples__note{display:none!important}
+
+
+/* Replace the letterbox-like intro with an editorial 16:9 photograph. */
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo{
+  position:relative!important;width:100%!important;height:auto!important;
+  aspect-ratio:16/9!important;overflow:hidden!important;background:transparent!important
+}
+body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo img{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important
+}
+body main#content.orv-v206 .v206-image-examples__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body main#content.orv-v206 .v206-image-examples figure{aspect-ratio:4/3!important;overflow:hidden!important}
+body main#content.orv-v206 .v206-image-examples img{
+  width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important
+}
+@media(max-width:760px){
+ body main#content.orv-v206 .v206-intro>.v206-wrap>.v206-photo{aspect-ratio:4/3!important}
+ body main#content.orv-v206 .v206-image-examples figure{aspect-ratio:4/3!important}
+}
