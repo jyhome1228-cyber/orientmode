@@ -1,14 +1,56 @@
-/* ORIENTIVE / 2026-12-15 / persistent inquiry invitation.
-   This is a link to the actual contact page, not a claim of automatic submission. */
-.orv-consult-float{position:fixed;right:clamp(16px,2.4vw,38px);bottom:max(18px,env(safe-area-inset-bottom,0px) + 18px);z-index:86;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:min(342px,calc(100vw - 32px));min-height:84px;padding:15px 43px 15px 17px;background:#fff;border:1px solid #C9D2DD;border-left:3px solid #A54C21;border-radius:10px;box-shadow:0 13px 34px rgba(12,25,43,.14);font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;letter-spacing:-.03em}
-.orv-consult-float__copy{min-width:0;flex:1}
-.orv-consult-float__title{margin:0;color:#101F35!important;font-size:14px;font-weight:550;line-height:1.5}
-.orv-consult-float__note{margin:4px 0 0;color:#596575!important;font-size:12px;line-height:1.5}
-.orv-consult-float__link{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:41px;flex:0 0 auto;padding:9px 12px;border-radius:6px;border:1px solid #101F35;background:#101F35;color:#fff!important;text-decoration:none!important;font-size:12px;font-weight:500;white-space:nowrap}
-.orv-consult-float__link:hover{background:#2B435B}
-.orv-consult-float__close{appearance:none;position:absolute;right:7px;top:6px;display:grid;place-items:center;width:30px;height:30px;min-height:30px;padding:0;border:0;background:transparent;color:#6C7785;font-size:19px;line-height:1;cursor:pointer;border-radius:6px}
-.orv-consult-float__close:hover{background:#F0F2F4;color:#101F35}
-.orv-consult-float :is(button,a):focus-visible{outline:2px solid #A54C21;outline-offset:2px}
-.orv-maintenance-active .orv-consult-float{display:none!important}
-@media(max-width:760px){.orv-consult-float{right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px) + 12px);width:min(310px,calc(100vw - 24px));min-height:64px;padding:10px 38px 10px 13px;gap:10px}.orv-consult-float__title{font-size:13px}.orv-consult-float__note{font-size:11px}.orv-consult-float__link{font-size:11px;min-height:38px;padding:8px 10px}}
-@media(max-width:390px){.orv-consult-float__note{display:none}.orv-consult-float{width:min(300px,calc(100vw - 24px))}}
+/* Editorial consultation invitation / 2026-12-15 */
+.orv-consult-float{
+ position:fixed;z-index:86;right:clamp(18px,2.3vw,34px);
+ bottom:max(22px,env(safe-area-inset-bottom,0px) + 16px);
+ box-sizing:border-box;width:min(340px,calc(100vw - 36px));min-height:0;
+ display:block;padding:0!important;background:#fff!important;
+ border:1px solid #d8dfe6!important;border-radius:3px!important;
+ box-shadow:0 12px 40px rgba(16,31,53,.12)!important;
+ opacity:0;visibility:hidden;transform:translateY(18px);
+ transition:opacity .3s ease,transform .3s ease,visibility .3s ease;
+ font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;
+}
+.orv-consult-float.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.orv-consult-float__inner{padding:23px 23px 19px}
+.orv-consult-float__intro{margin:0 0 17px}
+.orv-consult-float__eyebrow{display:block;color:#ad5932;font-size:10px;letter-spacing:.07em;font-weight:600;margin-bottom:12px}
+.orv-consult-float__title{margin:0!important;padding:0 24px 0 0;color:#102635!important;font-size:19px!important;font-weight:600!important;line-height:1.45!important;letter-spacing:-.045em!important}
+.orv-consult-float__note{margin:10px 0 0!important;color:#5a6878!important;font-size:13px!important;line-height:1.7!important}
+.orv-consult-float__link{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%;min-height:47px;padding:12px 15px!important;
+ background:#102635!important;border:1px solid #102635!important;border-radius:2px!important;
+ color:white!important;font-size:13px!important;font-weight:550!important;line-height:1.5!important;
+ text-decoration:none!important;white-space:normal;
+ transition:background .18s ease;
+}
+.orv-consult-float__link:hover{background:#263d53!important}
+.orv-consult-float__link span{font-size:18px;font-weight:400;margin-left:12px}
+.orv-consult-float__fine{margin:10px 0 0!important;color:#798391!important;font-size:11px!important;line-height:1.6!important;text-align:left}
+.orv-consult-float__close{
+ position:absolute!important;right:10px!important;top:9px!important;
+ display:grid!important;place-items:center!important;
+ width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;
+ color:#657284!important;background:transparent!important;border:0!important;border-radius:2px!important;
+ font-size:21px!important;cursor:pointer;
+}
+.orv-consult-float__close:hover{background:#f0f2f4!important;color:#102635!important}
+.orv-consult-float :is(button,a):focus-visible{outline:2px solid #a54c21;outline-offset:3px}
+.orv-maintenance-active .orv-consult-float,body.menu-open .orv-consult-float{display:none!important}
+@media(max-width:760px){
+ .orv-consult-float{width:min(330px,calc(100vw - 24px));right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px) + 12px)}
+ .orv-consult-float__inner{padding:15px 18px 14px}
+ .orv-consult-float__eyebrow{font-size:9px;margin-bottom:6px}
+ .orv-consult-float__title{font-size:16px!important}
+ .orv-consult-float__note{font-size:11px!important;margin-top:5px!important;line-height:1.55!important}
+ .orv-consult-float__note br{display:none}
+ .orv-consult-float__intro{margin-bottom:11px}
+ .orv-consult-float__link{min-height:42px;padding:10px 12px!important;font-size:12px!important}
+ .orv-consult-float__fine{font-size:10px!important;margin-top:7px!important}
+}
+@media(max-width:390px){
+ .orv-consult-float__note{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .orv-consult-float,.orv-consult-float__link{transition:none}
+}
