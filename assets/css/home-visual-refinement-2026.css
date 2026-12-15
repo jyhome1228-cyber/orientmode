@@ -138,3 +138,8 @@
  .orv-home .home-history__image,.orv-home .home-history__origin-art{aspect-ratio:4/3!important}
  .orv-home .home-concept-visuals__item figure{aspect-ratio:4/3!important}
 }
+
+
+/* Pyeongchang: clean photograph replaces the original brochure spread. */
+.orv-home .home-history__entry:nth-child(2) .home-history__image{background:transparent!important}
+.orv-home .home-history__entry:nth-child(2) .home-history__image img{object-fit:cover!important;object-position:center!important;background:transparent!important}
