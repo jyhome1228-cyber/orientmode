@@ -116,3 +116,14 @@ body .company-portfolio{background:#fff;color:#102635}
 .company-portfolio .portfolio-feature>.portfolio-photo.portfolio-photo--pyeongchang img{
  object-fit:cover!important;object-position:center!important;transform:none!important;background:transparent!important
 }
+
+
+/* Sentence-led portfolio copy: controlled line breaks without awkward mobile wrapping. */
+.company-portfolio .portfolio-compact>p:not(.company-eyebrow):not(.company-note){
+ font-size:15px;line-height:1.9;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word;
+}
+.company-portfolio .portfolio-desktop-break{display:block}
+@media(max-width:760px){
+ .company-portfolio .portfolio-desktop-break{display:none}
+ .company-portfolio .portfolio-compact>p:not(.company-eyebrow):not(.company-note){font-size:14px;line-height:1.85}
+}
