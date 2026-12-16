@@ -301,3 +301,162 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 @media(max-width:760px){
   .program-choice-card__cadence,.program-detail .program-included-note{font-size:13.5px!important}
 }
+
+
+/* SOLUTIONS overview: page-local editorial grid, independent of shared evidence CSS. */
+body.orv-programs .program-overview .orv-diagnosis-axes{
+ padding:36px 0 40px;background:#fff;border-block:0;border-bottom:1px solid #DDE1E5
+}
+body.orv-programs .program-overview .orv-axes-heading{
+ display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+ gap:8px 24px;margin:0 0 24px
+}
+body.orv-programs .program-overview .orv-axes-heading h2{
+ margin:0;font-size:clamp(21px,1.7vw,27px)!important;
+ font-weight:550!important;line-height:1.45!important;color:#101F35
+}
+body.orv-programs .program-overview .orv-axes-heading p{
+ margin:0!important;font-size:14px!important;line-height:1.7!important;color:#45515E
+}
+body.orv-programs .program-overview .orv-axes-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;
+ margin:0;padding:0;list-style:none
+}
+body.orv-programs .program-overview .orv-axes-grid>li{
+ display:block;min-width:0;list-style:none;padding:16px 0 0;
+ border:0;border-top:1px solid #BAC6D2
+}
+body.orv-programs .program-overview .orv-axes-grid>li::marker{content:""}
+body.orv-programs .program-overview .orv-axes-grid>li>span{
+ display:block;color:#A54C21;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:.02em
+}
+body.orv-programs .program-overview .orv-axes-grid>li>h3{
+ color:#101F35;margin:7px 0 6px!important;font-size:19px!important;
+ font-weight:550!important;line-height:1.45!important
+}
+body.orv-programs .program-overview .orv-axes-grid>li>p{
+ margin:0!important;color:#45515E;font-size:14px!important;
+ line-height:1.7!important;word-break:keep-all;overflow-wrap:anywhere
+}
+
+/* Three tiers: equal-width cards, comparable baselines and consistent call-to-action. */
+body.orv-programs .program-overview .program-directory{padding:48px 0 52px;background:#F6F7F8}
+body.orv-programs .program-overview .program-directory .program-shell{border-top:0}
+body.orv-programs .program-overview .program-choice-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch
+}
+body.orv-programs .program-overview .program-choice-card{
+ padding:26px clamp(18px,2vw,28px) 22px;
+ border:1px solid #DDE1E5;border-top:2px solid #101F35;border-radius:10px;
+ box-shadow:none;min-width:0;background:#fff
+}
+body.orv-programs .program-overview .program-choice-card:nth-child(2){border-top-color:#DC763D}
+body.orv-programs .program-overview .program-choice-card .program-eyebrow{
+ font-size:12px;font-weight:600;letter-spacing:.055em;margin-bottom:8px
+}
+body.orv-programs .program-overview .program-choice-card h3{
+ font-size:clamp(20px,1.75vw,24px);line-height:1.4;font-weight:550
+}
+body.orv-programs .program-overview .program-choice-card__fit-label{
+ margin-top:22px;font-size:12px
+}
+body.orv-programs .program-overview .program-choice-card__hook{
+ margin-top:7px;min-height:3.1em;font-size:16px;line-height:1.55
+}
+body.orv-programs .program-overview .program-choice-card__summary{
+ min-height:3.4em;line-height:1.7;margin-top:8px
+}
+body.orv-programs .program-overview .program-choice-card__list{
+ margin:18px 0 0;padding-top:16px;font-size:14px;line-height:1.65
+}
+body.orv-programs .program-overview .program-choice-card__list li+li{margin-top:8px}
+body.orv-programs .program-overview .program-choice-card__cadence{
+ min-height:3.3em;display:flex;align-items:flex-end;
+ margin-top:auto!important;margin-bottom:14px!important;padding-top:20px;
+ font-size:13px!important;line-height:1.55!important;font-weight:550!important
+}
+body.orv-programs .program-overview .program-choice-card__footer{
+ margin-top:0;padding-top:17px;border-top:1px solid #DDE1E5
+}
+body.orv-programs .program-overview .program-choice-card__footer .program-fee__amount{
+ display:block;white-space:normal;line-height:1.45;margin:0 0 16px;font-size:15px
+}
+body.orv-programs .program-overview .program-choice-card__footer .program-fee__amount strong{
+ font-size:32px;letter-spacing:-.045em;margin-inline:2px
+}
+body.orv-programs .program-overview .program-choice-card__footer .program-fee__vat{
+ display:inline-block;margin-left:7px;font-size:11px;white-space:nowrap
+}
+body.orv-programs .program-overview .program-choice-card__footer .program-button{min-height:48px;font-weight:550}
+body.orv-programs .program-overview .program-choice-card__footer .program-text-link{
+ margin-top:8px;font-size:13px
+}
+body.orv-programs .program-overview .program-directory-terms{
+ margin-top:18px;padding-top:14px;border-top:1px solid #DDE1E5;font-size:13px
+}
+
+/* Monthly process: equal-height stages and separate, aligned deliverables. */
+body.orv-programs .program-overview #process{padding-block:52px 58px;background:#fff}
+body.orv-programs .program-overview #process .program-process{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:stretch;
+ margin:0;padding:0;list-style:none
+}
+body.orv-programs .program-overview #process .program-process>li{
+ display:flex;flex-direction:column;min-width:0;list-style:none;
+ border:0;border-top:1px solid #BAC6D2;padding:18px 0 0
+}
+body.orv-programs .program-overview #process .orv-process-index{
+ display:block;color:#A54C21;font-size:12px;font-weight:600;line-height:1.5;margin:0 0 9px
+}
+body.orv-programs .program-overview #process .program-process>li>h3{
+ color:#101F35;font-size:19px!important;font-weight:550!important;line-height:1.45!important;margin:0 0 9px!important
+}
+body.orv-programs .program-overview #process .program-process>li>p{
+ color:#45515E;font-size:14px!important;line-height:1.75!important;
+ flex:1;min-width:0;margin:0 0 20px!important;word-break:keep-all;overflow-wrap:anywhere
+}
+body.orv-programs .program-overview #process .orv-step-output{
+ display:flex;align-items:center;min-height:60px;margin:0;padding:11px 14px;
+ border:0;border-left:2px solid #DC763D;background:#F6F7F8;color:#101F35;
+ font-size:14px!important;font-weight:550;line-height:1.55;letter-spacing:-.025em;
+ word-break:keep-all;overflow-wrap:anywhere
+}
+@media(max-width:1060px){
+ body.orv-programs .program-overview .orv-axes-grid,
+ body.orv-programs .program-overview #process .program-process{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+ body.orv-programs .program-overview .program-choice-grid{gap:12px}
+ body.orv-programs .program-overview .program-choice-card{padding:22px 18px 20px}
+ body.orv-programs .program-overview .program-choice-card__footer .program-fee__amount strong{font-size:29px}
+}
+@media(max-width:900px){
+ body.orv-programs .program-overview .program-choice-grid{grid-template-columns:1fr;gap:16px}
+ body.orv-programs .program-overview .program-choice-card__hook,
+ body.orv-programs .program-overview .program-choice-card__summary,
+ body.orv-programs .program-overview .program-choice-card__cadence{min-height:0}
+ body.orv-programs .program-overview .program-choice-card__fit-label{margin-top:15px}
+ body.orv-programs .program-overview .program-choice-card__cadence{padding-top:18px}
+}
+@media(max-width:760px){
+ body.orv-programs .program-overview .orv-diagnosis-axes{padding:30px 0 34px}
+ body.orv-programs .program-overview .orv-axes-heading{display:block;margin-bottom:20px}
+ body.orv-programs .program-overview .orv-axes-heading h2{font-size:22px!important}
+ body.orv-programs .program-overview .orv-axes-heading p{margin-top:7px!important;font-size:13.5px!important}
+ body.orv-programs .program-overview .orv-axes-grid{gap:20px 16px}
+ body.orv-programs .program-overview .orv-axes-grid>li>h3{font-size:18px!important}
+ body.orv-programs .program-overview .orv-axes-grid>li>p{font-size:13px!important}
+ body.orv-programs .program-overview .program-directory{padding:34px 0 38px}
+ body.orv-programs .program-overview .program-choice-card{padding:22px 20px 19px}
+ body.orv-programs .program-overview .program-directory-terms{font-size:12.5px}
+ body.orv-programs .program-overview #process{padding-block:36px 40px}
+ body.orv-programs .program-overview #process .program-process{gap:24px 16px}
+ body.orv-programs .program-overview #process .program-process>li>h3{font-size:18px!important}
+ body.orv-programs .program-overview #process .program-process>li>p{font-size:13.5px!important;margin-bottom:14px!important}
+ body.orv-programs .program-overview #process .orv-step-output{font-size:13px!important;min-height:58px;padding:10px 11px}
+}
+@media(max-width:480px){
+ body.orv-programs .program-overview #process .program-process{grid-template-columns:1fr;gap:22px}
+ body.orv-programs .program-overview #process .orv-step-output{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.orv-programs .program-overview .program-choice-card{transition:none;transform:none}
+}
