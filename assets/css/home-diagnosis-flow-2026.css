@@ -1,0 +1,170 @@
+/* ORIENTIVE / qualification and service process — 2026-12-16
+   Two distinct journeys: free initial screening, then contracted delivery.
+   One clear reading order; no duplicate selection-criteria table. */
+body.orv-home .orv-diagnosis-flow{
+ background:#f6f7f8!important;
+ padding:clamp(46px,5.4vw,76px) 0 clamp(43px,5vw,70px)!important;
+}
+body.orv-home .orv-diagnosis-flow__head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:30px 80px;margin:0 0 32px;
+}
+body.orv-home .orv-diagnosis-flow__head>div{min-width:0}
+body.orv-home .orv-diagnosis-flow__head h2{
+ margin:0!important;color:#102635;
+ font-size:clamp(24px,2.1vw,30px)!important;
+ line-height:1.4!important;font-weight:600!important;letter-spacing:-.045em!important;
+}
+body.orv-home .orv-diagnosis-flow__head p{
+ max-width:690px;margin:15px 0 0!important;
+ color:#506171!important;font-size:15px!important;line-height:1.8!important;
+ font-weight:400;word-break:keep-all;
+}
+body.orv-home .orv-diagnosis-flow__cta{
+ flex:none;display:inline-flex!important;justify-content:space-between!important;align-items:center!important;
+ gap:30px;min-height:46px!important;padding:12px 19px!important;
+ font-size:14px!important;font-weight:550!important;border-radius:2px!important;
+ color:#fff!important;background:#102635!important;
+ text-decoration:none!important;white-space:nowrap;
+}
+body.orv-home .orv-diagnosis-flow__cta:hover{background:#274153!important}
+body.orv-home .orv-diagnosis-flow__cta>span{font-size:18px;font-weight:400}
+body.orv-home .orv-diagnosis-flow__steps{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:0 clamp(24px,3.2vw,52px)!important;
+ padding:0!important;margin:0!important;list-style:none!important;
+ counter-reset:none;border:0;
+}
+body.orv-home .orv-diagnosis-flow__steps>li{
+ display:grid!important;grid-template-columns:37px minmax(0,1fr)!important;
+ align-items:start!important;gap:9px 12px!important;
+ margin:0!important;padding:22px 0 0!important;
+ min-width:0;min-height:0!important;border:0!important;border-top:1px solid #c7d0d7!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+body.orv-home .orv-diagnosis-flow__number{
+ display:block!important;position:static!important;color:#ab5b31!important;
+ font-size:13px!important;font-weight:650!important;line-height:1.55!important;
+ font-variant-numeric:tabular-nums;margin:0!important;
+}
+body.orv-home .orv-diagnosis-flow__steps>li>div{min-width:0}
+body.orv-home .orv-diagnosis-flow__steps h3{
+ color:#102635!important;font-size:18px!important;line-height:1.5!important;
+ font-weight:600!important;letter-spacing:-.025em!important;margin:0 0 9px!important;
+}
+body.orv-home .orv-diagnosis-flow__steps p{
+ color:#63717e!important;font-size:14px!important;line-height:1.75!important;
+ margin:0!important;word-break:keep-all;
+}
+/* Contracted service process uses distinct white space and a readable 2x2 layout. */
+body.orv-home .orv-service-process{
+ padding:clamp(52px,6vw,86px) 0 clamp(58px,6.5vw,90px)!important;
+ background:#fff!important;
+}
+body.orv-home .orv-service-process__head{
+ margin:0 0 clamp(24px,3vw,38px)!important;
+ display:flex;justify-content:space-between;align-items:end;gap:20px 50px;
+}
+body.orv-home .orv-service-process__head h2{
+ margin:0!important;color:#102635!important;
+ font-size:clamp(24px,2.1vw,30px)!important;
+ font-weight:600!important;line-height:1.4!important;letter-spacing:-.045em!important;
+}
+body.orv-home .orv-service-process__head p{
+ margin:0!important;max-width:460px!important;
+ color:#627180!important;font-size:14px!important;
+ line-height:1.75!important;word-break:keep-all;
+}
+body.orv-home .orv-service-process .orv-service-process__steps{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:18px 24px!important;margin:0!important;padding:0!important;
+ list-style:none!important;
+}
+body.orv-home .orv-service-process .orv-service-process__steps>li{
+ display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;
+ grid-template-rows:1fr auto;align-items:start!important;
+ gap:0 16px!important;
+ min-height:218px!important;padding:27px clamp(23px,2.5vw,35px)!important;
+ margin:0!important;border:1px solid #e1e6ea!important;border-radius:2px!important;
+ background:#fff!important;box-shadow:none!important;
+}
+body.orv-home .orv-service-process .orv-service-process__steps>li>.orv-process-index{
+ grid-column:1;grid-row:1;display:block!important;
+ font-size:15px!important;font-weight:650!important;
+ color:#a6572f!important;margin:2px 0 0!important;padding:0!important;
+ line-height:1.4!important;
+}
+body.orv-home .orv-service-process .orv-service-process__steps>li>div:not(.orv-service-process__deliverable){
+ grid-column:2;grid-row:1;min-width:0;
+}
+body.orv-home .orv-service-process .orv-service-process__steps h3{
+ margin:0 0 12px!important;color:#102635!important;
+ font-size:20px!important;font-weight:600!important;line-height:1.45!important;
+ letter-spacing:-.03em!important;
+}
+body.orv-home .orv-service-process .orv-service-process__steps p{
+ max-width:465px!important;margin:0!important;color:#526575!important;
+ font-size:15px!important;line-height:1.75!important;
+ word-break:keep-all;
+}
+body.orv-home .orv-service-process__deliverable{
+ grid-column:2;grid-row:2;
+ display:flex!important;flex-wrap:wrap;align-items:baseline;
+ gap:5px 15px!important;
+ margin:25px 0 0!important;padding:15px 0 0!important;
+ border:0!important;border-top:1px solid #e7ebee!important;
+ background:transparent!important;
+}
+body.orv-home .orv-service-process__deliverable>span{
+ color:#73828f!important;font-size:12px!important;
+ font-weight:450!important;line-height:1.6!important;
+}
+body.orv-home .orv-service-process__deliverable>strong{
+ color:#a45129!important;font-size:16px!important;
+ font-weight:600!important;line-height:1.5!important;
+ letter-spacing:-.025em!important;
+}
+@media(max-width:900px){
+ body.orv-home .orv-diagnosis-flow__head{align-items:flex-start;gap:20px}
+ body.orv-home .orv-diagnosis-flow__steps{gap:0 20px!important}
+ body.orv-home .orv-diagnosis-flow__steps>li{grid-template-columns:1fr!important;gap:8px!important}
+ body.orv-home .orv-service-process .orv-service-process__steps{gap:12px!important}
+ body.orv-home .orv-service-process .orv-service-process__steps>li{padding:23px!important}
+}
+@media(max-width:760px){
+ body.orv-home .orv-diagnosis-flow{padding:36px 0 41px!important}
+ body.orv-home .orv-diagnosis-flow__head{display:block!important;margin-bottom:24px!important}
+ body.orv-home .orv-diagnosis-flow__head h2{font-size:23px!important}
+ body.orv-home .orv-diagnosis-flow__head p{font-size:13.5px!important;line-height:1.75!important;margin-top:11px!important}
+ body.orv-home .orv-desktop-only{display:none!important}
+ body.orv-home .orv-diagnosis-flow__cta{
+  margin-top:20px!important;min-height:43px!important;
+  width:100%;justify-content:space-between!important;font-size:13px!important;
+ }
+ body.orv-home .orv-diagnosis-flow__steps{
+  grid-template-columns:1fr!important;gap:0!important;
+ }
+ body.orv-home .orv-diagnosis-flow__steps>li{
+  grid-template-columns:36px minmax(0,1fr)!important;
+  padding:16px 0 17px!important;gap:10px!important;
+ }
+ body.orv-home .orv-diagnosis-flow__steps h3{font-size:16px!important;margin-bottom:5px!important}
+ body.orv-home .orv-diagnosis-flow__steps p{font-size:13px!important;line-height:1.65!important}
+ body.orv-home .orv-service-process{padding:41px 0 49px!important}
+ body.orv-home .orv-service-process__head{display:block!important;margin-bottom:21px!important}
+ body.orv-home .orv-service-process__head h2{font-size:23px!important}
+ body.orv-home .orv-service-process__head p{font-size:13.5px!important;margin-top:10px!important;max-width:none!important}
+ body.orv-home .orv-service-process .orv-service-process__steps{
+  grid-template-columns:1fr!important;gap:10px!important;
+ }
+ body.orv-home .orv-service-process .orv-service-process__steps>li{
+  min-height:0!important;padding:20px 17px!important;
+  grid-template-columns:32px minmax(0,1fr)!important;column-gap:12px!important;
+ }
+ body.orv-home .orv-service-process .orv-service-process__steps>li>.orv-process-index{font-size:13px!important}
+ body.orv-home .orv-service-process .orv-service-process__steps h3{font-size:17px!important;margin-bottom:6px!important}
+ body.orv-home .orv-service-process .orv-service-process__steps p{font-size:13.5px!important;line-height:1.7!important}
+ body.orv-home .orv-service-process__deliverable{margin-top:15px!important;padding-top:10px!important}
+ body.orv-home .orv-service-process__deliverable>span{font-size:11px!important}
+ body.orv-home .orv-service-process__deliverable>strong{font-size:14.5px!important}
+}
