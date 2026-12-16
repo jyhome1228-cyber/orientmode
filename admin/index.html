@@ -8,8 +8,8 @@
 <title>ORIENTIVE | 관리자</title>
 <link rel="icon" type="image/svg+xml" href="../assets/images/orientive-favicon.svg?v=20261216-o1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/css/admin-console-2026.css?v=20261216-v2">
-<script type="module" src="../assets/js/admin-console-2026.js?v=20261216-uid3"></script>
+<link rel="stylesheet" href="../assets/css/admin-console-2026.css?v=20261216-orv4">
+<script type="module" src="../assets/js/admin-console-2026.js?v=20261216-orv4"></script>
 </head>
 <body>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -17,17 +17,17 @@
 <section class="entry" id="entry">
   <div class="entry-brand">
     <a href="../" aria-label="오리엔티브 홈페이지로 이동"><img src="../assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="180"></a>
-    <div><p class="entry-overline">ORIENTIVE ADMIN</p><h1>관리자 로그인</h1><p>문의 및 방문 통계 관리</p></div>
+    <div class="caption">태안 오션더힐</div>
     <small>© 2026 ORIENTIVE</small>
   </div>
   <div class="entry-panel">
-    <form id="loginForm" class="login-card" hidden>
-      <h2>로그인</h2>
-      <p class="muted">Firebase에 등록된 관리자 계정으로 로그인합니다.</p>
+    <form id="loginForm" class="login-card">
+      <p class="admin-mark">ORIENTIVE ADMIN</p><h1>관리자 로그인</h1>
+      <p class="muted">문의 관리 및 방문 통계</p>
       <label for="email">이메일</label><input id="email" type="email" autocomplete="username" required placeholder="관리자 이메일">
       <label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required placeholder="비밀번호">
-      <button class="btn primary" type="submit" id="signIn">로그인</button>
-      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="btn primary" type="submit" id="signIn" disabled>로그인</button>
+      <p class="form-error" id="loginError" role="alert">연결 확인 중</p><a class="back-home" href="../">홈페이지로 돌아가기</a>
     </form>
 
   </div>
@@ -38,11 +38,11 @@
     <a class="brand" href="../" aria-label="홈페이지 보기"><img src="../assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="148"></a>
     
     <nav class="side-nav" aria-label="관리자 메뉴">
-      <button type="button" class="nav-link active" data-view="overview"><span class="nav-ico" aria-hidden="true">▦</span> 대시보드</button>
-      <button type="button" class="nav-link" data-view="inquiries"><span class="nav-ico" aria-hidden="true">☰</span> 문의 관리 <span class="nav-count" id="navInquiryCount"></span></button>
-      <button type="button" class="nav-link" data-view="visitors"><span class="nav-ico" aria-hidden="true">▥</span> 방문 통계</button>
+      <button type="button" class="nav-link active" data-view="overview"> 대시보드</button>
+      <button type="button" class="nav-link" data-view="inquiries"> 문의 관리 <span class="nav-count" id="navInquiryCount"></span></button>
+      <button type="button" class="nav-link" data-view="visitors"> 방문 통계</button>
     </nav>
-    <div class="sidebar-foot"><a href="../" target="_blank" rel="noopener noreferrer">홈페이지 보기 <span aria-hidden="true">↗</span></a><button type="button" id="logout">로그아웃 / 닫기</button></div>
+    <div class="sidebar-foot"><a href="../" target="_blank" rel="noopener noreferrer">홈페이지 보기</a><button type="button" id="logout">로그아웃</button></div>
   </aside>
 
   <div class="workspace">
@@ -51,22 +51,22 @@
       <div class="connection-banner" id="connectionBanner" role="status"><strong>데이터 연결 전</strong><span>방문자와 문의는 실제 서버 연결 후 표시됩니다. 표시되지 않은 수치를 0으로 해석하지 마세요.</span></div>
 
       <section class="view" id="view-overview">
-        <div class="page-head"><div><p class="eyebrow">OVERVIEW</p><h1>운영 대시보드</h1><p>문의 현황과 웹사이트 방문 추이를 함께 확인합니다.</p></div><button type="button" class="btn outline" data-nav="inquiries">문의 관리</button></div>
+        <div class="page-head"><div><p class="eyebrow">OVERVIEW</p><h1>운영 대시보드</h1></div><button type="button" class="btn outline" data-nav="inquiries">문의 관리</button></div>
         <div class="metrics">
-          <article class="metric"><p>오늘 방문 세션</p><strong id="mToday">—</strong><small id="mTodaySub">집계 연동 전</small></article>
+          <article class="metric"><p>오늘 방문 세션</p><strong id="mToday">—</strong><small id="mTodaySub">오늘 00:00부터</small></article>
           <article class="metric"><p>이번 주 방문 세션</p><strong id="mWeek">—</strong><small id="mWeekSub">월요일부터 현재까지</small></article>
           <article class="metric"><p>이번 달 방문 세션</p><strong id="mMonth">—</strong><small id="mMonthSub">이번 달 1일부터</small></article>
-          <article class="metric"><p>신규 문의</p><strong id="mNew">—</strong><small>확인이 필요한 문의</small></article>
+          <button type="button" class="metric" data-nav="visitors"><p>오늘 페이지뷰</p><strong id="mViews">—</strong><small>방문 통계 보기</small></button><button type="button" class="metric new-inbox" id="newInbox"><p>신규 문의</p><strong id="mNew">—</strong><small>신규 문의 보기</small></button>
         </div>
         <div class="dashboard-grid">
-          <section class="panel"><div class="panel-head"><div><h2>방문 추이</h2><p>일간·주간·월간 방문 세션과 페이지 조회</p></div><div class="seg" role="group" aria-label="방문 통계 기간"><button type="button" data-period="day" aria-pressed="true">일간</button><button type="button" data-period="week" aria-pressed="false">주간</button><button type="button" data-period="month" aria-pressed="false">월간</button></div></div><div id="overviewChart" class="chart"><p class="chart-empty">방문 분석 데이터가 연결되지 않았습니다.</p></div><p class="chart-caption">방문 세션 = 브라우저 탭에서 생성된 익명 방문 단위입니다. 고유 인원과 다를 수 있습니다.</p></section>
+          <section class="panel"><div class="panel-head"><div><h2>방문 추이</h2><p>한국 시간 기준</p></div><div class="seg" role="group" aria-label="방문 통계 기간"><button type="button" data-period="day" aria-pressed="true">일간</button><button type="button" data-period="week" aria-pressed="false">주간</button><button type="button" data-period="month" aria-pressed="false">월간</button></div></div><div class="chart-legend"><span>방문 세션</span><span>페이지뷰</span></div><div id="overviewChart" class="chart"><p class="chart-empty">방문 분석 데이터가 연결되지 않았습니다.</p></div><p class="chart-caption">방문 세션은 브라우저 탭 기준으로 집계됩니다.</p></section>
           <section class="panel"><div class="panel-head"><h2>문의 진행 현황</h2><button type="button" class="text-link" data-nav="inquiries">목록 보기</button></div><div id="statusSummary" class="status-summary"><p class="empty-note">문의 서버 미연동</p></div></section>
         </div>
-        <section class="panel recent-panel"><div class="panel-head"><div><h2>최근 문의</h2><p>새로 접수한 문의부터 표시합니다.</p></div><button type="button" class="text-link" data-nav="inquiries">전체 문의</button></div><div id="recentInquiries" class="table-scroll"><p class="empty-note">연결된 문의 데이터가 없습니다.</p></div></section>
+        <section class="panel recent-panel"><div class="panel-head"><div><h2>최근 문의</h2></div><button type="button" class="text-link" data-nav="inquiries">전체 문의</button></div><div id="recentInquiries" class="table-scroll"><p class="empty-note">연결된 문의 데이터가 없습니다.</p></div></section>
       </section>
 
       <section class="view" id="view-inquiries" hidden>
-        <div class="page-head"><div><p class="eyebrow">CUSTOMER INQUIRIES</p><h1>문의 관리</h1><p>문의 내용을 확인하고 진행 상태와 내부 메모를 관리합니다.</p></div><button type="button" class="btn outline" id="inquiriesExport" disabled>CSV 내보내기</button></div>
+        <div class="page-head"><div><p class="eyebrow">CUSTOMER INQUIRIES</p><h1>문의 관리</h1></div><button type="button" class="btn outline" id="inquiriesExport" disabled>CSV 내보내기</button></div>
         <div class="metrics inquiry-stats">
           <article class="metric"><p>총 문의</p><strong id="iAll">—</strong></article>
           <article class="metric"><p>신규</p><strong id="iNew">—</strong></article>
@@ -80,14 +80,14 @@
       </section>
 
       <section class="view" id="view-visitors" hidden>
-        <div class="page-head"><div><p class="eyebrow">VISITOR ANALYTICS</p><h1>방문 통계</h1><p>일별·주별·월별 방문과 페이지 유입 흐름을 확인합니다.</p></div><div class="seg" role="group" aria-label="방문 추이 기간"><button type="button" data-period="day" aria-pressed="true">일간</button><button type="button" data-period="week" aria-pressed="false">주간</button><button type="button" data-period="month" aria-pressed="false">월간</button></div></div>
+        <div class="page-head"><div><p class="eyebrow">VISITOR ANALYTICS</p><h1>방문 통계</h1></div><div class="seg" role="group" aria-label="방문 추이 기간"><button type="button" data-period="day" aria-pressed="true">일간</button><button type="button" data-period="week" aria-pressed="false">주간</button><button type="button" data-period="month" aria-pressed="false">월간</button></div></div>
         <div class="metrics">
           <article class="metric"><p>오늘 방문 세션</p><strong id="vToday">—</strong><small>오늘 00:00부터</small></article>
           <article class="metric"><p>이번 주 방문 세션</p><strong id="vWeek">—</strong><small>월요일부터</small></article>
           <article class="metric"><p>이번 달 방문 세션</p><strong id="vMonth">—</strong><small>이달 1일부터</small></article>
-          <article class="metric"><p>오늘 페이지 조회</p><strong id="vViews">—</strong><small>페이지 열람 횟수</small></article>
+          <article class="metric"><p>오늘 페이지뷰</p><strong id="vViews">—</strong><small>페이지 열람 횟수</small></article>
         </div>
-        <section class="panel"><div class="panel-head"><div><h2 id="chartTitle">일별 방문 추이</h2><p id="chartPeriodInfo">한국 시간 기준</p></div><div class="chart-legend"><span>방문 세션</span><span>페이지 조회</span></div></div><div class="chart detailed" id="visitorChart"><p class="chart-empty">실제 방문 데이터가 아직 연결되지 않았습니다.</p></div><p class="chart-caption">수집되는 수치는 익명 방문 세션과 페이지 조회 수입니다. 개별 사용자를 식별하는 지표가 아닙니다.</p></section>
+        <section class="panel"><div class="panel-head"><div><h2 id="chartTitle">일별 방문 추이</h2><p id="chartPeriodInfo">한국 시간 기준</p></div><div class="chart-legend"><span>방문 세션</span><span>페이지뷰</span></div></div><div class="chart detailed" id="visitorChart"><p class="chart-empty">실제 방문 데이터가 아직 연결되지 않았습니다.</p></div><p class="chart-caption">수집되는 수치는 익명 방문 세션과 페이지뷰 수입니다. 개별 사용자를 식별하는 지표가 아닙니다.</p></section>
         <div class="dashboard-grid bottom-panels">
           <section class="panel"><div class="panel-head"><h2>유입 경로</h2><p>최근 30일</p></div><div id="channelsList" class="ranking"><p class="empty-note">연동 후 검색·직접 방문·소셜·외부 링크를 표시합니다.</p></div></section>
           <section class="panel"><div class="panel-head"><h2>인기 페이지</h2><p>최근 30일</p></div><div id="pagesList" class="ranking"><p class="empty-note">연동 후 방문이 많은 페이지를 표시합니다.</p></div></section>
