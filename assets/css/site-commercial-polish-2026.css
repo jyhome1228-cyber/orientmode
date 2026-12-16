@@ -355,3 +355,41 @@ body .company-portfolio .portfolio-project-body>div{min-width:0}
     body .company-portfolio .portfolio-stage-grid>article>:is(h3,p){margin:0!important}
   }
 }
+
+
+/* Editorial sentence flow: keep short enumerations intact; optional long-phrase breaks on wide screens. */
+body main br.orv-clause-break{display:none!important}
+body main br.orv-phrase-break{display:inline!important}
+@media(max-width:1099px){body main br.orv-phrase-break{display:none!important}}
+
+/* BUSINESS detail hero: one geometry and image ratio for all six services. */
+body.orv-business-detail .business-main .business-hero{
+  padding-block:38px 44px!important;background:#fff;
+}
+body.orv-business-detail .business-main .business-hero .business-hero-grid{
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;
+  gap:48px!important;align-items:center!important;
+}
+body.orv-business-detail .business-main .business-hero .business-hero-grid>div{min-width:0;}
+body.orv-business-detail .business-main .business-hero .business-hero-photo{
+  width:100%!important;max-width:none!important;height:auto!important;
+  aspect-ratio:4/3!important;margin:0!important;padding:0!important;
+  border-radius:0!important;overflow:hidden!important;display:block!important;
+}
+body.orv-business-detail .business-main .business-hero .business-hero-photo img{
+  display:block!important;width:100%!important;height:100%!important;
+  aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important;
+}
+@media(max-width:1060px){
+  body.orv-business-detail .business-main .business-hero .business-hero-grid{gap:32px!important}
+}
+@media(max-width:900px){
+  body.orv-business-detail .business-main .business-hero{padding-block:34px 40px!important}
+  body.orv-business-detail .business-main .business-hero .business-hero-grid{
+    grid-template-columns:minmax(0,1fr)!important;gap:24px!important
+  }
+}
+@media(max-width:760px){
+  body.orv-business-detail .business-main .business-hero{padding-block:30px 32px!important}
+  body.orv-business-detail .business-main .business-hero .business-hero-grid{gap:22px!important}
+}
