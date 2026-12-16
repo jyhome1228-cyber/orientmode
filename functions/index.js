@@ -69,11 +69,11 @@ exports.recordVisit=onCall({region:REGION,enforceAppCheck:true,secrets:[secret],
      sessions:FieldValue.increment(unseen?1:0),views:FieldValue.increment(1)};
    if(m.type==="day"){
     // Only controlled, fixed key categories are used for dynamic field paths.
-    update["channels."+channel]=FieldValue.increment(1);
-    // Store safe page-path counts in a separate map using a hash key for Firestore path safety.
+    update.channels={[channel]:FieldValue.increment(1)};
+    // A stable hash is a safe Firestore map key for arbitrary page routes.
     const pageKey=hash(path).slice(0,18);
-    update["pages."+pageKey]=FieldValue.increment(1);
-    update["pageLabels."+pageKey]=path;
+    update.pages={[pageKey]:FieldValue.increment(1)};
+    update.pageLabels={[pageKey]:path};
    }
    tx.set(stat,update,{merge:true});
   });
