@@ -21,11 +21,8 @@
 - Main concern selector: `assets/js/home-needs-2026.js` (user-controlled; no automatic rotation).
 - Images include project-supplied CDN photographs and repository assets. Do not describe visualization/concept images as proven completed projects.
 
-## Contact delivery — IMPORTANT
-`assets/js/contact-api-config.js` currently has **no API URL or Turnstile site key**. The contact form therefore opens the visitor's email application or supports copying the inquiry text. **Opening the email composer does not mean submission.** Visitors must send the email themselves. Do not claim automatic submissions, database persistence, or admin notifications are live.
-
-## Temporary maintenance notice
-`assets/js/navigation.js` currently displays a once-per-tab-session maintenance announcement until dismissed. Review this behaviour before treating the site as fully launched.
+## Inquiry and visitor backend — Firebase preparation\n- Planned backend: Firebase Authentication, Cloud Firestore, App Check, Cloud Functions (Seoul).\n- Administrator: `admin/index.html` with authenticated inquiry management, daily/weekly/monthly visitor stats.\n- Configure `assets/js/firebase-config-2026.js`, deploy `firestore.rules` and `functions/`.\n- Until Firebase is configured and deployed, the public contact form keeps its manual email composer flow and analytics remains uncollected.\n- See `docs/firebase-admin-setup-2026.md` for deployment and privacy prelaunch steps.\n- Legacy `api/*.js`, `supabase/` and the previous Supabase admin setup are archived implementation references and are **not** the intended current deployment.\n\n## Temporary maintenance notice
+The public maintenance overlay is disabled unless an explicit `maintenance-preview=1` query is used.
 
 ## Evidence and claims
 - Keep the Orient Group's historical operating record distinct from ORIENTIVE third-party client case performance.
