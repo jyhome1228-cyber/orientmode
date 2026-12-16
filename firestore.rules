@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function administrator() {
+   return request.auth != null
+    && request.auth.token.email_verified == true
+    && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+    && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+  }
+  match /admins/{uid} {
+   allow get: if request.auth != null && request.auth.uid == uid;
+   allow list, create, update, delete: if false;
+  }
+  match /inquiries/{id} {
+   allow read: if administrator();
+   allow update: if administrator()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','admin_note','updatedAt'])
+    && request.resource.data.status in ['new','contacted','in_progress','on_hold','closed']
+    && request.resource.data.admin_note is string
+    && request.resource.data.admin_note.size() <= 2000
+    && request.resource.data.updatedAt == request.time;
+   allow create, delete: if false;
+  }
+  match /visit_stats/{id} {
+   allow read: if administrator();
+   allow write: if false;
+  }
+  match /visit_markers/{id} {allow read, write: if false;}
+  match /{document=**} { allow read, write: if false; }
+ }
+}
