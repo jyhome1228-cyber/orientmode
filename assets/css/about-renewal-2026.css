@@ -107,3 +107,15 @@ body.orv-company-page .company-about #why .company-close-inner h2{font-size:clam
  body.orv-company-page .company-about #history .company-history p{font-size:13.5px;line-height:1.73}
 }
 @media(prefers-reduced-motion:reduce){body.orv-company-page .company-about .orv-about-text-link{transition:none}}
+
+/* 2026-12-16: lighten ABOUT major headings by one weight level. */
+body.orv-company-page .company-about .orv-about-hero h1,
+body.orv-company-page .company-about .orv-about-section-header h2,
+body.orv-company-page .company-about #why .company-close-inner h2{
+  font-weight:600!important;
+}
+body.orv-company-page .company-about .orv-about-service-grid h3,
+body.orv-company-page .company-about .orv-about-roles h3,
+body.orv-company-page .company-about #history .company-history h3{
+  font-weight:600!important;
+}
