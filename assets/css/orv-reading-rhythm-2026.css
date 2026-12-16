@@ -1,0 +1,48 @@
+
+/* ORIENTIVE — unified Korean editorial line rhythm (desktop, tablet, mobile).
+   Keep normal text flow; use explicit breaks only at sentence/selected phrase boundaries. */
+body :is(main#content,main#main) :is(h1,h2,h3,h4,p,li,dd,dt,th,td,figcaption){
+  word-break:keep-all!important;line-break:strict!important;overflow-wrap:break-word!important;
+}
+body :is(main#content,main#main) :is(h1,h2,h3,h4){text-wrap:balance!important}
+body :is(main#content,main#main) :is(p,li,dd,td,figcaption){text-wrap:pretty!important}
+body :is(main#content,main#main) .orv-copy-keep{
+  display:inline!important;white-space:nowrap!important;word-break:keep-all!important;
+  overflow-wrap:normal!important;line-break:strict!important;
+  font:inherit!important;letter-spacing:inherit!important;color:inherit!important;
+}
+body :is(main#content,main#main) br.orv-sentence-break{display:inline!important}
+body :is(main#content,main#main) br:is(.orv-clause-break,.orv-phrase-break,.orv-copy-break,.phone-break){display:none!important}
+body :is(main#content,main#main) .orv-hero-lead>span:not(.orv-copy-keep){display:block}
+body :is(main#content,main#main) :is(.orv-axes-grid,.contact-diagnosis__grid) p{
+  text-wrap:balance!important;word-break:keep-all!important;
+}
+body :is(main#content,main#main) :is(.program-fit .program-list li,.program-work .program-list li,.business-list li,.business-related-grid p,.portfolio-list li){
+  text-wrap:pretty!important;min-width:0;
+}
+body :is(main#content,main#main) :is(.home-proof__numbers dd,.portfolio-facts dd,.program-fee__amount,.home-history__fact,.home-revenue__value,.home-revenue__label,.record-summary strong){
+  text-wrap:wrap!important;
+}
+@media(max-width:760px){
+  body :is(main#content,main#main) :is(.company-heading,.business-heading,.program-section-heading,.home-section-heading,.orv-axes-heading,.orv-about-section-header,.orv-editorial-hero__copy,.home-hero__detail,.contact-intro) > p,
+  body :is(main#content,main#main) :is(.business-lead,.program-lead,.company-lead,.orv-hero-lead,.orv-about-hero-secondary,.portfolio-project-body p,.orv-record-commission__intro p){
+    max-width:100%!important;min-width:0!important;line-height:1.78!important;
+    word-break:keep-all!important;overflow-wrap:break-word!important;
+  }
+  body :is(main#content,main#main) :is(.program-fit .program-list li,.program-work .program-list li,.program-work__direction p,.business-related-grid p,.portfolio-list li,.home-program li,.home-process__steps p){
+    line-height:1.72!important;word-break:keep-all!important;overflow-wrap:break-word!important;
+  }
+  body :is(main#content,main#main) :is(.program-terms dd,.business-terms dd){
+    min-width:0!important;max-width:100%!important;line-height:1.7!important;text-wrap:pretty!important;
+  }
+  body :is(main#content,main#main) :is(.orv-axes-grid,.contact-diagnosis__grid) p{line-height:1.7!important}
+}
+@media(min-width:340px) and (max-width:760px){
+  body :is(main#content,main#main) br.phone-break{display:inline!important}
+}
+@media(min-width:350px) and (max-width:520px){
+  body :is(main#content,main#main) br.orv-copy-break{display:inline!important}
+}
+@media(max-width:349px){
+  body :is(main#content,main#main) .orv-copy-keep{white-space:normal!important;overflow-wrap:break-word!important}
+}
