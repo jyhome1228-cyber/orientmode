@@ -200,18 +200,19 @@ async function login(e){
  finally{submit.disabled=false;$('password').value=''}
 }
 function setup(){
- if(!configured){state.preview=true;state.loaded=false;enter();}
+ if(!configured){$('console').hidden=true;$('entry').hidden=false;$('loginForm').hidden=false;for(const el of $('loginForm').elements)el.disabled=true;set('loginError','Firebase 연결 설정이 완료되지 않았습니다.');return;}
  else {$('loginForm').hidden=false;}
  $('loginForm').addEventListener('submit',login);
  if(configured)onAuthStateChanged(auth,async user=>{
    if(!user){unsubscribeInquiries?.();reset();return;}
    try{
+     if(user.uid!=='3g7j6aXbFcOL7KmyaQXycAXplbg1')throw Error('not_admin');
      if(!user.emailVerified)throw Error('email_not_verified');
      const admin=await getDoc(doc(db,'admins',user.uid));
      if(!admin.exists()||admin.data().active!==true)throw Error('not_admin');
      state.preview=false;enter();subscribeInquiries();await refresh();
-   }catch{
-     await signOut(auth);set('loginError','승인된 관리자 계정이 아닙니다. 관리자 권한을 확인해 주세요.');
+   }catch(err){
+     await signOut(auth);set('loginError',err.message==='email_not_verified'?'이메일 인증 후 다시 로그인해 주세요.':'관리자 권한과 Firebase 연결 상태를 확인해 주세요.');
    }
  });
  $('logout').textContent=configured?'로그아웃':'홈페이지로 이동';
