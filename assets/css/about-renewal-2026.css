@@ -119,3 +119,18 @@ body.orv-company-page .company-about .orv-about-roles h3,
 body.orv-company-page .company-about #history .company-history h3{
   font-weight:600!important;
 }
+
+/* Make headings and lead text one continuous editorial group. */
+body.orv-company-page .company-about .orv-about-section-header{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:0!important;margin:0 0 clamp(24px,3vw,38px)!important;
+}
+body.orv-company-page .company-about .orv-about-section-header h2{margin:0!important;max-width:850px!important}
+body.orv-company-page .company-about .orv-about-section-header>p{
+ margin:13px 0 0!important;max-width:800px!important;font-size:15px!important;line-height:1.8!important
+}
+body.orv-company-page .company-about #history .orv-about-history-header{margin-bottom:24px!important}
+@media(max-width:760px){
+ body.orv-company-page .company-about .orv-about-section-header{margin-bottom:20px!important}
+ body.orv-company-page .company-about .orv-about-section-header>p{margin-top:9px!important;font-size:13.5px!important}
+}
