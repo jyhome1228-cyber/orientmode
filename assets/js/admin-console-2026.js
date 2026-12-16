@@ -24,8 +24,8 @@ function empty(node,message){node.replaceChildren(el('p','empty-note',message))}
 function setConnection(){
  const connected=state.loaded&&!state.preview;
  const node=$('connectionBanner');node.classList.toggle('connected',connected);
- node.replaceChildren(el('strong',null,connected?'실시간 데이터 연결':'데이터 연결 전'),el('span',null,connected?'실제 저장된 문의 및 집계 데이터입니다. 한국 시간 기준으로 표시합니다.':'문의 저장 서버와 방문 분석을 연결한 후 실제 수치가 표시됩니다. 현재 화면의 —는 방문자 0명이 아닙니다.'));
- set('sessionState',connected?'관리자 연결됨':state.preview?'화면 미리보기':'데이터 불러오는 중');
+ node.replaceChildren(el('strong',null,connected?'실시간 데이터 연결':'방문·문의 데이터 연결 필요'),el('span',null,connected?'실제 저장된 문의 및 집계 데이터입니다. 한국 시간 기준으로 표시합니다.':'대시보드 구성은 완료됐습니다. 실제 방문 통계와 문의 목록은 서버를 연결한 뒤 표시됩니다.'));
+ set('sessionState',connected?'관리자 로그인 완료':state.preview?'데이터 미연동':'데이터 불러오는 중');
  set('lastUpdated',connected?'갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'');
 }
 function stat(key){const a=state.analytics||{};return a.summary?.[key]||null}
@@ -138,8 +138,8 @@ async function login(e){
  finally{submit.disabled=false;$('password').value=''}
 }
 function setup(){
- $('loginForm').hidden=!configured;$('previewGate').hidden=configured;
- $('previewOpen').addEventListener('click',()=>{state.preview=true;state.loaded=false;enter()});
+ if(!configured){state.preview=true;state.loaded=false;enter();}
+ else {$('loginForm').hidden=false;}
  $('loginForm').addEventListener('submit',login);
  $('logout').addEventListener('click',()=>{state.token='';reset()});
  $('refreshAll').addEventListener('click',refresh);
