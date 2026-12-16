@@ -10,11 +10,11 @@
   const count=document.getElementById('homeNeedCount');
   if(!buttons.length||![question,description,solution,link,count].every(Boolean))return;
   const content=[
-    {q:'검색에는 보이는데 예약으로 이어지지 않으시나요?',d:'대표 사진, 시설 정보, 예약 페이지 및 고객 후기를 분석해 검색·예약 단계의 개선 과제를 정리합니다.',s:'BASIC · 온라인 환경 진단',url:'./solutions/basic/'},
-    {q:'평일과 비수기에는 객실이 자주 비어 있나요?',d:'시즌별 수요와 판매채널을 분석하고 평일·비수기 객실 상품과 판매 전략을 수립합니다.',s:'GROWTH · 판매 구조 개선',url:'./solutions/middle/'},
-    {q:'객실 가격을 무엇을 기준으로 정해야 할지 고민이신가요?',d:'객실 유형과 요일, 예약채널별 판매 조건과 비용을 비교해 가격 운영의 개선 우선순위를 정리합니다.',s:'GROWTH · 판매 구조 개선',url:'./solutions/middle/'},
-    {q:'후기와 콘텐츠를 꾸준히 관리하기 어려우신가요?',d:'사진·소개 문구·후기 대응의 현재 상태를 확인하고 시설의 강점이 일관되게 드러날 수 있는 방향을 제안합니다.',s:'BASIC · 온라인 환경 진단',url:'./solutions/basic/'},
-    {q:'신규 고객을 재방문으로 연결하기 어려우신가요?',d:'회원 상품 연계, 방문 캠페인, 후기 관리 및 재방문 방안을 검토합니다.',s:'PREMIUM · 고객 접점 확대',url:'./solutions/premium/'}
+    {q:'검색 노출과 예약 전환',d:'대표 사진과 시설 정보, 예약 페이지, 투숙객 후기를 분석해 예약을 어렵게 하는 요인을 찾습니다.',s:'BASIC · 온라인 환경 진단',url:'./solutions/basic/'},
+    {q:'평일·비수기 객실 판매',d:'시즌별 수요와 채널별 실적을 분석해 평일·비수기 상품을 기획합니다.',s:'GROWTH · 판매 구조 개선',url:'./solutions/middle/'},
+    {q:'객실 요금 산정',d:'객실 유형과 요일별 수요, 채널 수수료를 비교해 객실 요금을 제안합니다.',s:'GROWTH · 판매 구조 개선',url:'./solutions/middle/'},
+    {q:'예약채널 콘텐츠와 후기 관리',d:'객실 사진과 소개 문구를 점검하고 후기 대응 기준을 정합니다.',s:'BASIC · 온라인 환경 진단',url:'./solutions/basic/'},
+    {q:'재방문 고객 관리',d:'회원 전용 상품과 방문 캠페인, 재방문 혜택을 검토합니다.',s:'PREMIUM · 고객 접점 확대',url:'./solutions/premium/'}
   ];
   let active=0;
   function draw(index){
