@@ -9,8 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/images/orientive-favicon.svg?v=20261216-o1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../assets/css/admin-console-2026.css?v=20261216-v2">
-<script defer src="../assets/js/admin-config.js?v=20261216-v1"></script>
-<script defer src="../assets/js/admin-console-2026.js?v=20261216-v3"></script>
+<script type="module" src="../assets/js/admin-console-2026.js?v=20261216-firebase1"></script>
 </head>
 <body>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -24,7 +23,7 @@
   <div class="entry-panel">
     <form id="loginForm" class="login-card" hidden>
       <h2>로그인</h2>
-      <p class="muted">승인된 관리자 계정으로만 문의 정보를 조회할 수 있습니다.</p>
+      <p class="muted">Firebase에 등록된 관리자 계정으로 로그인합니다.</p>
       <label for="email">이메일</label><input id="email" type="email" autocomplete="username" required placeholder="관리자 이메일">
       <label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required placeholder="비밀번호">
       <button class="btn primary" type="submit" id="signIn">로그인</button>
