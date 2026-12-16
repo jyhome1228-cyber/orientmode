@@ -1,0 +1,109 @@
+/* ORIENTIVE ABOUT — company introduction first, history second. */
+body.orv-company-page .company-about .orv-about-hero{padding-block:clamp(48px,6vw,88px)!important;background:#fff}
+body.orv-company-page .company-about .orv-about-hero .orv-editorial-hero__grid{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.96fr)!important;gap:clamp(40px,5vw,84px)!important;align-items:center!important
+}
+body.orv-company-page .company-about .orv-about-hero .orv-editorial-hero__copy{min-width:0}
+body.orv-company-page .company-about .orv-about-hero h1{
+ max-width:670px!important;font-size:clamp(29px,2.85vw,41px)!important;line-height:1.42!important;font-weight:650!important;
+ letter-spacing:-.053em!important;color:#102635!important;word-break:keep-all;overflow-wrap:break-word;margin:0 0 27px!important
+}
+body.orv-company-page .company-about .orv-about-hero .company-lead{
+ display:block!important;max-width:640px!important;margin:0 0 13px!important;
+ color:#293a4b!important;font-weight:500!important;font-size:clamp(16px,1.2vw,18px)!important;line-height:1.8!important;letter-spacing:-.028em
+}
+body.orv-company-page .company-about .orv-about-hero .orv-about-hero-secondary{
+ max-width:630px;color:#596979;font-size:15px;line-height:1.85;margin:0;word-break:keep-all
+}
+body.orv-company-page .company-about .orv-about-hero .orv-hero-actions{margin-top:30px!important}
+body.orv-company-page .company-about .orv-about-hero .orv-editorial-hero__photo{
+ position:relative!important;width:100%!important;aspect-ratio:4/3!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important;border-radius:2px!important
+}
+body.orv-company-page .company-about .orv-about-hero .orv-editorial-hero__photo img{
+ position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;
+ object-position:center!important;border-radius:2px!important;transform:none!important
+}
+body.orv-company-page .company-about .orv-about-section-header{
+ display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:clamp(35px,5vw,86px);
+ margin-bottom:clamp(30px,3.7vw,49px)!important
+}
+body.orv-company-page .company-about .orv-about-section-header h2{
+ max-width:630px;margin:0!important;font-size:clamp(25px,2.3vw,33px)!important;
+ line-height:1.43!important;font-weight:640!important;letter-spacing:-.045em!important;color:#102635
+}
+body.orv-company-page .company-about .orv-about-section-header>p{
+ max-width:640px;margin:3px 0 0!important;font-size:15px!important;line-height:1.85!important;color:#556677!important;word-break:keep-all
+}
+body.orv-company-page .company-about .orv-about-definition{padding-block:clamp(58px,6vw,88px)!important}
+body.orv-company-page .company-about .orv-about-service-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,45px);
+}
+body.orv-company-page .company-about .orv-about-service-grid>article{
+ border-top:1px solid #aebbc6;padding:20px 0 0;background:transparent;min-width:0
+}
+body.orv-company-page .company-about .orv-about-number{
+ display:block;color:#ad623a;font-size:12px;line-height:1.5;margin:0 0 20px;font-weight:660;font-variant-numeric:tabular-nums
+}
+body.orv-company-page .company-about .orv-about-service-grid h3{
+ margin:0 0 13px!important;font-size:20px!important;font-weight:630!important;letter-spacing:-.037em!important;color:#102635
+}
+body.orv-company-page .company-about .orv-about-service-grid p{
+ max-width:420px;font-size:15px;line-height:1.83;color:#526473;margin:0;word-break:keep-all
+}
+body.orv-company-page .company-about .orv-about-principle{padding-block:clamp(54px,5vw,76px)!important;background:#f6f7f8!important}
+body.orv-company-page .company-about .orv-about-roles{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px
+}
+body.orv-company-page .company-about .orv-about-roles>div{background:white;border:1px solid #e1e5e8;padding:clamp(24px,2.5vw,36px);min-width:0}
+body.orv-company-page .company-about .orv-about-roles h3{
+ font-size:19px!important;font-weight:650!important;line-height:1.5;margin:0 0 13px!important;color:#102635
+}
+body.orv-company-page .company-about .orv-about-roles p{color:#536373;font-size:15px;line-height:1.85;margin:0}
+body.orv-company-page .company-about .orv-about-capability{
+ display:flex;justify-content:space-between;align-items:center;gap:20px 60px;margin-top:25px;padding:27px 0 0;border-top:1px solid #dce2e7
+}
+body.orv-company-page .company-about .orv-about-capability h3{font-size:18px!important;font-weight:630!important;margin:0 0 8px!important}
+body.orv-company-page .company-about .orv-about-capability p{max-width:770px;font-size:14px;line-height:1.8}
+body.orv-company-page .company-about .orv-about-text-link{flex:none;font-size:13px;font-weight:650;color:#102635;border-bottom:1px solid #102635;padding:5px 0}
+body.orv-company-page .company-about #history{padding-block:clamp(54px,5vw,80px)!important}
+body.orv-company-page .company-about #history .company-history>li{align-items:start}
+body.orv-company-page .company-about #history .company-history h3{font-weight:630!important}
+body.orv-company-page .company-about #history .company-history p{font-size:15px;line-height:1.78}
+body.orv-company-page .company-about #history .company-future{margin-top:26px}
+body.orv-company-page .company-about #why .company-close-inner h2{font-size:clamp(22px,2vw,29px)!important;font-weight:630!important}
+@media(max-width:940px){
+ body.orv-company-page .company-about .orv-about-hero .orv-editorial-hero__grid{gap:30px!important;grid-template-columns:1fr 1fr!important}
+ body.orv-company-page .company-about .orv-about-hero h1{font-size:30px!important}
+ body.orv-company-page .company-about .orv-about-section-header{gap:25px}
+}
+@media(max-width:760px){
+ body.orv-company-page .company-about .orv-about-hero{padding-block:30px 38px!important}
+ body.orv-company-page .company-about .orv-about-hero .orv-editorial-hero__grid{display:flex!important;flex-direction:column!important;gap:24px!important;align-items:stretch!important}
+ body.orv-company-page .company-about .orv-about-hero h1{font-size:clamp(23px,6vw,27px)!important;line-height:1.43!important;margin-bottom:17px!important}
+ body.orv-company-page .company-about .orv-about-desktop-break{display:none}
+ body.orv-company-page .company-about .orv-about-hero .company-lead{font-size:15px!important;line-height:1.75!important}
+ body.orv-company-page .company-about .orv-about-hero .orv-about-hero-secondary{font-size:13.5px;line-height:1.75}
+ body.orv-company-page .company-about .orv-about-hero .orv-hero-actions{margin-top:22px!important}
+ body.orv-company-page .company-about .orv-about-hero .orv-editorial-hero__photo{aspect-ratio:4/3!important}
+ body.orv-company-page .company-about .orv-about-section-header{display:block!important;margin-bottom:22px!important}
+ body.orv-company-page .company-about .orv-about-section-header h2{font-size:23px!important;line-height:1.45!important}
+ body.orv-company-page .company-about .orv-about-section-header>p{font-size:13.5px!important;line-height:1.75!important;margin-top:12px!important}
+ body.orv-company-page .company-about .orv-about-definition,body.orv-company-page .company-about .orv-about-principle{padding-block:39px!important}
+ body.orv-company-page .company-about .orv-about-service-grid{grid-template-columns:1fr!important;gap:0}
+ body.orv-company-page .company-about .orv-about-service-grid>article{padding:18px 0 22px}
+ body.orv-company-page .company-about .orv-about-number{margin-bottom:9px}
+ body.orv-company-page .company-about .orv-about-service-grid h3{font-size:18px!important;margin-bottom:8px!important}
+ body.orv-company-page .company-about .orv-about-service-grid p{font-size:13.5px;line-height:1.75}
+ body.orv-company-page .company-about .orv-about-roles{grid-template-columns:1fr;gap:11px}
+ body.orv-company-page .company-about .orv-about-roles>div{padding:20px}
+ body.orv-company-page .company-about .orv-about-roles h3{font-size:17px!important;margin-bottom:8px!important}
+ body.orv-company-page .company-about .orv-about-roles p{font-size:13.5px;line-height:1.75}
+ body.orv-company-page .company-about .orv-about-capability{display:block;padding-top:20px}
+ body.orv-company-page .company-about .orv-about-capability h3{font-size:17px!important}
+ body.orv-company-page .company-about .orv-about-capability p{font-size:13.5px}
+ body.orv-company-page .company-about .orv-about-text-link{display:inline-block;margin-top:14px}
+ body.orv-company-page .company-about #history{padding-block:42px!important}
+ body.orv-company-page .company-about #history .company-history p{font-size:13.5px;line-height:1.73}
+}
+@media(prefers-reduced-motion:reduce){body.orv-company-page .company-about .orv-about-text-link{transition:none}}
