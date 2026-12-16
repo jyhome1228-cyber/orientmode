@@ -3,7 +3,7 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { getFunctions } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-functions.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
-import { firebaseConfig, appCheckSiteKey } from "./firebase-config-2026.js";
+import { firebaseConfig, appCheckSiteKey } from "./firebase-config-2026.js?v=20261216-connect2";
 export const configured = ["apiKey", "authDomain", "projectId", "appId"].every(k => typeof firebaseConfig[k] === "string" && firebaseConfig[k].trim().length > 4);
 export const publicSubmissionReady = configured && Boolean(appCheckSiteKey.trim());
 export const app = configured ? (getApps()[0] || initializeApp(firebaseConfig)) : null;
