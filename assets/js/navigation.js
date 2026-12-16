@@ -125,17 +125,11 @@
 })();
 
 
-/* Shared optional analytics loader: one integration point for all public pages. */
+/* Firebase visit tracking is loaded once from the shared public navigation. */
 (()=>{
  const current=document.currentScript;
- if(!current?.src||location.pathname.startsWith('/admin'))return;
- const base=new URL('./',current.src);
- const cfg=document.createElement('script');
- cfg.src=new URL('site-visitor-config.js?v=20261216-v1',base).href;
- cfg.onload=()=>{
-  const tracker=document.createElement('script');
-  tracker.src=new URL('site-visitor-tracker.js?v=20261216-v1',base).href;
-  document.head.appendChild(tracker);
- };
- document.head.appendChild(cfg);
+ if(!current?.src||/^\/(admin|api)(\/|$)/.test(location.pathname))return;
+ const tracker=document.createElement("script");
+ tracker.src=new URL("./site-visitor-tracker.js?v=20261216-firebase1",current.src).href;
+ document.head.appendChild(tracker);
 })();
