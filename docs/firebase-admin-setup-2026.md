@@ -69,7 +69,7 @@ firebase deploy --only firestore:rules,functions
 ## 6. 개인정보 및 운영
 - 문의: 담당자 성함·연락처·이메일·숙소명·문의 내용을 수집합니다. 실제 Firebase 저장을 켜기 전 반드시 `privacy/index.html`의 처리 방법, 보유기간, 위탁·국외이전 정보를 실제 계약과 서비스 지역에 맞게 수정하십시오.
 - 방문: IP 주소/전체 유입 URL/사용자 에이전트는 별도 저장하지 않습니다. 익명 탭별 세션 식별자는 서버에서 비밀키 기반 해시로 변환합니다. 실제 고유 인원과 방문 세션은 다릅니다.
-- `visit_markers` 장기 보관 관리를 위해 Firestore TTL 또는 주기적 삭제 정책을 별도로 설정해야 합니다.
+- `visit_markers` 장기 보관 관리를 위해 Firestore 콘솔에서 `visit_markers` 컬렉션의 `expiresAt` 필드에 TTL 정책을 활성화하세요(400일 후 자동 삭제). 필요하면 방문 집계 요약의 보관기간도 별도로 정합니다.
 - 서버 함수는 호출 및 Firestore 읽기/쓰기 비용이 발생할 수 있습니다.
 - Firebase 사용량이 늘면 방문 통계 집계 데이터 구조와 보존 기간을 조정합니다.
 
