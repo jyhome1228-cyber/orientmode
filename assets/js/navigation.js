@@ -80,13 +80,13 @@
   overlay.id='orvMaintenanceNotice';
   overlay.innerHTML=`<section class="orv-maintenance-panel" role="dialog" aria-modal="true" aria-labelledby="orvMaintenanceTitle" aria-describedby="orvMaintenanceDescription">
     <p class="orv-maintenance-kicker">ORIENTIVE <span aria-hidden="true">·</span> HOMEPAGE NOTICE</p>
-    <h2 id="orvMaintenanceTitle">현재 사이트를 수정 중입니다.</h2>
-    <p id="orvMaintenanceDescription">더 나은 이용 경험을 위해 홈페이지의 디자인과 콘텐츠를 정비하고 있습니다. 일부 페이지의 내용과 화면 구성이 변경될 수 있으니 이용에 양해 부탁드립니다.</p>
+    <h2 id="orvMaintenanceTitle">홈페이지 정비 안내</h2>
+    <p id="orvMaintenanceDescription">정비 기간 중 일부 페이지의 내용과 화면 구성이 변경될 수 있습니다.</p>
     <div class="orv-maintenance-rule" aria-hidden="true"></div>
-    <p class="orv-maintenance-contact">상담 및 사업 협력 문의는 공식 이메일로 보내주실 수 있습니다.</p>
+    <p class="orv-maintenance-contact">상담 및 사업 협력 문의</p>
     <div class="orv-maintenance-actions">
-      <button type="button" class="orv-maintenance-primary">확인하고 둘러보기</button>
-      <a class="orv-maintenance-secondary" href="mailto:orientgroup@naver.com">이메일로 문의하기</a>
+      <button type="button" class="orv-maintenance-primary">홈페이지 보기</button>
+      <a class="orv-maintenance-secondary" href="mailto:orientgroup@naver.com">이메일 문의</a>
     </div>
   </section>`;
   document.body.appendChild(overlay);
