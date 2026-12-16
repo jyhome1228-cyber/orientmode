@@ -73,6 +73,8 @@
   if(!document.body||document.getElementById('orvMaintenanceNotice'))return;
   const key='orv-maintenance-notice-20261214-v1';
   const force=new URLSearchParams(location.search).get('maintenance-preview')==='1';
+  // Site is public: show maintenance overlay only when explicitly previewed.
+  if(!force)return;
   try{if(!force&&sessionStorage.getItem(key)==='dismissed')return}catch(_){}
   const previous=document.activeElement;
   const overlay=document.createElement('div');
