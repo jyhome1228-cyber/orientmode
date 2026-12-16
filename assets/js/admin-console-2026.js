@@ -141,7 +141,8 @@ function setup(){
  if(!configured){state.preview=true;state.loaded=false;enter();}
  else {$('loginForm').hidden=false;}
  $('loginForm').addEventListener('submit',login);
- $('logout').addEventListener('click',()=>{state.token='';reset()});
+ $('logout').textContent=configured?'로그아웃':'홈페이지로 이동';
+ $('logout').addEventListener('click',()=>{if(!configured){location.href='../';return;}state.token='';reset()});
  $('refreshAll').addEventListener('click',refresh);
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.nav)));
