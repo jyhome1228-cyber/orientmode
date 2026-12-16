@@ -1,0 +1,187 @@
+/* ORIENTIVE · business evidence / page rhythm — 2026-12-16
+   Shared 1280px editorial frame aligns logo, navigation, content, footer. */
+:root{--orv-editorial-width:1280px;--orv-editorial-ink:#102635;--orv-editorial-accent:#a54c21}
+body .site-header{
+  padding-inline:max(40px,calc((100% - var(--orv-editorial-width))/2))!important;
+}
+body :is(.home-shell,.company-shell,.business-shell,.program-shell,.contact-shell),
+body main#content.orv-v206 .v206-wrap,
+body .site-footer.footer .sf-shell{
+  box-sizing:border-box;width:min(var(--orv-editorial-width),calc(100% - 80px))!important;
+  max-width:var(--orv-editorial-width)!important;margin-inline:auto!important;
+}
+body .orv-diagnosis-axes{padding:46px 0 48px;background:#fff;border-block:1px solid #e0e5e9}
+body .orv-axes-heading{display:flex;justify-content:space-between;align-items:end;gap:15px 45px;margin:0 0 23px}
+body .orv-axes-heading h2{
+  color:#102635;font-size:clamp(21px,1.75vw,27px)!important;
+  font-weight:630!important;letter-spacing:-.042em;line-height:1.45!important;margin:0!important
+}
+body .orv-axes-heading p{max-width:450px;margin:0!important;color:#5a6977;font-size:14px!important;line-height:1.7!important}
+body .orv-axes-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
+  margin:0;padding:0;list-style:none
+}
+body .orv-axes-grid>li{padding:19px 5px 5px 0;border-top:1px solid #bcc9d4;min-width:0}
+body .orv-axes-grid>li>span{
+  display:inline-block;color:#a54c21;font-size:12px;font-weight:650;line-height:1.5;letter-spacing:.02em
+}
+body .orv-axes-grid h3{
+  color:#102635;margin:8px 0 10px!important;font-size:20px!important;
+  font-weight:620!important;line-height:1.45!important;letter-spacing:-.03em
+}
+body .orv-axes-grid p{
+  margin:0!important;color:#566575;font-size:14px!important;line-height:1.72!important;
+  word-break:keep-all;overflow-wrap:break-word
+}
+/* Stage outputs are emphasized, not hidden as fine print. */
+body :is(.home-process__steps,.program-process)>li{
+  min-width:0;
+}
+body :is(.home-process__steps,.program-process) .orv-process-index{
+  display:block;margin:0 0 11px;color:#a54c21;font-size:12px;line-height:1.5;font-weight:640
+}
+body :is(.home-process__steps,.program-process)>li>h3{
+  margin:0 0 9px!important;font-size:19px!important;line-height:1.45!important;
+  color:#102635;font-weight:630!important;letter-spacing:-.035em
+}
+body :is(.home-process__steps,.program-process)>li>p{
+  color:#546373;margin:0!important;font-size:14px!important;line-height:1.75!important
+}
+body :is(.home-process__steps,.program-process) .orv-step-output{
+  display:block;margin-top:18px;padding:11px 0 0;border-top:1px solid #dbe2e8;
+  color:#a54c21;font-size:14px;font-weight:620;line-height:1.55;letter-spacing:-.025em
+}
+/* Taean case — operational proof with one dominant metric. */
+body .orv-marketing-case{padding-block:60px!important;background:#fff}
+body .orv-marketing-case__head{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);
+  gap:clamp(35px,5vw,85px);align-items:center;margin-bottom:34px
+}
+body .orv-marketing-case__head h2{
+  margin:0 0 13px!important;color:#102635;font-size:clamp(23px,2.05vw,31px)!important;
+  font-weight:630;line-height:1.38;letter-spacing:-.04em
+}
+body .orv-marketing-case__head>div:first-child>p{
+  margin:0;max-width:650px;color:#586878;font-size:15px;line-height:1.75
+}
+body .orv-marketing-case__result{
+  min-width:0;background:#102635;color:#fff;padding:25px 28px 23px;
+}
+body .orv-marketing-case__result>span{
+  color:#d5e1e9;font-size:13px;line-height:1.5
+}
+body .orv-marketing-case__result strong{
+  display:block;color:#fff;margin:8px 0;font-size:clamp(24px,2.3vw,34px);
+  line-height:1.3;font-weight:660;letter-spacing:-.06em;
+  font-variant-numeric:tabular-nums;white-space:nowrap
+}
+body .orv-marketing-case__result strong span{color:#dc8e5f;margin:0 3px}
+body .orv-marketing-case__result p{
+  margin:8px 0 0;color:#cad3dd;font-size:11.5px;line-height:1.65;word-break:keep-all
+}
+body .orv-marketing-case__activities{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px
+}
+body .orv-marketing-case__activities>div{
+  border-top:1px solid #b9c4ce;padding:18px 8px 0 0;min-width:0
+}
+body .orv-marketing-case__activities strong{font-size:17px;font-weight:630;color:#102635;line-height:1.45}
+body .orv-marketing-case__activities p{
+  margin:9px 0 0;font-size:13px;line-height:1.7;color:#536373;word-break:keep-all
+}
+body .company-portfolio .orv-portfolio-marketing{
+  display:flex;justify-content:space-between;align-items:center;gap:20px 45px;
+  margin:29px 0 20px;padding:23px 0;border-top:1px solid #cdd7e0;border-bottom:1px solid #cdd7e0
+}
+body .company-portfolio .orv-portfolio-marketing h3{
+  font-size:19px;font-weight:630;margin:0 0 8px;letter-spacing:-.035em;color:#102635
+}
+body .company-portfolio .orv-portfolio-marketing p{
+  max-width:810px;font-size:14px;line-height:1.75;margin:0;color:#536474
+}
+body .company-portfolio .orv-portfolio-marketing>a{
+  flex-shrink:0;display:inline-flex;gap:15px;align-items:center;
+  font-size:13px;font-weight:620;color:#a54c21;text-decoration:none;
+}
+body .company-portfolio .orv-portfolio-marketing>a:hover{text-decoration:underline;text-underline-offset:5px}
+/* Business evidence numerical comparison gets hierarchy without decorative badges. */
+body .company-performance .record-comparisons{
+  gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))
+}
+body .company-performance .record-comparisons>article{
+  padding:24px 25px 26px;border:1px solid #dde4ea;border-top:3px solid #b7c4ce;
+  background:#fff
+}
+body .company-performance .record-comparisons>article:nth-child(2){border-top-color:#a54c21}
+body .company-performance .record-comparisons h3{
+  font-size:18px!important;font-weight:630!important;color:#102635;margin:0!important
+}
+body .company-performance .record-comparisons strong.record-change{
+  display:block;margin:15px 0 19px!important;font-size:clamp(37px,3.9vw,50px)!important;
+  letter-spacing:-.065em;font-weight:660;line-height:1.2;color:#102635
+}
+body .company-performance .record-comparisons>article:nth-child(2) strong.record-change{color:#a54c21}
+body .company-performance .record-comparisons .record-pair{margin:0 0 14px}
+body .company-performance .record-comparisons .record-pair>div{
+  grid-template-columns:77px minmax(0,1fr);gap:14px;padding:12px 0
+}
+body .company-performance .record-comparisons .record-pair dt{font-size:13px}
+body .company-performance .record-comparisons .record-pair dd{
+  font-size:clamp(16px,1.35vw,19px);font-weight:590;
+  white-space:nowrap;color:#102635;letter-spacing:-.03em
+}
+body .company-performance .record-comparisons>article>p{font-size:13px;line-height:1.65;color:#657384}
+@media(max-width:1060px){
+  body .site-header{padding-inline:28px!important}
+  body :is(.home-shell,.company-shell,.business-shell,.program-shell,.contact-shell),
+  body main#content.orv-v206 .v206-wrap,body .site-footer.footer .sf-shell{
+    width:calc(100% - 56px)!important
+  }
+  body .orv-axes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 22px}
+  body .orv-marketing-case__activities{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  body .site-header{padding-inline:20px!important}
+  body :is(.home-shell,.company-shell,.business-shell,.program-shell,.contact-shell),
+  body main#content.orv-v206 .v206-wrap,body .site-footer.footer .sf-shell{
+    width:calc(100% - 40px)!important
+  }
+  body .orv-diagnosis-axes{padding:33px 0 38px}
+  body .orv-axes-heading{display:block;margin-bottom:18px}
+  body .orv-axes-heading h2{font-size:21px!important}
+  body .orv-axes-heading p{font-size:13.5px!important;margin-top:9px!important}
+  body .orv-axes-grid{gap:13px 16px}
+  body .orv-axes-grid>li{padding-top:13px}
+  body .orv-axes-grid h3{font-size:18px!important;margin:6px 0 7px!important}
+  body .orv-axes-grid p{font-size:13.3px!important}
+  body :is(.home-process__steps,.program-process)>li>h3{font-size:17px!important}
+  body :is(.home-process__steps,.program-process)>li>p{font-size:13.5px!important}
+  body :is(.home-process__steps,.program-process) .orv-step-output{
+    font-size:13px!important;padding-top:9px;margin-top:13px
+  }
+  body .orv-marketing-case{padding-block:40px!important}
+  body .orv-marketing-case__head{grid-template-columns:1fr;gap:17px;margin-bottom:23px}
+  body .orv-marketing-case__head h2{font-size:23px!important}
+  body .orv-marketing-case__head>div:first-child>p{font-size:14px}
+  body .orv-marketing-case__result{padding:21px 23px}
+  body .orv-marketing-case__result strong{font-size:30px}
+  body .orv-marketing-case__activities{gap:17px 13px}
+  body .orv-marketing-case__activities strong{font-size:15px}
+  body .orv-marketing-case__activities p{font-size:12.5px}
+  body .company-portfolio .orv-portfolio-marketing{display:block;padding:19px 0}
+  body .company-portfolio .orv-portfolio-marketing>a{margin-top:16px}
+  body .company-performance .record-comparisons{grid-template-columns:1fr;gap:15px}
+  body .company-performance .record-comparisons>article{padding:20px}
+  body .company-performance .record-comparisons strong.record-change{font-size:39px!important}
+}
+@media(max-width:400px){
+  body .site-header{padding-inline:16px!important}
+  body :is(.home-shell,.company-shell,.business-shell,.program-shell,.contact-shell),
+  body main#content.orv-v206 .v206-wrap,body .site-footer.footer .sf-shell{
+    width:calc(100% - 32px)!important
+  }
+  body .orv-axes-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  body .orv-marketing-case__activities{grid-template-columns:1fr}
+  body .company-performance .record-comparisons .record-pair dd{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){body .company-portfolio .orv-portfolio-marketing>a{transition:none}}
