@@ -16,8 +16,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,inp
 .contact-guidance{min-width:0}.contact-guidance>p{margin-top:12px;color:var(--contact-body)}
 .contact-guidance h3{margin-top:32px;margin-bottom:14px}
 .contact-steps{list-style:none;padding:0;border-top:1px solid var(--contact-line)}
-.contact-steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--contact-line);font-size:15px;color:var(--contact-body)}
-.contact-steps li span{color:var(--contact-accent);font-size:12px;font-weight:550;font-variant-numeric:tabular-nums}
+.contact-steps li{display:block;position:relative;padding:14px 0 14px 28px;border-bottom:1px solid var(--contact-line);font-size:15px;color:var(--contact-body)}
+.contact-steps li > span[aria-hidden="true"]:first-child{color:var(--contact-accent);font-size:12px;font-weight:550;font-variant-numeric:tabular-nums}
 .contact-eligibility{margin-top:20px;padding:18px;background:var(--contact-tint);font-size:14px;color:var(--contact-body)}
 .contact-eligibility strong{display:block;color:var(--contact-ink);font-size:14px;font-weight:500;margin-bottom:5px}
 .contact-form{min-width:0}.contact-form fieldset{border:0;min-width:0;padding:0;margin:0 0 28px}
@@ -144,10 +144,14 @@ body.orv-contact .contact-support .contact-steps{
  border:0;margin:0;padding:0;
 }
 body.orv-contact .contact-support .contact-steps li{
- padding:5px 0;border:0;grid-template-columns:18px minmax(0,1fr);
- gap:7px;font-size:14px;line-height:1.7;
+ display:block;position:relative;box-sizing:border-box;min-width:0;width:100%;
+ padding:5px 0 5px 25px;border:0;font-size:14px;line-height:1.7;
+ white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
 }
-body.orv-contact .contact-support .contact-steps li span{
+body.orv-contact .contact-support .contact-steps li > span[aria-hidden="true"]:first-child{
+ position:absolute;left:0;top:5px;width:20px;white-space:nowrap;
+}
+body.orv-contact .contact-support .contact-steps li > span[aria-hidden="true"]:first-child{
  color:#A54C21;font-size:12px;line-height:1.9;font-weight:550;
 }
 body.orv-contact .contact-support .contact-eligibility{
