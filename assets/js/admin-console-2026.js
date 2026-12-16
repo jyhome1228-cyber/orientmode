@@ -1,5 +1,5 @@
-import { configured, auth, db } from "./firebase-client-2026.js";
-import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { configured, auth, db } from "./firebase-client-2026.js?v=20261216-connect2";
+import { sendEmailVerification, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { collection, query, orderBy, limit, getDocs, getDoc, doc, updateDoc, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
@@ -207,7 +207,23 @@ function setup(){
    if(!user){unsubscribeInquiries?.();reset();return;}
    try{
      if(user.uid!=='3g7j6aXbFcOL7KmyaQXycAXplbg1')throw Error('not_admin');
-     if(!user.emailVerified)throw Error('email_not_verified');
+     if(!user.emailVerified){
+       unsubscribeInquiries?.();reset();
+       set('loginError','관리자 이메일 인증이 필요합니다. 인증 후 다시 로그인해 주세요.');
+       const verify=document.createElement('button');
+       verify.type='button';verify.className='btn outline';verify.textContent='인증 메일 받기';
+       verify.onclick=async()=>{
+         verify.disabled=true;
+         try{
+           auth.languageCode='ko';
+           await sendEmailVerification(user);
+           await signOut(auth);
+           set('loginError','인증 메일을 보냈습니다. 메일에서 인증을 마친 뒤 다시 로그인해 주세요.');
+         }catch{verify.disabled=false;verify.textContent='잠시 후 인증 메일 다시 요청';}
+       };
+       $('loginError').append(document.createElement('br'),verify);
+       return;
+     }
      const admin=await getDoc(doc(db,'admins',user.uid));
      if(!admin.exists()||admin.data().active!==true)throw Error('not_admin');
      state.preview=false;enter();subscribeInquiries();await refresh();
