@@ -26,8 +26,34 @@
       a.onfinish=clean;a.oncancel=clean;
     }catch(_){}
   }
+  function animateProcess(){
+    const steps=main.querySelectorAll('.program-process > li');
+    if(!steps.length || !('IntersectionObserver' in window) || !Element.prototype.animate)return;
+    const observer=new IntersectionObserver(entries=>{
+      let order=0;
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        const step=entry.target;
+        observer.unobserve(step);
+        if(reduce.matches)continue;
+        const delay=order++*155;
+        const line=doc.createElement('i');
+        line.setAttribute('aria-hidden','true');
+        line.style.cssText='position:absolute;top:-1px;left:0;width:100%;height:2px;background:#d56828;transform-origin:left;pointer-events:none';
+        if(getComputedStyle(step).position==='static')step.style.position='relative';
+        step.append(line);
+        const sweep=line.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)',opacity:1,offset:.65},{transform:'scaleX(1)',opacity:0}],{duration:1050,delay,fill:'both',easing:'ease-in-out'});
+        sweep.onfinish=sweep.oncancel=()=>line.remove();
+        step.querySelectorAll('.orv-process-index,h3,p,.orv-step-output').forEach((node,i)=>{
+          node.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,delay:delay+i*65,easing:'cubic-bezier(.2,.65,.3,1)',fill:'backwards'});
+        });
+      }
+    },{threshold:.12});
+    steps.forEach(step=>observer.observe(step));
+  }
   function startReveals(){
     if(!main||reduce.matches||doc.body.classList.contains('orv-maintenance-active'))return;
+    animateProcess();
     if(scrollY<80&&!location.hash){
       const copy=main.querySelector('.orv-editorial-hero__copy,.home-hero__intro,.contact-intro,.journal-head');
       const picture=main.querySelector('.orv-editorial-hero__photo,.home-hero__photo');
@@ -46,7 +72,7 @@
       '.portfolio-project-heading','.portfolio-feature>figure','.portfolio-project-body',
       '.portfolio-compact','.portfolio-stage-grid>article',
       '.program-section-heading','.program-choice-card','.program-work',
-      '.orv-program-fit-section .program-fit','.program-process>li',
+      '.orv-program-fit-section .program-fit',
       '.orv-axes-heading','.journal-card'
     ].join(',');
     const nodes=Array.from(main.querySelectorAll(selectors));
