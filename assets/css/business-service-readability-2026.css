@@ -283,3 +283,50 @@ body main#content.orv-v206 .v206-directory .v206-item li::before {
   }
   body.orv-business-detail #op-services .business-service-row > h3 {font-size: 18px;}
 }
+
+
+/* Interactive service overview: full card is now the link; no redundant "자세히 보기". */
+body main#content.orv-v206 .v206-directory a.v206-item {
+  color: #102635;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+body main#content.orv-v206 .v206-directory a.v206-item:hover,
+body main#content.orv-v206 .v206-directory a.v206-item:focus-visible {
+  background: #fafbfc;
+}
+body main#content.orv-v206 .v206-directory a.v206-item:focus-visible {
+  outline: 2px solid #ad632f;
+  outline-offset: 3px;
+}
+body main#content.orv-v206 .v206-directory a.v206-item h3::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 10px;
+  color: #a75b31;
+  font-size: 16px;
+  font-weight: 450;
+  vertical-align: .04em;
+}
+body.orv-business-detail #op-services .business-service-row .business-list li,
+body.orv-business-detail #op-services .business-service-row .business-list li + li {
+  font-size: 15px;
+}
+body main#content.orv-v206 .v206-directory .v206-item li,
+body main#content.orv-v206 .v206-directory .v206-item li:first-child {
+  font-size: 14px;
+}
+@media(max-width:760px){
+  body.orv-business-detail #op-services .business-service-row .business-list li,
+  body.orv-business-detail #op-services .business-service-row .business-list li + li {
+    font-size: 14px;
+  }
+  body main#content.orv-v206 .v206-directory .v206-item li,
+  body main#content.orv-v206 .v206-directory .v206-item li:first-child {
+    font-size: 13.5px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body main#content.orv-v206 .v206-directory a.v206-item {transition:none}
+}
