@@ -58,6 +58,17 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
 .home-main .home-proof__numbers dd{white-space:nowrap;align-items:baseline!important}
 .home-main .home-proof__numbers dd>*{animation:none!important;transform:none!important;transition:none!important}
 </style>
+<style>
+#resortGallery{position:relative;overflow:hidden;isolation:isolate}
+#resortGallery img{display:block;width:100%;object-fit:cover}
+#resortGallery img:first-child{height:auto;aspect-ratio:2200/810}
+#resortGallery img+img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1s ease}
+#resortGallery img.shown{opacity:1}
+#resortGallery img:nth-child(2){object-position:35% 50%}
+#resortGallery button{position:absolute;right:16px;bottom:14px;z-index:3;background:#101f3599;color:white;border:0;border-radius:50%;width:36px;height:36px;font:14px Arial;cursor:pointer;padding:0}
+@media(max-width:760px){#resortGallery img:first-child{aspect-ratio:16/9}#resortGallery button{right:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){#resortGallery img+img{transition:none}}
+</style>
 </head>
 <body class="orv-home">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -74,9 +85,11 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
 <nav class="overlaymenu site-mobile-menu" id="mobileNav" aria-label="모바일 메뉴" aria-hidden="true"><a href="./about/">ABOUT</a><a href="./business/">BUSINESS</a><a href="./performance/">PERFORMANCE</a><a href="./portfolio/">PORTFOLIO</a><a href="./solutions/">SOLUTIONS</a><a href="./contact/" class="menu-contact">CONTACT</a></nav>
 <main id="main" class="home-main" tabindex="-1">
   <section class="home-hero" aria-labelledby="home-title">
-    <figure class="home-hero__photo">
+    <figure class="home-hero__photo" id="resortGallery" aria-label="숙박시설 전경 및 조감도">
       <img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261215-070033-kakaotalk-photo-2026-12-15-15-57-08-002-45d5130e.webp" alt="해안 숙박시설과 녹지, 해안선의 항공 전경" width="3080" height="1105" fetchpriority="high" decoding="async">
-      
+      <img src="./assets/images/hero/hotel.webp" alt="해안 호텔 두 동과 야외 수영장 조감도" aria-hidden="true" decoding="async" fetchpriority="low">
+      <img src="./assets/images/hero/villas.webp" alt="숲을 따라 배치된 빌라 단지 조감도" aria-hidden="true" decoding="async" fetchpriority="low">
+      <button type="button" hidden></button>
     </figure>
     <div class="home-shell home-hero__intro">
       <div>
@@ -338,5 +351,37 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
 <script defer src="./assets/js/home-evidence-2026.js?v=20261215-v334"></script>
 <script defer src="./assets/js/sitemap-dropdown-2026.js?v=20261215-v348"></script>
 <script defer src="./assets/js/site-consult-float-2026.js?v=20261216-copy1"></script>
+<script>(()=>{
+ const root=document.querySelector('#resortGallery');
+ const slides=[...root.querySelectorAll('img')], toggle=root.querySelector('button');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=motion.matches, index=0, timer;
+ function advance(){
+  for(let step=1;step<slides.length;step++){
+   const next=(index+step)%slides.length;
+   if(!slides[next].naturalWidth) continue;
+   index=next;
+   slides.forEach((img,i)=>{
+    img.classList.toggle('shown',i===index);
+    img.setAttribute('aria-hidden',String(i!==index));
+   });
+   break;
+  }
+ }
+ function sync(){
+  clearInterval(timer);
+  toggle.hidden=false;
+  toggle.setAttribute('aria-label',paused?'사진 자동 전환 시작':'사진 자동 전환 일시정지');
+  toggle.textContent=paused?'▶':'Ⅱ';
+  if(!paused&&!document.hidden) timer=setInterval(advance,5500);
+ }
+ toggle.onclick=()=>{paused=!paused;sync()};
+ motion.addEventListener('change',()=>{paused=motion.matches;sync()});
+ document.addEventListener('visibilitychange',sync);
+ slides[0].addEventListener('error',advance);
+ slides.slice(1).forEach(img=>img.addEventListener('load',()=>{if(!slides[index].naturalWidth&&slides[index].complete) advance()}));
+ if(slides[0].complete&&!slides[0].naturalWidth)advance();
+ sync();
+})();</script>
 </body>
 </html>
