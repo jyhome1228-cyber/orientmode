@@ -21,7 +21,7 @@ function empty(node,message){node.replaceChildren(el('p','empty-note',message))}
 function setConnection(){
  const connected=state.loaded&&!state.preview;
  const node=$('connectionBanner');node.classList.toggle('connected',connected);
- node.replaceChildren(el('strong',null,connected?'실시간 데이터 연결':'방문·문의 데이터 연결 필요'),el('span',null,connected?'실제 저장된 문의 및 집계 데이터입니다. 한국 시간 기준으로 표시합니다.':'대시보드 구성은 완료됐습니다. 실제 방문 통계와 문의 목록은 서버를 연결한 뒤 표시됩니다.'));
+ node.replaceChildren(el('strong',null,connected?'실시간 데이터 연결':'방문·문의 데이터 연결 필요'),el('span',null,connected?'실제 저장된 문의 및 집계 데이터입니다. 한국 시간 기준으로 표시합니다.':'문의 및 통계 연결 상태를 확인해 주세요.'));
  set('sessionState',connected?'관리자 로그인 완료':state.preview?'데이터 미연동':'데이터 불러오는 중');
  set('lastUpdated',connected?'갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'');
 }
@@ -32,7 +32,7 @@ function showMetrics(){
  const all=state.rows.length,newCount=state.rows.filter(x=>x.status==='new').length;
  const active=state.rows.filter(x=>x.status==='in_progress'||x.status==='contacted').length;
  const closed=state.rows.filter(x=>x.status==='closed').length;
- [['mToday',today?.sessions],['mWeek',week?.sessions],['mMonth',month?.sessions],['vToday',today?.sessions],['vWeek',week?.sessions],['vMonth',month?.sessions],['vViews',today?.views],['mNew',newCount],['iAll',all],['iNew',newCount],['iActive',active],['iClosed',closed]].forEach(item=>set(item[0],connected?number.format(Number(item[1]||0)):'—'));
+ [['mViews',today?.views],['mToday',today?.sessions],['mWeek',week?.sessions],['mMonth',month?.sessions],['vToday',today?.sessions],['vWeek',week?.sessions],['vMonth',month?.sessions],['vViews',today?.views],['mNew',newCount],['iAll',all],['iNew',newCount],['iActive',active],['iClosed',closed]].forEach(item=>set(item[0],connected?number.format(Number(item[1]||0)):'—'));
  $('navInquiryCount').textContent=connected&&newCount?String(newCount):'';
  $('inquiriesExport').disabled=!connected||all===0;
  set('inquiryCountLabel',connected?number.format(all)+'건 · 최근 접수 500건까지 표시':'서버 연동 전');
@@ -48,7 +48,7 @@ function renderChart(rootId){
  data.forEach(item=>{
   const sessions=Math.max(0,Number(item.sessions)||0),views=Math.max(0,Number(item.views)||0);
   const col=el('div','chart-column');col.setAttribute('role','listitem');col.setAttribute('aria-label',safeText(item.label)+': 방문 세션 '+sessions+'회, 페이지 조회 '+views+'회');
-  const counts=el('span','chart-numbers',number.format(sessions));
+  const counts=el('span','chart-numbers',number.format(sessions)+' · '+number.format(views));col.title=col.getAttribute('aria-label');
   const track=el('div','chart-track');
   const one=el('span','chart-fill');one.style.setProperty('--bar-height',(sessions/max*100).toFixed(2)+'%');
   const two=el('span','chart-fill views');two.style.setProperty('--bar-height',(views/max*100).toFixed(2)+'%');
@@ -200,8 +200,8 @@ async function login(e){
  finally{submit.disabled=false;$('password').value=''}
 }
 function setup(){
- if(!configured){$('console').hidden=true;$('entry').hidden=false;$('loginForm').hidden=false;for(const el of $('loginForm').elements)el.disabled=true;set('loginError','Firebase 연결 설정이 완료되지 않았습니다.');return;}
- else {$('loginForm').hidden=false;}
+ if(!configured){$('console').hidden=true;$('entry').hidden=false;$('loginForm').hidden=false;for(const el of $('loginForm').elements)el.disabled=true;set('loginError','관리자 계정 연결 전입니다.');return;}
+ else {$('loginForm').hidden=false;$('signIn').disabled=false;set('loginError','');$('newInbox').addEventListener('click',()=>{$('inquirySearch').value='';$('inquiryStatus').value='new';view('inquiries');showInquiries()});}
  $('loginForm').addEventListener('submit',login);
  if(configured)onAuthStateChanged(auth,async user=>{
    if(!user){unsubscribeInquiries?.();reset();return;}
