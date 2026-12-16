@@ -185,3 +185,26 @@ body .company-performance .record-comparisons>article>p{font-size:13px;line-heig
   body .company-performance .record-comparisons .record-pair dd{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){body .company-portfolio .orv-portfolio-marketing>a{transition:none}}
+
+
+/* Shared frame: align header and every page shell to the same 1440px grid. */
+:root{--orv-editorial-width:1440px;--orv-frame-gutter:40px}
+body .site-header{box-sizing:border-box;width:100%!important;max-width:none!important;padding-inline:max(var(--orv-frame-gutter),calc((100% - var(--orv-editorial-width))/2))!important}
+body main :is(.home-shell,.company-shell,.business-shell,.program-shell,.contact-shell),body main#content.orv-v206 .v206-wrap,body .site-footer.footer .sf-shell{width:min(var(--orv-editorial-width),calc(100% - 2 * var(--orv-frame-gutter)))!important;max-width:var(--orv-editorial-width)!important;padding-inline:0!important;margin-inline:auto!important;box-sizing:border-box}
+body .company-portfolio .portfolio-feature{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)!important;gap:24px!important;align-items:stretch!important}
+body .company-portfolio .portfolio-feature>figure.portfolio-photo{aspect-ratio:auto!important;height:100%!important;min-height:360px;position:relative!important;border-radius:3px!important}
+body .company-portfolio .portfolio-feature>figure.portfolio-photo img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:3px!important}
+body .company-portfolio .portfolio-feature>div{display:flex;flex-direction:column;min-width:0}
+body .company-portfolio .portfolio-facts{margin:0!important}
+body .company-portfolio .portfolio-facts strong{font-size:clamp(25px,2.5vw,38px)!important;font-weight:650!important}
+body .company-portfolio .portfolio-photo--coast{margin-top:18px!important;aspect-ratio:16/9!important;border-radius:3px!important}
+body .company-portfolio .portfolio-project-body{gap:48px!important}
+body .company-portfolio .portfolio-project-body p,body .company-portfolio .portfolio-list li{font-size:15px!important;line-height:1.85!important;word-break:keep-all}
+body .company-portfolio .portfolio-project-heading h2{font-size:clamp(26px,2.2vw,34px)!important}
+body .orv-role-split{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:24px 0 0}
+body .orv-role-split>div{border-top:2px solid #102635;padding:18px 0}
+body .orv-role-split h3{font-size:19px;margin:0 0 10px}
+body .orv-role-split p{font-size:15px;line-height:1.75;margin:0}
+@media(max-width:1060px){:root{--orv-frame-gutter:28px}}
+@media(max-width:760px){:root{--orv-frame-gutter:20px}body .company-portfolio .portfolio-feature{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}body .company-portfolio .portfolio-feature>figure.portfolio-photo{height:auto!important;min-height:0;aspect-ratio:4/3!important}body .company-portfolio .portfolio-project-body{gap:22px!important}body .orv-role-split{grid-template-columns:1fr;gap:10px}body .company-portfolio .portfolio-project-body p,body .company-portfolio .portfolio-list li{font-size:14px!important}}
+@media(max-width:400px){:root{--orv-frame-gutter:16px}}
