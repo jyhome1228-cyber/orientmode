@@ -65,8 +65,13 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
 #resortGallery img+img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1s ease}
 #resortGallery img.shown{opacity:1}
 #resortGallery img:nth-child(2){object-position:35% 50%}
-#resortGallery button{position:absolute;right:16px;bottom:14px;z-index:3;background:#101f3599;color:white;border:0;border-radius:50%;width:36px;height:36px;font:14px Arial;cursor:pointer;padding:0}
-@media(max-width:760px){#resortGallery img:first-child{aspect-ratio:16/9}#resortGallery button{right:10px;bottom:10px}}
+#resortGallery .gallery-dots:not([hidden]){position:absolute;z-index:3;bottom:10px;left:50%;transform:translateX(-50%);display:flex}
+#resortGallery button{display:grid;place-items:center;width:28px;height:40px;padding:0;border:none;background:transparent;cursor:pointer}
+#resortGallery button::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffffff85;box-shadow:0 1px 4px #101f3599}
+#resortGallery button[aria-pressed=true]::before{background:white;transform:scale(1.25)}
+#resortGallery button:focus-visible{outline:2px solid white;outline-offset:-4px}
+#resortGallery button:disabled{opacity:.35}
+@media(max-width:760px){#resortGallery img:first-child{aspect-ratio:16/9}#resortGallery .gallery-dots:not([hidden]){bottom:0}#resortGallery button{width:34px;height:44px}}
 @media(prefers-reduced-motion:reduce){#resortGallery img+img{transition:none}}
 </style>
 </head>
@@ -89,7 +94,11 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
       <img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261215-070033-kakaotalk-photo-2026-12-15-15-57-08-002-45d5130e.webp" alt="해안 숙박시설과 녹지, 해안선의 항공 전경" width="3080" height="1105" fetchpriority="high" decoding="async">
       <img src="./assets/images/hero/hotel.webp" alt="해안 호텔 두 동과 야외 수영장 조감도" aria-hidden="true" decoding="async" fetchpriority="low">
       <img src="./assets/images/hero/villas.webp" alt="숲을 따라 배치된 빌라 단지 조감도" aria-hidden="true" decoding="async" fetchpriority="low">
-      <button type="button" hidden></button>
+      <div class="gallery-dots" role="group" aria-label="배너 사진 선택" hidden>
+        <button type="button" aria-label="해안 전경 보기"></button>
+        <button type="button" aria-label="해안 호텔 조감도 보기"></button>
+        <button type="button" aria-label="빌라 단지 조감도 보기"></button>
+      </div>
     </figure>
     <div class="home-shell home-hero__intro">
       <div>
@@ -353,34 +362,49 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
 <script defer src="./assets/js/site-consult-float-2026.js?v=20261216-copy1"></script>
 <script>(()=>{
  const root=document.querySelector('#resortGallery');
- const slides=[...root.querySelectorAll('img')], toggle=root.querySelector('button');
+ const slides=[...root.querySelectorAll('img')], dots=[...root.querySelectorAll('button')];
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let paused=motion.matches, index=0, timer;
+ let index=0,timer,pending=null;
+ function show(next){
+  pending=null;
+  index=next;
+  slides.forEach((img,i)=>{
+   img.classList.toggle('shown',i===index);
+   img.setAttribute('aria-hidden',String(i!==index));
+   dots[i].setAttribute('aria-pressed',String(i===index));
+  });
+ }
  function advance(){
   for(let step=1;step<slides.length;step++){
    const next=(index+step)%slides.length;
-   if(!slides[next].naturalWidth) continue;
-   index=next;
-   slides.forEach((img,i)=>{
-    img.classList.toggle('shown',i===index);
-    img.setAttribute('aria-hidden',String(i!==index));
-   });
-   break;
+   if(slides[next].naturalWidth){show(next);break}
   }
  }
  function sync(){
   clearInterval(timer);
-  toggle.hidden=false;
-  toggle.setAttribute('aria-label',paused?'사진 자동 전환 시작':'사진 자동 전환 일시정지');
-  toggle.textContent=paused?'▶':'Ⅱ';
-  if(!paused&&!document.hidden) timer=setInterval(advance,5500);
+  if(!motion.matches&&!document.hidden)timer=setInterval(advance,5500);
  }
- toggle.onclick=()=>{paused=!paused;sync()};
- motion.addEventListener('change',()=>{paused=motion.matches;sync()});
+ slides.forEach((img,i)=>{
+  dots[i].onclick=()=>{
+   if(img.naturalWidth)show(i);
+   else if(!img.complete)pending=i;
+   sync();
+  };
+  img.addEventListener('load',()=>{
+   if(pending===i){show(i);sync()}
+   else if(slides[index].complete&&!slides[index].naturalWidth)advance();
+  });
+  img.addEventListener('error',()=>{
+   dots[i].disabled=true;
+   if(i===index)advance();
+  });
+  dots[i].disabled=img.complete&&!img.naturalWidth;
+ });
+ root.querySelector('.gallery-dots').hidden=false;
+ motion.addEventListener('change',sync);
  document.addEventListener('visibilitychange',sync);
- slides[0].addEventListener('error',advance);
- slides.slice(1).forEach(img=>img.addEventListener('load',()=>{if(!slides[index].naturalWidth&&slides[index].complete) advance()}));
- if(slides[0].complete&&!slides[0].naturalWidth)advance();
+ show(0);
+ if(dots[0].disabled)advance();
  sync();
 })();</script>
 </body>
