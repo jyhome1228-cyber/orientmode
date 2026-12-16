@@ -1,0 +1,112 @@
+/* ORIENTIVE — shared brand entry and refined interaction.
+   Native cursor, page layout and historical figures remain unchanged. */
+:root{
+  --orv-motion-ease:cubic-bezier(.22,.72,.24,1);
+  --orv-motion-accent:#DC763D;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--orv-header-height,72px) + 24px)}
+/* The CSS animation releases the cover even if the deferred script fails. */
+.orv-brand-splash{display:none}
+html.orv-brand-intro .orv-brand-splash{
+  position:fixed!important;inset:0!important;z-index:10000;
+  display:grid!important;place-items:center;background:#101F35;color:white;
+  width:100%;height:100%;margin:0;padding:0;border:0;overflow:hidden;
+  animation:orv-brand-exit 1.22s var(--orv-motion-ease) both;
+}
+.orv-brand-splash>img{
+  display:block!important;width:clamp(174px,23vw,310px)!important;
+  max-width:72vw!important;height:auto!important;max-height:none!important;
+  margin:0!important;filter:none!important;object-fit:contain!important;
+  animation:orv-brand-logo-in .62s var(--orv-motion-ease) both;
+}
+.orv-brand-splash__skip{
+  position:absolute;bottom:max(22px,env(safe-area-inset-bottom,0px) + 16px);
+  right:clamp(22px,4vw,55px);padding:10px 3px;border:0;border-radius:0;
+  background:transparent;color:#FFFFFFA8;cursor:pointer;font:inherit;font-size:12px;
+  line-height:1.5;transition:color .18s ease;
+}
+.orv-brand-splash__skip:hover,.orv-brand-splash__skip:focus-visible{color:#fff}
+.orv-brand-splash__skip:focus-visible{outline:1px solid #F2A476;outline-offset:3px}
+@keyframes orv-brand-logo-in{
+  from{opacity:0;transform:translateY(8px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+@keyframes orv-brand-exit{
+  0%,67%{opacity:1;visibility:visible;pointer-events:auto}
+  100%{opacity:0;visibility:hidden;pointer-events:none}
+}
+/* A tiny orange companion follows the native pointer, never captures clicks. */
+.orv-pointer-dot,.orv-pointer-wave{
+  position:fixed;top:0;left:0;pointer-events:none!important;
+  z-index:9999;border-radius:50%;margin:0;padding:0;user-select:none;
+}
+.orv-pointer-dot{
+  width:7px;height:7px;margin:-3.5px 0 0 -3.5px;opacity:0;
+  transition:opacity .16s ease;will-change:transform;
+}
+.orv-pointer-dot::before{
+  content:"";display:block;width:100%;height:100%;border-radius:50%;
+  background:var(--orv-motion-accent);
+  box-shadow:0 0 0 1px #FFFFFF8C;
+  transition:scale .2s var(--orv-motion-ease),box-shadow .2s ease;
+}
+.orv-pointer-dot.is-visible{opacity:1}
+.orv-pointer-dot.is-over-control::before{scale:1.4;box-shadow:0 0 0 3px #DC763D29}
+.orv-pointer-dot.is-pressed::before{scale:.75}
+.orv-pointer-wave{
+  top:var(--orv-click-y);left:var(--orv-click-x);
+  width:12px;height:12px;border:1.5px solid var(--orv-motion-accent);
+  box-sizing:border-box;transform:translate(-50%,-50%);
+  animation:orv-click-wave .48s var(--orv-motion-ease) both;
+}
+@keyframes orv-click-wave{
+  0%{transform:translate(-50%,-50%) scale(.65);opacity:.8}
+  100%{transform:translate(-50%,-50%) scale(3.1);opacity:0}
+}
+html.orv-brand-intro .orv-pointer-dot,html.orv-brand-intro .orv-pointer-wave,
+body.orv-maintenance-active .orv-pointer-dot,body.orv-maintenance-active .orv-pointer-wave{display:none!important}
+/* Retain native focus, disabled states, hit areas and existing menu behaviour. */
+body :is(.home-button,.business-button,.company-button,.program-button,.orv-hero-button,.v206-hero-cta,.v206-button,.site-cta,.contact-actions button,.orv-consult-float__link,.home-needs__node,.home-needs__prev,.home-needs__next,.journal-filter,.site-back-top){
+  transition:background-color .24s var(--orv-motion-ease),color .24s ease,border-color .24s ease,box-shadow .24s ease,scale .18s var(--orv-motion-ease),translate .18s var(--orv-motion-ease);
+}
+body :is(.home-button,.business-button,.company-button,.program-button,.orv-hero-button,.v206-hero-cta,.v206-button,.site-cta,.contact-actions button,.orv-consult-float__link,.home-needs__node,.home-needs__prev,.home-needs__next,.journal-filter,.site-back-top):not(:disabled):not([aria-disabled=true]):active{
+  scale:.982;translate:0 1px;
+}
+body .site-header{transition:background-color .28s ease,border-color .28s ease,box-shadow .28s ease}
+body .site-header .orv-nav-dropdown{transition:opacity .22s ease,visibility .22s ease,transform .28s var(--orv-motion-ease)}
+body .site-header .orv-nav-chevron,body .site-header .orv-nav-toggle{transition:transform .25s var(--orv-motion-ease),color .18s ease}
+body .site-header .site-menu-toggle .menu-icon,
+body .site-header .site-menu-toggle .menu-icon::before,
+body .site-header .site-menu-toggle .menu-icon::after{
+  transition:background-color .22s ease,transform .25s var(--orv-motion-ease),top .25s var(--orv-motion-ease)
+}
+body .site-mobile-menu.open{animation:orv-menu-enter .26s var(--orv-motion-ease) both}
+body .site-mobile-menu .orv-mobile-subnav:not([hidden]){animation:orv-menu-enter .22s var(--orv-motion-ease) both}
+@keyframes orv-menu-enter{from{opacity:.68;translate:0 -7px}to{opacity:1;translate:0 0}}
+body .orv-consult-float{transition:opacity .28s ease,visibility .28s ease,transform .34s var(--orv-motion-ease)}
+body #resortGallery img+img{transition:opacity .85s var(--orv-motion-ease)}
+body #resortGallery button::before{transition:background-color .2s ease,transform .24s var(--orv-motion-ease)}
+body #resortGallery button:active::before{transform:scale(.82)}
+/* Hover only on real hover-capable devices. Movement does not change document geometry. */
+@media(hover:hover) and (pointer:fine){
+  body .site-header :is(.orv-nav-direct,.orv-nav-parent):hover{color:#F3AA7C}
+  body :is(.home-button,.business-button,.company-button,.program-button,.orv-hero-button,.v206-hero-cta,.v206-button,.contact-actions button,.orv-consult-float__link):not(:disabled):not([aria-disabled=true]):hover{translate:0 -1px}
+  main :is(.home-capabilities>a,.business-related-grid>a,.v206-directory>a,.record-links>a,.program-choice-card,.journal-card){transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease}
+  main :is(.home-capabilities>a,.business-related-grid>a,.v206-directory>a,.record-links>a):hover{background-color:#F7F8FA}
+  main :is(.home-text-link,.business-text-link,.company-text-link,.program-text-link,.v206-link,.orv-hero-link){transition:color .2s ease,text-decoration-color .2s ease}
+  main :is(.home-text-link,.business-text-link,.company-text-link,.program-text-link,.v206-link,.orv-hero-link):hover{color:#A54C21}
+  main :is(.journal-card__media,.home-concept-visuals__item figure,.v206-image-examples__grid>figure,.home-history__image,.portfolio-feature>figure,.portfolio-photo--coast){overflow:hidden}
+  main :is(.journal-card__media,.home-concept-visuals__item figure,.v206-image-examples__grid>figure,.home-history__image,.portfolio-feature>figure,.portfolio-photo--coast) img{transition:scale .65s var(--orv-motion-ease)}
+  main :is(.journal-card:hover .journal-card__media,.home-concept-visuals__item:hover figure,.v206-image-examples__grid>figure:hover,.home-history__image:hover,.portfolio-feature>figure:hover,.portfolio-photo--coast:hover) img{scale:1.022}
+}
+@media(any-pointer:coarse) and (hover:none){
+  .orv-pointer-dot,.orv-pointer-wave{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  html.orv-brand-intro .orv-brand-splash,.orv-pointer-dot,.orv-pointer-wave{display:none!important}
+  body .site-mobile-menu.open,body .site-mobile-menu .orv-mobile-subnav:not([hidden]){animation:none!important}
+  body :is(.home-button,.business-button,.company-button,.program-button,.orv-hero-button,.v206-hero-cta,.v206-button,.site-cta,.contact-actions button,.orv-consult-float,.orv-consult-float__link,.home-needs__node,.home-needs__prev,.home-needs__next,.journal-filter,.site-back-top,.site-header,.orv-nav-dropdown,.orv-nav-chevron,.orv-nav-toggle,.menu-icon,.menu-icon::before,.menu-icon::after){transition:none!important}
+  body :is(.home-button,.business-button,.company-button,.program-button,.orv-hero-button,.v206-hero-cta,.v206-button,.site-cta,.contact-actions button,.orv-consult-float__link,.home-needs__node,.home-needs__prev,.home-needs__next,.journal-filter,.site-back-top){translate:none!important;scale:none!important}
+  main img,body #resortGallery img+img,body #resortGallery button::before{transition:none!important;scale:none!important}
+}

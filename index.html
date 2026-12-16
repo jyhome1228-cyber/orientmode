@@ -122,18 +122,12 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
 @keyframes axisReplay{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 }
 </style>
+<link rel="stylesheet" href="./assets/css/site-motion-polish-2026.css?v=20261216-motion1">
+<script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).get('maintenance-preview')==='1'||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;var k='orv-brand-entry-20261216';if(sessionStorage.getItem(k)==='1')return;sessionStorage.setItem(k,'1');document.documentElement.classList.add('orv-brand-intro')}catch(_){}})();</script>
 </head>
 <body class="orv-home">
+<div class="orv-brand-splash" id="orvBrandSplash" style="display:none"><img src="./assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="125" height="26" fetchpriority="high" decoding="async"><button class="orv-brand-splash__skip" type="button" aria-label="로고 인트로 건너뛰기">건너뛰기</button></div>
 <a class="skip" href="#main">본문 바로가기</a>
-<div class="orv-opening orv-booking-intro" id="orvOpening" role="region" aria-label="오리엔티브 브랜드 인트로" hidden inert aria-hidden="true" style="display:none">
- <button class="orv-opening__skip" id="orvIntroSkip" type="button" aria-label="인트로 건너뛰기">SKIP </button>
- <div class="orv-booking-intro__end" aria-label="이제 당신의 숙소가 달라질 차례, 오리엔티브에서.">
-  <p class="orv-booking-intro__message">이제 당신의 숙소가<br>달라질 차례, <em>오리엔티브에서.</em></p>
- </div>
- <div class="orv-booking-intro__logo-stage" aria-label="ORIENTIVE">
-  <img src="./assets/images/orientive-logo-white.svg?v=20261216-brand" class="orv-opening__logo" alt="ORIENTIVE" width="428" height="73">
- </div>
-</div>
 <header class="header site-header is-home at-top" id="header"><a href="./" class="site-logo" aria-label="ORIENTIVE 홈"><img src="./assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="428" height="73" decoding="async"></a><nav class="site-nav" aria-label="주요 메뉴"><a href="./about/">ABOUT</a><a href="./business/">BUSINESS</a><a href="./performance/">PERFORMANCE</a><a href="./portfolio/">PORTFOLIO</a><a href="./solutions/">SOLUTIONS</a><a href="./contact/" class="site-cta">무료 진단 신청</a></nav><button class="hamb site-menu-toggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="메뉴 열기"><span class="menu-icon" aria-hidden="true"></span></button></header>
 <nav class="overlaymenu site-mobile-menu" id="mobileNav" aria-label="모바일 메뉴" aria-hidden="true"><a href="./about/">ABOUT</a><a href="./business/">BUSINESS</a><a href="./performance/">PERFORMANCE</a><a href="./portfolio/">PORTFOLIO</a><a href="./solutions/">SOLUTIONS</a><a href="./contact/" class="menu-contact">CONTACT</a></nav>
 <main id="main" class="home-main" tabindex="-1">
@@ -422,7 +416,6 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
  </div>
 </footer>
 <script defer src="./assets/js/navigation.js?v=20261216-public1"></script>
-<script defer src="./assets/js/motion-2026.js?v=20261214-v319"></script>
 <script defer src="./assets/js/home-needs-2026.js?v=20261216-copy4"></script>
 <script defer src="./assets/js/home-evidence-2026.js?v=20261216-stable1"></script>
 <script defer src="./assets/js/sitemap-dropdown-2026.js?v=20261215-v348"></script>
@@ -431,7 +424,7 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
  const root=document.querySelector('#resortGallery');
  const slides=[...root.querySelectorAll('img')], dots=[...root.querySelectorAll('button')];
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let index=0,timer,pending=null;
+ let index=0,timer,pending=null,hovering=false;
  function show(next){
   pending=null;
   index=next;
@@ -449,7 +442,7 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
  }
  function sync(){
   clearInterval(timer);
-  if(!motion.matches&&!document.hidden)timer=setInterval(advance,5500);
+  if(!motion.matches&&!document.hidden&&!hovering&&!root.contains(document.activeElement))timer=setInterval(advance,5500);
  }
  slides.forEach((img,i)=>{
   dots[i].onclick=()=>{
@@ -470,6 +463,10 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
  root.querySelector('.gallery-dots').hidden=false;
  motion.addEventListener('change',sync);
  document.addEventListener('visibilitychange',sync);
+ root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;sync()}});
+ root.addEventListener('pointerleave',()=>{hovering=false;sync()});
+ root.addEventListener('focusin',sync);
+ root.addEventListener('focusout',()=>setTimeout(sync,0));
  show(0);
  if(dots[0].disabled)advance();
  sync();
@@ -482,5 +479,6 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
  },{threshold:.12});
  observer.observe(grid);
 })();</script>
+<script defer src="./assets/js/site-motion-polish-2026.js?v=20261216-motion1"></script>
 </body>
 </html>
