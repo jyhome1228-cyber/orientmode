@@ -330,3 +330,16 @@ body main#content.orv-v206 .v206-directory .v206-item li:first-child {
 @media(prefers-reduced-motion:reduce){
   body main#content.orv-v206 .v206-directory a.v206-item {transition:none}
 }
+
+
+/* 주요 업무 섹션은 제목만 표시: 불필요한 두 번째 컬럼 제거 */
+body.orv-business-detail #op-services .business-heading{
+ display:block!important;
+ margin-bottom:24px!important;
+}
+body.orv-business-detail #op-services .business-heading h2{
+ font-weight:600!important;
+}
+@media(max-width:760px){
+ body.orv-business-detail #op-services .business-heading{margin-bottom:18px!important}
+}
