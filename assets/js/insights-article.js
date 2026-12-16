@@ -11,7 +11,7 @@
  if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}
  if(!item){
   const title='콘텐츠를 찾을 수 없습니다 | ORIENTIVE Insights';
-  const description='요청하신 인사이트가 없습니다. 전체 인사이트에서 다른 콘텐츠를 살펴보세요.';
+  const description='해당 글을 찾을 수 없습니다.';
   document.title=title;
   canonical.href=origin+'/insights/';
   meta('robots','noindex,follow','name');
