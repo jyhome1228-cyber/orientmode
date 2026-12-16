@@ -74,6 +74,42 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
 @media(max-width:760px){#resortGallery img:first-child{aspect-ratio:16/9}#resortGallery .gallery-dots:not([hidden]){bottom:0}#resortGallery button{width:34px;height:44px}}
 @media(prefers-reduced-motion:reduce){#resortGallery img+img{transition:none}}
 </style>
+<style>
+/* HOME QA: stable historical figures and an explicit zero-based revenue scale. */
+body.orv-home .home-proof__numbers dd{display:flex!important;align-items:baseline!important;justify-content:flex-start;flex-wrap:nowrap!important;min-width:0;white-space:nowrap!important;font-variant-numeric:tabular-nums}
+body.orv-home .home-proof__numbers dd>*{flex:0 0 auto;animation:none!important;transform:none!important;transition:none!important}
+body.orv-home .home-proof__numbers dd strong{font-variant-numeric:tabular-nums;line-height:1.2!important}
+body.orv-home .home-revenue__scale{margin:22px 0 0;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#45515E}
+body.orv-home .home-revenue__plot{--orv-plot-height:200px;--orv-value-height:24px;--orv-month-height:26px;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:9px;align-items:start;margin:12px 0 0}
+body.orv-home .home-revenue__axis{position:relative;height:var(--orv-plot-height);margin-top:var(--orv-value-height);font-size:11px;color:#596779;line-height:1;font-variant-numeric:tabular-nums;text-align:right}
+body.orv-home .home-revenue__axis>span{position:absolute;right:0;top:0;transform:translateY(-50%)}
+body.orv-home .home-revenue__axis>span:nth-child(2){top:33.333333%}
+body.orv-home .home-revenue__axis>span:nth-child(3){top:66.666667%}
+body.orv-home .home-revenue__axis>span:nth-child(4){top:100%}
+body.orv-home .home-revenue__plot .home-revenue__chart{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(4px,1vw,16px);align-items:start;margin:0!important;padding:0!important;border:0;background:none;min-width:0}
+body.orv-home .home-revenue__plot .home-revenue__chart::before{content:"";position:absolute;pointer-events:none;z-index:0;top:var(--orv-value-height);height:var(--orv-plot-height);left:0;right:0;box-sizing:border-box;border-top:1px solid #DDE1E5;border-bottom:1px solid #B9C4D0;background:linear-gradient(to bottom,transparent calc(33.333333% - .5px),#E0E5E9 calc(33.333333% - .5px),#E0E5E9 calc(33.333333% + .5px),transparent calc(33.333333% + .5px),transparent calc(66.666667% - .5px),#E0E5E9 calc(66.666667% - .5px),#E0E5E9 calc(66.666667% + .5px),transparent calc(66.666667% + .5px))}
+body.orv-home .home-revenue__plot .home-revenue__month{position:relative;z-index:1;display:grid;grid-template-rows:var(--orv-value-height) var(--orv-plot-height) var(--orv-month-height);justify-items:center;align-items:end;gap:0;min-width:0}
+body.orv-home .home-revenue__plot .home-revenue__value{align-self:center;font-size:12px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.orv-home .home-revenue__plot .home-revenue__track{display:block;height:var(--orv-plot-height);width:min(68%,52px);min-width:0;background:transparent}
+body.orv-home .home-revenue__plot .home-revenue__label{align-self:center;padding:0;font-size:12px;line-height:1.4}
+body.orv-home .home-revenue__plot .home-revenue__bar{background:#96A7B8}
+body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__bar{background:#A54C21}
+@media(max-width:760px){
+ body.orv-home .home-proof__numbers>div:last-child dd{justify-content:flex-end}
+ body.orv-home .home-proof__numbers dd{gap:3px!important}
+ body.orv-home .home-revenue__highlights strong{overflow-wrap:normal;word-break:keep-all}
+ body.orv-home .home-revenue__scale{font-size:11px;margin-top:17px}
+ body.orv-home .home-revenue__plot{--orv-plot-height:128px;--orv-value-height:23px;--orv-month-height:24px;grid-template-columns:23px minmax(0,1fr);column-gap:5px;margin-top:10px}
+ body.orv-home .home-revenue__axis{font-size:9px}
+ body.orv-home .home-revenue__plot .home-revenue__chart{gap:3px}
+ body.orv-home .home-revenue__plot .home-revenue__value{font-size:10px}
+ body.orv-home .home-revenue__plot .home-revenue__label{font-size:10px}
+ body.orv-home .home-revenue__plot .home-revenue__track{width:76%}
+ body.orv-home .home-revenue__plot .home-revenue__bar{transition:none!important;transform:none!important}
+}
+@media(max-width:380px){body.orv-home .home-revenue__plot .home-revenue__value{font-size:9px}body.orv-home .home-revenue__plot{column-gap:4px;grid-template-columns:21px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){body.orv-home .home-revenue__plot .home-revenue__bar{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body class="orv-home">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -151,7 +187,7 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
           <div class="home-history__story">
             <span class="home-history__year">2011 · 평창</span>
             <h3>평창 오리엔트리조트 인수</h3>
-            <p>2011년 평창 오리엔트리조트를 인수했습니다.<br>객실과 부대시설을 운영하며 회원제 숙박 상품을 판매했습니다.</p>
+            <p>2011년 평창 오리엔트리조트를 인수했습니다.<br>객실과 부대시설을 운영하며 회원제 숙박상품 판매를 병행했습니다.</p>
             <p class="home-history__fact"><strong>167</strong>실 <small>2011년 인수 당시 규모</small></p>
             
           </div>
@@ -159,11 +195,11 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
         </article>
         <article class="home-history__entry home-history__entry--photo home-history__entry--featured">
           <div class="home-history__story">
-            <span class="home-history__year">2025–2026 · 태안</span>
+            <span class="home-history__year">2024 · 태안</span>
             <h3>태안 오션더힐 인수·운영</h3>
             <p>2024년 태안 캐리비안리조트를 인수했습니다.<br>시설을 정비한 뒤 2025년 오션더힐을 개장했습니다.</p>
             <p class="home-history__fact"><small>17개월 누적매출</small><strong>약 12</strong>억 원</p>
-            <p class="home-history__fine">2025.05–2026.09 · 2025년 5월 부분 집계 포함 · 증가율이 아닌 누적매출</p>
+            <p class="home-history__fine">2025.05–2026.09 (17개월 누적, 2025년 5월 부분 집계 포함)</p>
             
           </div>
           <figure class="home-history__image"><img src="./assets/images/operations/taean-dusk.jpg" alt="태안 오션더힐 숙박시설 전경" width="1920" height="1080" loading="lazy" decoding="async"></figure>
@@ -172,12 +208,14 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
       <div class="home-revenue" aria-labelledby="home-revenue-title">
   <div class="home-revenue__heading"><div><h3 id="home-revenue-title">태안 오션더힐 월별 운영 매출</h3><p>태안 오션더힐 2026년 1~9월 월별 매출 · 단위: 백만 원</p></div></div>
   <div class="home-revenue__highlights" aria-label="태안 운영 기록 요약">
-    <div><span>2026년 1~9월 매출 합계</span><strong data-revenue-count="637035212" data-count-unit="won">637,035,212<small>원</small></strong></div>
+    <div><span>2026년 1~9월 매출 합계</span><strong>637,035,212<small>원</small></strong></div>
     <div><span>해당 기간 최고 매출 월</span><strong>8월 <em>113,112,340원</em></strong></div>
     <div><span>집계 기준</span><strong>월별 실매출 기록 <em>2026.01–09</em></strong></div>
   </div>
-  <div class="home-revenue__scale"><span>매출 · 백만 원</span><span>150</span></div>
-  <figure class="home-revenue__chart" role="img" aria-label="태안 오션더힐 2026년 월별 매출. 1월 55.7, 2월 46.6, 3월 48.7, 4월 72.9, 5월 95.4, 6월 68.0, 7월 92.3, 8월 113.1, 9월 44.4백만 원. 계절에 따라 변동하며 지속 상승을 의미하지 않습니다.">
+  <div class="home-revenue__scale"><span>매출액 (백만 원)</span><span>세로축 0–150</span></div>
+  <div class="home-revenue__plot">
+    <div class="home-revenue__axis" aria-hidden="true"><span>150</span><span>100</span><span>50</span><span>0</span></div>
+  <figure class="home-revenue__chart" role="img" aria-label="태안 오션더힐 2026년 월별 매출. 세로축 0~150백만 원. 1월 55.7, 2월 46.6, 3월 48.7, 4월 72.9, 5월 95.4, 6월 68.0, 7월 92.3, 8월 113.1, 9월 44.4백만 원. 계절에 따라 변동하며 지속 상승을 의미하지 않습니다.">
     <div class="home-revenue__month" tabindex="0" title="1월 매출 55,654,339원"><span class="home-revenue__value">55.7</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:37.1%"></span></span><span class="home-revenue__label">1월</span></div>
     <div class="home-revenue__month" title="2월 매출 46,554,650원"><span class="home-revenue__value">46.6</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:31%"></span></span><span class="home-revenue__label">2월</span></div>
     <div class="home-revenue__month" title="3월 매출 48,712,079원"><span class="home-revenue__value">48.7</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:32.5%"></span></span><span class="home-revenue__label">3월</span></div>
@@ -188,6 +226,7 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
     <div class="home-revenue__month is-peak" tabindex="0" title="8월 매출 113,112,340원"><span class="home-revenue__value">113.1</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:75.4%"></span></span><span class="home-revenue__label">8월</span></div>
     <div class="home-revenue__month" title="9월 매출 44,378,100원"><span class="home-revenue__value">44.4</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:29.6%"></span></span><span class="home-revenue__label">9월</span></div>
   </figure>
+  </div>
   
   <p class="home-revenue__note">월별 매출 기록이며 특정 운영 개선에 따른 증가율을 뜻하지 않습니다.</p>
 </div>
@@ -356,8 +395,8 @@ body .home-main .home-history__story h3{font-size:clamp(21px,1.8vw,27px);line-he
 </footer>
 <script defer src="./assets/js/navigation.js?v=20261216-analytics1"></script>
 <script defer src="./assets/js/motion-2026.js?v=20261214-v319"></script>
-<script defer src="./assets/js/home-needs-2026.js?v=20261216-copy3"></script>
-<script defer src="./assets/js/home-evidence-2026.js?v=20261215-v334"></script>
+<script defer src="./assets/js/home-needs-2026.js?v=20261216-copy4"></script>
+<script defer src="./assets/js/home-evidence-2026.js?v=20261216-stable1"></script>
 <script defer src="./assets/js/sitemap-dropdown-2026.js?v=20261215-v348"></script>
 <script defer src="./assets/js/site-consult-float-2026.js?v=20261216-copy1"></script>
 <script>(()=>{
