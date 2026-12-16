@@ -284,3 +284,20 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   html { scroll-behavior: auto; }
   .program-button { transition: none; }
 }
+
+
+/* Sales deck consistency: tier inclusion, reports and correct check-in cadence */
+.program-choice-card__cadence,.program-included-note{
+  display:block;margin:16px 0 10px!important;
+  font-size:14px!important;line-height:1.65!important;
+  font-weight:620!important;color:#a54c21!important;letter-spacing:-.02em;
+}
+.program-choice-card__cadence{margin-top:auto!important;padding-top:14px}
+.program-choice-card__list{margin-bottom:0}
+.program-choice-card .program-choice-card__footer{margin-top:8px}
+.program-detail .program-included-note{margin-top:18px!important;margin-bottom:3px!important}
+.program-detail .program-included-note+.program-fee{margin-top:12px!important}
+.program-comparison .program-table td[colspan="3"]{text-align:center;font-weight:560;color:#102635}
+@media(max-width:760px){
+  .program-choice-card__cadence,.program-detail .program-included-note{font-size:13.5px!important}
+}
