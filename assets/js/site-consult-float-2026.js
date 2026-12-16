@@ -15,10 +15,10 @@
  popup.setAttribute('aria-label','숙박시설 초기 진단 안내');
  popup.innerHTML=`<div class="orv-consult-float__inner">
   <div class="orv-consult-float__intro">
-   <p class="orv-consult-float__title">우리 숙소, 어디부터 개선할까요?</p>
-   <p class="orv-consult-float__note">예약·매출·운영, 지금 필요한 개선점을 찾아보세요.</p>
+   <p class="orv-consult-float__title">숙박시설 무료 초기 진단</p>
+   <p class="orv-consult-float__note">시설 현황을 제출하면 진단 대상 여부를 안내합니다.</p>
   </div>
-  <a class="orv-consult-float__link" href="${link.pathname+link.search}">진단 신청하기 <span aria-hidden="true">↗</span></a>
+  <a class="orv-consult-float__link" href="${link.pathname+link.search}">무료 진단 신청</a>
  </div>
  <button class="orv-consult-float__close" type="button" aria-label="상담 안내 닫기">×</button>`;
  popup.querySelector('button')?.addEventListener('click',()=>{
