@@ -1,0 +1,257 @@
+/* ORIENTIVE / 2026-12-16: mobile content hierarchy and line wrapping.
+   The site's core facts and program conditions remain in HTML. */
+@media (max-width:760px){
+  /* Homepage: two compact headline lines rather than four oversized rows. */
+  body.orv-home .home-shell{width:calc(100% - 40px)!important;min-width:0}
+  body.orv-home .home-hero .home-hero__intro{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:15px!important;padding-block:25px 27px!important;align-items:start!important;
+  }
+  body.orv-home .home-hero .home-hero__intro h1{
+    margin:0!important;max-width:100%!important;
+    font-size:clamp(20px,5.45vw,24px)!important;line-height:1.4!important;
+    font-weight:630!important;letter-spacing:-.05em!important;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  body.orv-home .home-hero .home-hero__intro h1 span{display:block!important}
+  body.orv-home .home-hero .home-hero__intro h1 span+span{margin-top:4px}
+  body.orv-home .home-hero__detail{min-width:0}
+  body.orv-home .home-hero__detail>p{
+    font-size:14px!important;line-height:1.73!important;letter-spacing:-.025em;
+    margin:0 0 16px!important;max-width:560px;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  body.orv-home .home-hero .home-actions{gap:8px!important}
+  body.orv-home .home-hero .home-actions .home-button{min-height:42px;font-size:12.5px;padding:10px 12px}
+  body.orv-home .home-hero__evidence{margin-top:18px!important}
+  body.orv-home .home-hero__evidence>a{padding-top:12px}
+  body.orv-home .home-hero__evidence strong{font-size:clamp(19px,5.3vw,24px)!important}
+  body.orv-home .home-hero__evidence span{font-size:10px!important;line-height:1.5}
+  body.orv-home .home-section-heading h2,body.orv-home .home-proof__top h2{
+    font-size:clamp(20px,5.4vw,24px)!important;line-height:1.4!important;
+    font-weight:620!important;letter-spacing:-.04em!important;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  body.orv-home .home-section-heading p{font-size:14px!important;line-height:1.7!important}
+  body.orv-home .home-proof{padding:33px 0 35px!important}
+  body.orv-home .home-proof__top{display:block!important}
+  body.orv-home .home-proof__top>p{font-size:12px!important;line-height:1.65!important;margin-top:10px;max-width:none}
+  body.orv-home .home-proof__numbers{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:15px 17px!important;margin:22px 0 0!important;
+  }
+  body.orv-home .home-proof__numbers>div{min-width:0;padding:12px 0 1px!important;border-top:1px solid #cbd2d9}
+  body.orv-home .home-proof__numbers dt{
+    min-height:0!important;font-size:12px!important;line-height:1.55!important;
+    letter-spacing:-.015em;word-break:keep-all;
+  }
+  body.orv-home .home-proof__numbers dd{
+    margin:8px 0 5px!important;min-height:0!important;gap:3px!important;
+    white-space:nowrap;align-items:baseline;
+  }
+  body.orv-home .home-proof__numbers dd strong{
+    font-size:clamp(24px,7vw,31px)!important;line-height:1.2!important;
+    font-weight:650!important;letter-spacing:-.06em!important;
+  }
+  body.orv-home .home-proof__numbers>div:nth-child(4) dd strong{font-size:clamp(22px,6vw,28px)!important}
+  body.orv-home .home-proof__numbers dd span,body.orv-home .home-proof__numbers dd em{font-size:12px!important}
+  body.orv-home .home-proof__numbers small{
+    color:#6b7785;font-size:11.5px!important;line-height:1.55!important;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  /* Fifth fact becomes a horizontal full-width item rather than an orphan box. */
+  body.orv-home .home-proof__numbers>div:last-child{
+    grid-column:1/-1!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    gap:1px 14px!important;align-items:center;padding:13px 0 0!important;
+  }
+  body.orv-home .home-proof__numbers>div:last-child dt{grid-column:1;grid-row:1}
+  body.orv-home .home-proof__numbers>div:last-child dd{
+    grid-column:2;grid-row:1/span 2;margin:0!important;justify-content:flex-end
+  }
+  body.orv-home .home-proof__numbers>div:last-child small{grid-column:1;grid-row:2}
+  body.orv-home .home-history__story h3{
+    font-size:21px!important;line-height:1.4!important;letter-spacing:-.04em!important;
+  }
+  body.orv-home .home-history__story>p:not(.home-history__fact):not(.home-history__fine){
+    font-size:13.5px!important;line-height:1.7!important;
+  }
+  body.orv-home .home-history__entry{padding:22px 0!important;gap:12px!important}
+  body.orv-home .home-history__year{font-size:11px!important}
+  body.orv-home .home-history__story .home-text-link{font-size:12px!important}
+
+  /* ABOUT: compact history rows; date + heading share the line. */
+  body.orv-company-page .company-about .company-hero{padding-block:26px 31px!important}
+  body.orv-company-page .company-about .company-hero h1{
+    font-size:clamp(22px,5.8vw,26px)!important;
+    line-height:1.4!important;font-weight:630!important;
+    letter-spacing:-.045em!important;word-break:keep-all;overflow-wrap:break-word;
+  }
+  body.orv-company-page .company-about .company-heading h2{
+    font-size:clamp(20px,5.4vw,24px)!important;line-height:1.42!important;
+    font-weight:610!important;letter-spacing:-.04em!important;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  body.orv-company-page .company-about .company-hero p,
+  body.orv-company-page .company-about .company-heading>p{
+    font-size:14px!important;line-height:1.72!important;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  body.orv-company-page .company-about .company-heading{margin-bottom:18px!important}
+  body.orv-company-page .company-about .company-section{padding-block:38px!important}
+  body.orv-company-page .company-about .company-story{
+    margin-top:23px!important;padding:20px 18px!important;border-radius:3px!important;
+  }
+  body.orv-company-page .company-about .company-story>h3{font-size:18px!important;line-height:1.5!important}
+  body.orv-company-page .company-about .company-history{
+    margin:0!important;padding:0!important;
+  }
+  body.orv-company-page .company-about .company-history>li,
+  body.orv-company-page .company-about .company-history>li:last-child{
+    display:grid!important;grid-template-columns:83px minmax(0,1fr)!important;
+    gap:7px 13px!important;align-items:baseline!important;padding:16px 0 18px!important;
+  }
+  body.orv-company-page .company-about .company-history time{
+    grid-column:1;grid-row:1;min-width:0;
+    font-size:12.5px!important;line-height:1.5!important;font-weight:640!important;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.025em;white-space:nowrap;
+  }
+  body.orv-company-page .company-about .company-history h3{
+    grid-column:2;grid-row:1;margin:0!important;min-width:0;
+    font-size:15.5px!important;line-height:1.45!important;font-weight:620!important;
+    letter-spacing:-.03em;word-break:keep-all;
+  }
+  body.orv-company-page .company-about .company-history p,
+  body.orv-company-page .company-about .company-history>li>p{
+    grid-column:1/-1!important;grid-row:2!important;
+    margin:0!important;max-width:none!important;
+    font-size:13.5px!important;line-height:1.65!important;
+    color:#536170;word-break:keep-all;overflow-wrap:break-word;
+  }
+  body.orv-company-page .company-about .company-future{
+    margin-top:19px!important;padding:19px 18px!important;gap:10px!important;
+    border-radius:2px!important;
+  }
+  body.orv-company-page .company-about .company-future h3{font-size:17px!important;line-height:1.5}
+  body.orv-company-page .company-about .company-future p{font-size:13.5px!important;line-height:1.68!important}
+
+  /* Program details: short headings, inline review/direction, and less vertical repetition. */
+  body.orv-programs .program-main.program-detail .program-hero{padding:28px 0 29px!important}
+  body.orv-programs .program-main.program-detail .program-hero-grid{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:22px!important;
+  }
+  body.orv-programs .program-main.program-detail h1{
+    font-size:clamp(22px,5.8vw,26px)!important;line-height:1.4!important;
+    font-weight:630!important;letter-spacing:-.04em!important;
+  }
+  body.orv-programs .program-main.program-detail h2{
+    font-size:21px!important;line-height:1.45!important;
+    font-weight:620!important;letter-spacing:-.035em!important;
+  }
+  body.orv-programs .program-main.program-detail .program-lead{
+    margin-top:11px!important;font-size:14px!important;line-height:1.72!important;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  body.orv-programs .program-main.program-detail .program-fee{margin-top:17px!important}
+  body.orv-programs .program-main.program-detail .program-actions{margin-top:18px!important}
+  body.orv-programs .program-main.program-detail .program-fit{
+    margin:0!important;padding:16px 0 0!important;
+    border:0!important;border-top:1px solid #d6dfe5!important;
+    background:transparent!important;border-radius:0!important;box-shadow:none!important;
+  }
+  body.orv-programs .program-main.program-detail .program-fit h2{
+    font-size:16px!important;margin:0 0 10px!important;font-weight:630!important;
+  }
+  body.orv-programs .program-main.program-detail .program-fit .program-list li{
+    font-size:13px!important;line-height:1.6!important;margin-top:7px!important;
+  }
+  body.orv-programs .program-main.program-detail .program-section{padding-block:31px!important}
+  body.orv-programs .program-main.program-detail .program-section-heading{
+    margin-bottom:17px!important;
+  }
+  body.orv-programs .program-main.program-detail .program-works{border-top:1px solid #bcc8d3!important}
+  body.orv-programs .program-main.program-detail .program-work{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;padding:19px 0!important;margin:0!important;
+    border-bottom:1px solid #dce3e9!important;
+  }
+  body.orv-programs .program-main.program-detail .program-work h3{
+    font-size:17px!important;font-weight:630!important;line-height:1.46!important;
+    letter-spacing:-.03em!important;margin:0!important;
+  }
+  body.orv-programs .program-main.program-detail .program-work__review .program-list{
+    margin:0!important;padding:0!important;
+  }
+  body.orv-programs .program-main.program-detail .program-work__review .program-list li{
+    font-size:13.5px!important;line-height:1.65!important;margin-top:6px!important;
+    color:#455767!important;word-break:keep-all;
+  }
+  body.orv-programs .program-main.program-detail .program-field-label{
+    position:absolute!important;width:1px!important;height:1px!important;
+    padding:0!important;margin:-1px!important;overflow:hidden!important;
+    clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;
+  }
+  body.orv-programs .program-main.program-detail .program-work__direction{
+    margin:2px 0 0!important;padding:11px 0 0!important;
+    background:transparent!important;border:0!important;
+    border-top:1px dashed #e2e8ed!important;min-width:0;
+  }
+  body.orv-programs .program-main.program-detail .program-work__direction p{
+    font-size:13.5px!important;line-height:1.66!important;color:#4c5b69!important;
+  }
+  body.orv-programs .program-main.program-detail .program-process{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:19px 14px!important;
+  }
+  body.orv-programs .program-main.program-detail .program-process li{
+    padding:11px 0 0!important;
+  }
+  body.orv-programs .program-main.program-detail .program-process h3{
+    font-size:15.5px!important;line-height:1.5!important;margin:0 0 6px!important;
+    font-weight:620!important;
+  }
+  body.orv-programs .program-main.program-detail .program-process p{
+    font-size:13px!important;line-height:1.6!important;
+  }
+  body.orv-programs .program-main.program-detail .program-agreement-grid{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:24px!important;
+  }
+  body.orv-programs .program-main.program-detail .program-contract>h2,
+  body.orv-programs .program-main.program-detail .program-preparation>h2{
+    font-size:20px!important;margin-bottom:15px!important;
+  }
+  body.orv-programs .program-main.program-detail .program-terms>div{
+    display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;
+    gap:13px!important;padding:12px 0!important;
+  }
+  body.orv-programs .program-main.program-detail .program-terms dt{
+    font-size:12.5px!important;line-height:1.6!important;
+    font-weight:610!important;color:#23374a;
+  }
+  body.orv-programs .program-main.program-detail .program-terms dd{
+    font-size:13.5px!important;line-height:1.66!important;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  body.orv-programs .program-main.program-detail .program-preparation .program-list li{
+    font-size:13.5px!important;line-height:1.65!important;margin-top:9px!important;
+  }
+  body.orv-programs .program-main.program-detail .program-close{padding-block:28px!important}
+  body.orv-programs .program-main.program-detail .program-close h2{font-size:20px!important}
+  body.orv-programs .program-main.program-detail .program-close p{
+    font-size:13.5px!important;line-height:1.65!important;
+  }
+}
+/* Small devices: keep facts and chronology readable without horizontal overflow. */
+@media(max-width:360px){
+  body.orv-home .home-shell{width:calc(100% - 32px)!important}
+  body.orv-home .home-hero .home-hero__intro h1{font-size:20px!important}
+  body.orv-home .home-proof__numbers{column-gap:12px!important}
+  body.orv-home .home-proof__numbers>div:nth-child(4) dd strong{font-size:22px!important}
+  body.orv-home .home-proof__numbers dd strong{font-size:25px!important}
+  body.orv-programs .program-main.program-detail .program-process{
+    grid-template-columns:minmax(0,1fr)!important;gap:11px!important;
+  }
+}
