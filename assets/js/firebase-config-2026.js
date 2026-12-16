@@ -1,12 +1,10 @@
-/* Firebase WEB configuration. All fields below are public identifiers, never a service-account key.
-   Firebase console > Project settings > Your apps > Web app > firebaseConfig.
-   Leave empty until the project, Authentication, Firestore, App Check, functions and rules are deployed. */
 export const firebaseConfig = Object.freeze({
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: "",
-  messagingSenderId: "",
+  apiKey: "AIzaSyC5lfj27dB232Oc6QkJugHOgqXJ9M4wUJ0",
+  authDomain: "orientive.firebaseapp.com",
+  projectId: "orientive",
+  storageBucket: "orientive.firebasestorage.app",
+  messagingSenderId: "276081614287",
+  appId: "1:276081614287:web:f2e60fb646325a892186ba",
   measurementId: ""
 });
-export const appCheckSiteKey = ""; // App Check reCAPTCHA Enterprise public site key
+export const appCheckSiteKey = "";
