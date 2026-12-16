@@ -268,3 +268,90 @@ body main#content.orv-v206 .v206-image-examples__grid>figure>img{
   body .business-main .business-property>.business-text-link{margin-top:0}
   body main#content.orv-v206 .v206-image-examples__grid{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Editorial QA pass: readable clauses, figures and four-stage outputs. */
+body main :is(p,dd){
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  text-wrap:pretty;
+}
+body main br.orv-sentence-break{display:inline!important}
+@media(max-width:760px){
+  body main br.orv-clause-break{display:none!important}
+}
+/* A full-width performance highlight: metric and historical caveat have separate aligned columns. */
+body .company-performance .record-peak{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  align-items:center;gap:24px 40px;padding:26px 30px;
+}
+body .company-performance .record-peak>div{
+  display:grid;grid-template-columns:max-content minmax(0,1fr);
+  align-items:baseline;gap:7px 15px;min-width:0;
+}
+body .company-performance .record-peak>div>span{grid-column:1/-1;color:#425363}
+body .company-performance .record-peak strong{
+  margin:0!important;font-size:clamp(23px,2.2vw,32px)!important;
+  font-weight:620;line-height:1.35;letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+body .company-performance .record-peak time{margin:0!important;font-size:13px;white-space:nowrap}
+body .company-performance .record-peak>p{
+  margin:0!important;padding:4px 0 4px 27px;
+  border-left:1px solid #cdd6df;max-width:none;line-height:1.75;
+}
+@media(max-width:900px){
+  body .company-performance .record-peak>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  body .company-performance .record-peak{grid-template-columns:minmax(0,1fr);gap:17px;padding:20px}
+  body .company-performance .record-peak>div{grid-template-columns:max-content minmax(0,1fr)}
+  body .company-performance .record-peak>p{padding:13px 0 0;border-left:0;border-top:1px solid #cdd6df;font-size:13.5px}
+}
+@media(max-width:380px){body .company-performance .record-peak>div{grid-template-columns:minmax(0,1fr)}}
+/* Shared process components: align all separators and deliverables, including overview & detail. */
+body main :is(.home-process__steps,.program-process){
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+}
+body main :is(.home-process__steps,.program-process)>li{
+  display:flex!important;flex-direction:column;min-width:0;
+  padding-top:16px!important;border-top:1px solid #b9c4cd;
+}
+body main :is(.home-process__steps,.program-process)>li>p{
+  flex:1;margin:0 0 17px!important;
+}
+body main :is(.home-process__steps,.program-process)>li>.orv-step-output{
+  display:block!important;margin:0!important;padding:11px 0 0!important;
+  min-height:0!important;border:0!important;border-top:1px solid #dbe2e8!important;
+  background:transparent!important;color:#a54c21!important;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+@supports(grid-template-rows:subgrid){
+  body main :is(.home-process__steps,.program-process)>li{
+    display:grid!important;grid-row:span 4;grid-template-rows:subgrid;
+    row-gap:10px;
+  }
+  body main :is(.home-process__steps,.program-process)>li>:is(.orv-process-index,h3,p){
+    margin:0!important;
+  }
+  body main :is(.home-process__steps,.program-process)>li>p{padding-bottom:7px}
+}
+@media(max-width:1060px){
+  body main :is(.home-process__steps,.program-process){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px;
+  }
+}
+@media(max-width:500px){
+  body main :is(.home-process__steps,.program-process){grid-template-columns:minmax(0,1fr)!important}
+}
+body .company-portfolio .portfolio-stage-grid>article{min-width:0}
+body .company-portfolio .portfolio-stage-grid>article>p:not(.company-eyebrow){line-height:1.8}
+body .company-portfolio .portfolio-project-body>div{min-width:0}
+@supports(grid-template-rows:subgrid){
+  @media(min-width:761px){
+    body .company-portfolio .portfolio-stage-grid>article{
+      display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:10px;
+    }
+    body .company-portfolio .portfolio-stage-grid>article>:is(h3,p){margin:0!important}
+  }
+}
