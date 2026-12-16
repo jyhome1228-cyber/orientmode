@@ -14,7 +14,7 @@
     {q:'평일·비수기 객실 판매',d:'시즌별 수요와 채널별 실적을 분석해 평일·비수기 상품을 기획합니다.',s:'GROWTH · 판매 구조 개선',url:'./solutions/middle/'},
     {q:'객실 요금 산정',d:'객실 유형과 요일별 수요, 채널 수수료를 비교해 객실 요금을 제안합니다.',s:'GROWTH · 판매 구조 개선',url:'./solutions/middle/'},
     {q:'예약채널 콘텐츠와 후기 관리',d:'객실 사진과 소개 문구를 점검하고 후기 대응 기준을 정합니다.',s:'BASIC · 온라인 환경 진단',url:'./solutions/basic/'},
-    {q:'재방문 고객 관리',d:'회원 전용 상품과 방문 캠페인, 재방문 혜택을 검토합니다.',s:'PREMIUM · 고객 접점 확대',url:'./solutions/premium/'}
+    {q:'재방문 고객 관리',d:'회원 전용 상품과 방문 캠페인, 재방문 혜택의 운영 방향을 제안합니다.',s:'PREMIUM · 고객 접점 확대',url:'./solutions/premium/'}
   ];
   let active=0;
   function draw(index){
