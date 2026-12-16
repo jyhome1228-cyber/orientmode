@@ -60,10 +60,11 @@ exports.recordVisit=onCall({region:REGION,enforceAppCheck:true,secrets:[secret],
   const snaps=await Promise.all([viewMark,...markRefs.map(x=>x.ref)].map(ref=>tx.get(ref)));
   if(snaps[0].exists)return false;
   const now=FieldValue.serverTimestamp();
-  tx.create(viewMark,{createdAt:now,period:periods.day});
+  const expiresAt=Timestamp.fromMillis(Date.now()+400*24*60*60*1000);
+  tx.create(viewMark,{createdAt:now,expiresAt,period:periods.day});
   markRefs.forEach((m,i)=>{
    const unseen=!snaps[i+1].exists;
-   if(unseen)tx.create(m.ref,{createdAt:now,period:m.key});
+   if(unseen)tx.create(m.ref,{createdAt:now,expiresAt,period:m.key});
    const stat=db.collection("visit_stats").doc(m.type+"_"+m.key);
    const update={period:m.type,start:m.key,updatedAt:now,
      sessions:FieldValue.increment(unseen?1:0),views:FieldValue.increment(1)};
