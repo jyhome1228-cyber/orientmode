@@ -46,3 +46,8 @@ body :is(main#content,main#main) :is(.home-proof__numbers dd,.portfolio-facts dd
 @media(max-width:349px){
   body :is(main#content,main#main) .orv-copy-keep{white-space:normal!important;overflow-wrap:break-word!important}
 }
+
+/* Keep protected units inline even in older page-specific hero rules. */
+body :is(main#content,main#main) :is(h1,h2,h3,h4,p,li,dd,dt,th,td,figcaption) span.orv-copy-keep{display:inline!important;white-space:nowrap!important;line-height:inherit!important}
+body :is(main#content,main#main) .orv-hero-lead>span.orv-copy-keep{display:inline!important}
+@media(max-width:349px){body :is(main#content,main#main) :is(h1,h2,h3,h4,p,li,dd,dt,th,td,figcaption) span.orv-copy-keep{white-space:normal!important;overflow-wrap:break-word!important}}
