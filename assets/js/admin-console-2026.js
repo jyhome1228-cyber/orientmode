@@ -189,18 +189,18 @@ async function refresh(){
  try{
   const [a,b]=await Promise.all([request('inquiries'),request('analytics')]);
   state.rows=a.inquiries;state.analytics=b.analytics;state.loaded=true;paint();
- }catch(error){state.loaded=false;paint();toast('Firebase 데이터를 불러오지 못했습니다. 권한 및 데이터베이스 설정을 확인해 주세요.')}
+ }catch(error){state.loaded=false;paint();toast('데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.')}
  finally{state.loading=false;$('refreshAll').disabled=false}
 }
 async function login(e){
  e.preventDefault();const submit=$('signIn');submit.disabled=true;set('loginError','');
  try{
   await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);
- }catch{set('loginError','이메일·비밀번호 또는 Firebase 연결 상태를 확인해 주세요.');}
+ }catch{set('loginError','로그인하지 못했습니다. 이메일과 비밀번호를 확인한 뒤 다시 시도해 주세요.');}
  finally{submit.disabled=false;$('password').value=''}
 }
 function setup(){
- if(!configured){$('console').hidden=true;$('entry').hidden=false;$('loginForm').hidden=false;for(const el of $('loginForm').elements)el.disabled=true;set('loginError','관리자 계정 연결 전입니다.');return;}
+ if(!configured){$('console').hidden=true;$('entry').hidden=false;$('loginForm').hidden=false;for(const el of $('loginForm').elements)el.disabled=true;set('loginError','현재 로그인할 수 없습니다. 담당자에게 문의해 주세요.');return;}
  else {$('loginForm').hidden=false;$('signIn').disabled=false;set('loginError','');$('newInbox').addEventListener('click',()=>{$('inquirySearch').value='';$('inquiryStatus').value='new';view('inquiries');showInquiries()});}
  $('loginForm').addEventListener('submit',login);
  if(configured)onAuthStateChanged(auth,async user=>{
@@ -212,7 +212,7 @@ function setup(){
      if(!admin.exists()||admin.data().active!==true)throw Error('not_admin');
      state.preview=false;enter();subscribeInquiries();await refresh();
    }catch(err){
-     await signOut(auth);set('loginError',err.message==='email_not_verified'?'이메일 인증 후 다시 로그인해 주세요.':'관리자 권한과 Firebase 연결 상태를 확인해 주세요.');
+     await signOut(auth);set('loginError',err.message==='email_not_verified'?'이메일 인증 후 다시 로그인해 주세요.':'관리자 권한을 확인할 수 없습니다. 담당자에게 문의해 주세요.');
    }
  });
  $('logout').textContent=configured?'로그아웃':'홈페이지로 이동';
