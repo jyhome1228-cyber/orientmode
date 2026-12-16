@@ -1,0 +1,16 @@
+@media screen and (max-width:760px){
+ body main#content :is(.company-shell,.business-shell){min-width:0!important;box-sizing:border-box!important;max-width:calc(100% - 32px)!important;margin-inline:auto!important}
+ body main#content :is(.orv-editorial-hero__copy,.company-heading,.orv-about-service-grid article,.business-service-row>div,#history .company-history){min-width:0!important;max-width:100%!important;box-sizing:border-box}
+ body main#content :is(.orv-editorial-hero__copy,.company-heading,.orv-about-service-grid,.business-service-row,#history) :is(h1,h2,h3,p,li,span){word-break:keep-all!important;overflow-wrap:anywhere!important;white-space:normal!important;line-break:strict;text-wrap:balance}
+ body main#content .orv-editorial-hero h1,body main#content .orv-editorial-hero h1 .orv-hero-line{font-size:clamp(20px,5.8vw,24px)!important;line-height:1.38!important}
+ body main#content :is(.company-heading,#history) h2{font-size:clamp(18px,5.35vw,21px)!important;line-height:1.4!important}
+ body main#content :is(.orv-editorial-hero__copy,.company-heading,.orv-about-service-grid article,.business-service-row,#history .company-history>li) p{font-size:14px!important;line-height:1.7!important;max-width:100%!important;min-width:0!important}
+ body main#content .orv-hero-lead>span{display:block!important}
+ body main#content br.phone-break{display:block!important}
+ body main#content #history .company-history>li:nth-child(n){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:17px 0!important;width:100%!important;min-width:0!important;box-sizing:border-box}
+ body main#content #history .company-history>li>time{font-size:13px!important;color:#a34b22;line-height:1.45!important}
+ body main#content #history .company-history>li>:is(h3,p){margin:0!important;width:auto!important;text-wrap:pretty!important}
+ body main#content #history .company-history>li>h3{font-size:16px!important;line-height:1.45!important}
+ body main#content .business-service-row .business-list li{font-size:14px!important;line-height:1.65!important;text-wrap:pretty}
+}
+@media (max-width:339px),(min-width:761px){body main#content br.phone-break{display:none!important}}
