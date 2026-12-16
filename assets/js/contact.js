@@ -51,11 +51,9 @@
   const body=[
    '문의 유형: '+get('inqType'),'담당자: '+get('inqName'),
    '연락처: '+get('inqPhone'),'이메일: '+get('inqEmail'),
-   '사업자명·운영 주체: '+get('inqBusinessName'),
-   '사업자등록번호 (선택): '+get('inqBusinessRegistration'),
-   '숙소명: '+get('inqProperty'),'시설 유형: '+get('inqCategory'),
+   '숙소명: '+get('inqProperty'),
    '소재 지역: '+get('inqRegion'),'객실 수 및 규모: '+get('inqRooms'),
-   '숙소 사진 링크: '+get('inqPhotos'),'관심 사업 분야: '+get('inqService'),'관심 프로그램: '+get('inqProgram'),
+   '관심 사업 분야: '+get('inqService'),'관심 프로그램: '+get('inqProgram'),
    '','문의 내용:',get('inqMessage')
   ].join('\n');
   return {subject,body,text:'받는 사람: '+recipient+'\n제목: '+subject+'\n\n'+body};
@@ -93,9 +91,9 @@
   if(!token){message('스팸 방지 확인을 완료해 주세요. 확인이 어렵다면 문의 내용을 복사해 이메일로 보내주세요.');return}
   const payload={
    type:get('inqType'),name:get('inqName'),phone:get('inqPhone'),email:get('inqEmail'),
-   property:get('inqProperty'),category:get('inqCategory'),region:get('inqRegion'),
-   rooms:get('inqRooms'),photos:get('inqPhotos'),program:get('inqProgram'),
-   business_name:get('inqBusinessName'),business_registration:get('inqBusinessRegistration'),service:get('inqService'),
+   property:get('inqProperty'),region:get('inqRegion'),
+   rooms:get('inqRooms'),program:get('inqProgram'),
+   service:get('inqService'),
    message:get('inqMessage'),website:'',turnstileToken:token
   };
   submitButton.disabled=true;message('접수 서버에 전송 중입니다.');
