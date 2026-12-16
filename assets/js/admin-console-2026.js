@@ -110,7 +110,9 @@ function csv(){
 }
 
 const krDate=(offset=0)=>{
- const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const values=Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+ const d=values.year+'-'+values.month+'-'+values.day;
  const raw=new Date(d+'T00:00:00Z');raw.setUTCDate(raw.getUTCDate()+offset);return raw.toISOString().slice(0,10);
 };
 const weekStart=(date)=>{
