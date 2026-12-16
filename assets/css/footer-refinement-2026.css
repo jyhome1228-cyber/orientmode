@@ -210,3 +210,93 @@ html.orv-maintenance-active,body.orv-maintenance-active{overflow:hidden!importan
  .orv-maintenance-panel .orv-maintenance-primary,.orv-maintenance-panel .orv-maintenance-secondary{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){.orv-maintenance-overlay{scroll-behavior:auto}}
+
+/* 2026-12-16 | Professional shared footer and policy pages. */
+body .site-footer.footer{
+ background:#111B2B!important;color:#F7F9FC;--footer-body:#D4DCE6;--footer-muted:#B7C3D2;
+ border-top:1px solid rgba(255,255,255,.11);
+}
+body .site-footer.footer .sf-shell{padding:44px 0 22px}
+body .site-footer.footer .sf-top{
+ grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.25fr);
+ gap:clamp(24px,4vw,64px);padding:0 0 34px;align-items:start;
+}
+body .site-footer.footer .sf-brand img{width:176px;height:auto}
+body .site-footer.footer .sf-desc{
+ margin:20px 0 0;font-size:14px;line-height:1.78;color:var(--footer-body);
+ max-width:340px;word-break:keep-all;overflow-wrap:break-word;
+}
+body .site-footer.footer .sf-desc span{display:block}
+body .site-footer.footer .sf-label{
+ font-size:14px;font-weight:620;color:#F7F9FC;margin:1px 0 16px;
+}
+body .site-footer.footer .sf-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+body .site-footer.footer .sf-links a{font-size:13px;min-height:28px;color:var(--footer-body);line-height:1.5}
+body .site-footer.footer .sf-links a:hover{color:white}
+body .site-footer.footer .sf-business{gap:8px}
+body .site-footer.footer .sf-business>div{grid-template-columns:88px minmax(0,1fr);gap:8px 13px;align-items:start}
+body .site-footer.footer .sf-business dt{font-size:12px;line-height:1.7;color:var(--footer-muted)}
+body .site-footer.footer .sf-business dd{font-size:13px;line-height:1.7;color:var(--footer-body)}
+body .site-footer.footer .sf-business dd a{color:#F7F9FC;text-decoration:none}
+body .site-footer.footer .sf-business dd a:hover{text-decoration:underline}
+body .site-footer.footer .sf-bottom{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:13px 28px;align-items:center;
+ padding:17px 59px 0 0;min-height:60px;
+}
+body .site-footer.footer .sf-policy{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+body .site-footer.footer .sf-policy a{
+ color:var(--footer-body);font-size:13px;font-weight:450;text-decoration:none;line-height:1.6;
+}
+body .site-footer.footer .sf-policy a:first-child{color:#fff;font-weight:620}
+body .site-footer.footer .sf-policy a:hover{text-decoration:underline;text-underline-offset:4px}
+body .site-footer.footer .sf-copyright{font-size:12px;color:var(--footer-muted);line-height:1.6}
+body .site-footer.footer .site-back-top{width:40px;height:40px;min-height:40px;bottom:0;right:0;border-color:#748396;font-size:18px}
+@media(max-width:1060px){
+ body .site-footer.footer .sf-top{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px 35px}
+ body .site-footer.footer .sf-col-brand{grid-column:1/-1}
+}
+@media(max-width:760px){
+ body .site-footer.footer .sf-shell{padding:32px 0 max(19px,env(safe-area-inset-bottom,0px))}
+ body .site-footer.footer .sf-top{grid-template-columns:minmax(0,1fr);gap:25px;padding-bottom:27px}
+ body .site-footer.footer .sf-col-brand{grid-column:auto}
+ body .site-footer.footer .sf-brand img{width:156px}
+ body .site-footer.footer .sf-desc{margin:16px 0 0;font-size:13px;line-height:1.7}
+ body .site-footer.footer .sf-label{margin:0 0 10px;font-size:13px}
+ body .site-footer.footer .sf-links{gap:3px 22px}
+ body .site-footer.footer .sf-links a{min-height:34px;font-size:13px}
+ body .site-footer.footer .sf-business>div{grid-template-columns:80px minmax(0,1fr);gap:10px}
+ body .site-footer.footer .sf-bottom{grid-template-columns:minmax(0,1fr);gap:11px;padding:15px 48px 0 0}
+ body .site-footer.footer .sf-policy{gap:6px 16px}
+ body .site-footer.footer .sf-policy a{font-size:12px;min-height:28px;display:inline-flex;align-items:center}
+ body .site-footer.footer .sf-copyright{font-size:11px}
+}
+/* Policy page: a restrained, readable document with navigation and consistent footer. */
+body .legal-main{color:#142436;background:#fff}
+body .legal-main .legal-header{border-bottom:1px solid #e1e5ea;padding:54px 0 30px}
+body .legal-main .legal-shell{width:min(900px,calc(100% - 80px));margin-inline:auto;box-sizing:border-box}
+body .legal-main .legal-header h1{font-size:clamp(27px,3vw,38px);line-height:1.3;letter-spacing:-.04em;margin:0 0 15px;font-weight:650}
+body .legal-main .legal-header p{font-size:15px;line-height:1.8;margin:0;color:#4d6070}
+body .legal-main .legal-content{padding-block:25px 64px}
+body .legal-main .legal-section{padding:25px 0;border-bottom:1px solid #e1e5ea}
+body .legal-main .legal-section:last-child{border-bottom:0}
+body .legal-main .legal-section h2{font-size:20px;line-height:1.45;letter-spacing:-.03em;font-weight:620;margin:0 0 13px}
+body .legal-main .legal-section :is(p,li,dd,dt){font-size:15px;line-height:1.8;color:#35495b;word-break:keep-all;overflow-wrap:break-word}
+body .legal-main .legal-section p{margin:0 0 10px}
+body .legal-main .legal-section ul{padding:0 0 0 20px;margin:8px 0;list-style:disc}
+body .legal-main .legal-section li{margin:3px 0}
+body .legal-main .legal-section dl{margin:0}
+body .legal-main .legal-section dt{font-weight:600;color:#142436}
+body .legal-main .legal-section dd{margin:0 0 11px}
+body .legal-main .legal-section a{text-decoration:underline;text-underline-offset:3px;color:#142436}
+body .legal-main .legal-cross{display:flex;gap:18px;flex-wrap:wrap;padding-top:15px;font-size:14px}
+body .legal-main .legal-cross a{color:#142436;text-decoration:underline;text-underline-offset:3px}
+body .contact-form .orv-privacy-notice{margin:10px 0 12px;font-size:13px;line-height:1.7}
+body .contact-form .orv-privacy-notice a{color:#102635;text-decoration:underline;text-underline-offset:3px;font-weight:620}
+@media(max-width:760px){
+ body .legal-main .legal-shell{width:calc(100% - 40px)}
+ body .legal-main .legal-header{padding:30px 0 23px}
+ body .legal-main .legal-content{padding-block:10px 36px}
+ body .legal-main .legal-section{padding:20px 0}
+ body .legal-main .legal-section h2{font-size:18px}
+ body .legal-main .legal-section :is(p,li,dd,dt){font-size:14px}
+}
