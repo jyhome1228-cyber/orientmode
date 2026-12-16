@@ -5,3 +5,76 @@
 @media(max-width:1100px){.console{grid-template-columns:190px minmax(0,1fr)}.dashboard-grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.entry{grid-template-columns:1fr}.entry-brand{min-height:260px;padding:30px}.entry-brand h1{font-size:26px}.entry-brand small{display:none}.entry-panel{padding:35px 23px}.console{display:block}.sidebar{position:sticky;top:0;height:auto;min-height:0;z-index:30;padding:11px 14px}.sidebar .brand,.sidebar .nav-label,.sidebar .sidebar-foot{display:none}.side-nav{display:flex;overflow:auto;gap:6px}.nav-link{white-space:nowrap;font-size:12px;min-height:39px;padding:8px 12px}.topbar{padding:12px 18px;min-height:53px}.topbar-desc,.topbar-actions span{display:none}.main{padding:27px 18px 60px}.page-head{flex-direction:column;align-items:start;gap:15px}.page-head h1{font-size:27px}.metric{min-height:114px;padding:17px}.metric strong{font-size:29px}.metrics{gap:9px}.panel{padding:18px}.panel-head{flex-wrap:wrap}.filters{width:100%}.filters input{min-width:0;flex:1}.filters select{min-width:110px}.connection-banner{display:block}.connection-banner strong{display:block;margin-bottom:5px}.detail-list{grid-template-columns:1fr}.detail-dialog{padding:19px}}
 @media(max-width:380px){.metric{padding:13px}.metric strong{font-size:26px}}
+
+/* ORIENTIVE everyday admin — clean operational UI; visual priority on real data and actions. */
+:root{--navy:#101f35;--muted:#697682;--line:#e4e8ec;--accent:#ae633e;background:#f7f8fa;color:#1d2939}
+body{font-size:14px;background:#f7f8fa;letter-spacing:-.025em}
+.console{grid-template-columns:218px minmax(0,1fr);background:#f7f8fa}
+.sidebar{background:#fff;color:#263546;border-right:1px solid #e3e8ec;padding:26px 14px 18px;box-shadow:none}
+.sidebar .brand{padding:7px 13px 28px;display:flex;align-items:center;background:var(--navy);border-radius:3px;min-height:68px;margin-bottom:18px;justify-content:center}
+.sidebar .brand img{width:136px}
+.side-nav{gap:3px}
+.nav-link{color:#596779;background:transparent;font-size:13.5px;font-weight:580;border-radius:4px;min-height:44px;padding:11px 13px}
+.nav-link:hover{background:#f3f5f7;color:#152638}
+.nav-link.active{background:#edf0f4;color:#102635;font-weight:670}
+.nav-ico{width:19px;height:19px;color:#677789;border:0;font-size:16px;font-weight:500}
+.nav-link.active .nav-ico{color:#a55b31}
+.nav-count{color:#a55b31}
+.sidebar-foot{border-top:1px solid var(--line)}
+.sidebar-foot a,.sidebar-foot button{color:#7a8793;font-size:12px}
+.sidebar-foot a:hover,.sidebar-foot button:hover{color:var(--navy)}
+.topbar{background:#fff;min-height:66px;border-bottom:1px solid var(--line);padding-inline:clamp(22px,3vw,48px)}
+.topbar-title{font-size:13px;color:#293749;font-weight:670}
+.topbar-desc{font-size:12px}
+.main{padding:33px clamp(22px,3vw,48px) 72px;max-width:1570px}
+.page-head{margin-bottom:24px}
+.page-head h1{font-size:clamp(23px,2.1vw,30px);font-weight:640;letter-spacing:-.046em;margin:0 0 8px}
+.page-head p:not(.eyebrow){font-size:13px;line-height:1.7}
+.page-head>.btn{min-height:38px;padding:9px 15px}
+.eyebrow{display:none}
+.connection-banner{border:1px solid #e7ddd2;border-left:3px solid #bd8b67;border-radius:3px;background:#fdfbf9;color:#816b5d;padding:12px 16px;margin-bottom:25px;font-size:12px}
+.connection-banner.connected{border-color:#d4e2dc;border-left-color:#77a28d;background:#f5faf8}
+.metrics{gap:13px;margin-bottom:17px}
+.metric{min-height:127px;padding:22px 21px;border:1px solid var(--line);border-radius:4px;box-shadow:none;background:#fff}
+.metric p{font-size:12px;color:#6e7a87}
+.metric strong{margin:14px 0 6px;font-size:clamp(27px,2.7vw,37px);font-weight:670;line-height:1.16}
+.metric small{font-size:11px;color:#8b97a2}
+.panel{border:1px solid var(--line);border-radius:4px;background:#fff;padding:25px}
+.panel-head h2{font-size:16px;font-weight:650}
+.panel-head p{font-size:12px}
+.dashboard-grid{gap:14px}
+.recent-panel,.bottom-panels{margin-top:14px}
+.chart-empty{font-size:12.5px;color:#8b98a3}
+.seg{background:#f2f4f6;padding:3px;gap:2px}
+.seg button{font-size:12px;border-radius:3px;padding:8px 12px}
+.seg button[aria-pressed=true]{font-weight:670}
+.status-summary>div,.ranking>div{min-height:45px}
+.status-summary strong,.ranking strong{font-size:15px}
+.chart-caption{margin-top:10px;font-size:11px}
+.table td{font-size:12.5px}
+.table th{font-size:11px}
+.filters input,.filters select{font-size:12px}
+.entry{grid-template-columns:minmax(0,1fr) minmax(330px,.9fr)}
+.entry-brand{padding:clamp(36px,6vw,78px)}
+.entry-brand h1{font-size:clamp(28px,3vw,38px)}
+.login-card h2{font-size:26px}
+@media(max-width:1100px){.console{grid-template-columns:185px minmax(0,1fr)}}
+@media(max-width:700px){
+ .console{background:#f7f8fa}
+ .sidebar{background:#fff;border-right:0;border-bottom:1px solid var(--line);padding:10px 15px;box-shadow:0 2px 10px rgba(10,27,44,.03)}
+ .side-nav{gap:5px}
+ .nav-link{min-height:38px;font-size:12px;padding:8px 10px}
+ .nav-link.active{background:#eef1f4}
+ .topbar{min-height:51px;padding:10px 18px}
+ .main{padding:23px 16px 48px}
+ .page-head h1{font-size:24px}
+ .connection-banner{margin-bottom:18px}
+ .metrics{gap:9px}
+ .metric{min-height:111px;padding:16px}
+ .metric strong{font-size:29px}
+ .panel{padding:17px}
+ .panel-head{margin-bottom:16px}
+ .chart{height:220px}
+ .chart.detailed{height:245px}
+ .entry-brand{min-height:230px}
+}
