@@ -1,0 +1,285 @@
+/*
+ * ORIENTIVE | BUSINESS 주요 업무 시각 위계, 2026-12-16
+ * 6개 사업 상세 페이지의 4개 핵심 업무를 같은 구조로 제시.
+ * 장식용 숫자/카드 배경 대신 제목·핵심 설명·세부 업무 순서로 읽히게 구성.
+ */
+body.orv-business-detail #op-services {
+  padding-block: clamp(50px,5.8vw,78px) clamp(56px,6.5vw,90px);
+  background: #fff;
+}
+body.orv-business-detail #op-services .business-heading {
+  display: grid;
+  grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr);
+  align-items: end;
+  gap: clamp(24px,5vw,84px);
+  margin-bottom: clamp(26px,3.3vw,40px);
+}
+body.orv-business-detail #op-services .business-heading h2 {
+  margin: 0 !important;
+  color: #102635;
+  font-size: clamp(24px,2.1vw,31px);
+  line-height: 1.36;
+  font-weight: 630;
+  letter-spacing: -.045em;
+}
+body.orv-business-detail #op-services .business-heading p {
+  max-width: 550px;
+  margin: 0 !important;
+  color: #4e5d6d;
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: -.025em;
+}
+/* Rows share one source of truth across all six business service areas. */
+body.orv-business-detail #op-services .business-service-rows {
+  display: block;
+  border-top: 1px solid #b6c1ca;
+  margin: 0;
+}
+body.orv-business-detail #op-services .business-service-row,
+body.orv-business-detail #op-services .business-service-row:nth-child(even) {
+  display: grid;
+  grid-template-columns: minmax(195px,.47fr) minmax(0,1.53fr);
+  gap: clamp(24px,4.5vw,78px);
+  align-items: start;
+  min-height: 0;
+  padding: clamp(27px,3.2vw,42px) 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #dbe2e8;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.orv-business-detail #op-services .business-service-row > h3 {
+  position: relative;
+  margin: 1px 0 0 !important;
+  padding: 0 14px 0 17px;
+  max-width: none;
+  color: #102635;
+  font-size: clamp(19px,1.45vw,22px);
+  line-height: 1.55;
+  letter-spacing: -.035em;
+  font-weight: 650;
+  word-break: keep-all;
+}
+body.orv-business-detail #op-services .business-service-row > h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .36em;
+  width: 3px;
+  height: 1.04em;
+  border-radius: 1px;
+  background: #ae5c2d;
+}
+body.orv-business-detail #op-services .business-service-row > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+body.orv-business-detail #op-services .business-service-row > div > p {
+  max-width: 790px;
+  margin: 0;
+  color: #293b4b;
+  font-size: clamp(15px,1.14vw,16px);
+  line-height: 1.75;
+  letter-spacing: -.023em;
+  font-weight: 450;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+/* Detailed tasks: two readable columns instead of scattered small bullets. */
+body.orv-business-detail #op-services .business-service-row .business-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: clamp(16px,2.6vw,44px);
+  row-gap: 11px;
+  width: 100%;
+  margin: 18px 0 0;
+  padding: 17px 0 0;
+  border-top: 1px solid #edf0f3;
+  list-style: none;
+}
+body.orv-business-detail #op-services .business-service-row .business-list li,
+body.orv-business-detail #op-services .business-service-row .business-list li + li {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 19px;
+  color: #596776;
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: -.018em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+body.orv-business-detail #op-services .business-service-row .business-list li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .62em;
+  width: 9px;
+  height: 5px;
+  border-left: 1.5px solid #b05d31;
+  border-bottom: 1.5px solid #b05d31;
+  background: none;
+  transform: rotate(-45deg);
+}
+/* BUSINESS overview: the six category entries match the readability standard. */
+body main#content.orv-v206 .v206-directory {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 clamp(20px,3.3vw,48px);
+  border-top: 0;
+}
+body main#content.orv-v206 .v206-directory .v206-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 29px 0 30px !important;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #c9d3dc;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body main#content.orv-v206 .v206-directory .v206-item > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+body main#content.orv-v206 .v206-directory .v206-item h3 {
+  margin: 0 0 10px !important;
+  color: #102635;
+  font-size: clamp(19px,1.5vw,22px) !important;
+  font-weight: 630 !important;
+  line-height: 1.46 !important;
+  letter-spacing: -.035em;
+}
+body main#content.orv-v206 .v206-directory .v206-item .v206-itemlead {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 540;
+  color: #263b4c;
+}
+body main#content.orv-v206 .v206-directory .v206-item > div > p:not(.v206-itemlead) {
+  margin: 0 0 16px;
+  max-width: 560px;
+  color: #596776;
+  font-size: 14px;
+  line-height: 1.82;
+  letter-spacing: -.02em;
+}
+body main#content.orv-v206 .v206-directory .v206-item .v206-link {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 0 0 3px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 540;
+  text-decoration: none;
+}
+body main#content.orv-v206 .v206-directory .v206-item ul {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px 15px;
+  padding: 14px 0 0;
+  margin: auto 0 0;
+  border-top: 1px solid #edf0f3;
+  list-style: none;
+}
+body main#content.orv-v206 .v206-directory .v206-item li,
+body main#content.orv-v206 .v206-directory .v206-item li:first-child {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0 0 0 13px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #5d6c7c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+body main#content.orv-v206 .v206-directory .v206-item li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .64em;
+  width: 5px;
+  height: 5px;
+  background: #b05d31;
+}
+@media(max-width:960px) {
+  body.orv-business-detail #op-services .business-service-row,
+  body.orv-business-detail #op-services .business-service-row:nth-child(even) {
+    grid-template-columns: minmax(175px,.42fr) minmax(0,1.58fr);
+    gap: 25px;
+  }
+}
+@media(max-width:760px) {
+  body.orv-business-detail #op-services {
+    padding-block: 40px 48px;
+  }
+  body.orv-business-detail #op-services .business-heading {
+    display: block;
+    margin-bottom: 21px;
+  }
+  body.orv-business-detail #op-services .business-heading h2 {
+    font-size: 23px;
+  }
+  body.orv-business-detail #op-services .business-heading p {
+    margin-top: 11px !important;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  body.orv-business-detail #op-services .business-service-row,
+  body.orv-business-detail #op-services .business-service-row:nth-child(even) {
+    grid-template-columns: minmax(0,1fr);
+    gap: 11px;
+    padding: 23px 0 25px;
+  }
+  body.orv-business-detail #op-services .business-service-row > h3 {
+    margin: 0 !important;
+    font-size: 19px;
+  }
+  body.orv-business-detail #op-services .business-service-row > div > p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  body.orv-business-detail #op-services .business-service-row .business-list {
+    grid-template-columns: minmax(0,1fr);
+    gap: 8px;
+    margin-top: 13px;
+    padding-top: 13px;
+  }
+  body.orv-business-detail #op-services .business-service-row .business-list li {
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  body main#content.orv-v206 .v206-directory {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+  }
+  body main#content.orv-v206 .v206-directory .v206-item {
+    padding: 24px 0 !important;
+  }
+  body main#content.orv-v206 .v206-directory .v206-item h3 {
+    font-size: 19px !important;
+  }
+  body main#content.orv-v206 .v206-directory .v206-item > div > p:not(.v206-itemlead) {
+    font-size: 13.5px;
+  }
+}
+@media(max-width:400px) {
+  body main#content.orv-v206 .v206-directory .v206-item ul {
+    grid-template-columns: minmax(0,1fr);
+  }
+  body.orv-business-detail #op-services .business-service-row > h3 {font-size: 18px;}
+}
