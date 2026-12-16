@@ -1,15 +1,12 @@
-(()=>{
-'use strict';
+import { configured, auth, db } from "./firebase-client-2026.js";
+import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { collection, query, orderBy, limit, getDocs, getDoc, doc, updateDoc, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 const $=id=>document.getElementById(id);
-const cfg={
- api:String(window.ORIENTIVE_ADMIN_API_BASE||'').trim().replace(/\/+$/,''),
- supabase:String(window.ORIENTIVE_SUPABASE_URL||'').trim().replace(/\/+$/,''),
- anon:String(window.ORIENTIVE_SUPABASE_ANON_KEY||'').trim()
-};
-const configured=cfg.api.startsWith('https://')&&cfg.supabase.startsWith('https://')&&cfg.anon.length>20;
 const number=new Intl.NumberFormat('ko-KR');
 const labels={new:'신규',contacted:'연락 완료',in_progress:'상담 중',on_hold:'보류',closed:'완료'};
-const state={preview:!configured,token:'',rows:[],analytics:null,loaded:false,period:'day',view:'overview',opened:null,loading:false};
+const state={preview:!configured,rows:[],analytics:null,loaded:false,period:'day',view:'overview',opened:null,loading:false};
+let unsubscribeInquiries=null;
 const safeText=(value)=>String(value===undefined||value===null||value===''?'—':value);
 const el=(tag,cls,content)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=safeText(content);return n};
 const set=(id,value)=>{const node=$(id);if(node)node.textContent=value};
@@ -17,7 +14,7 @@ function toast(message){const t=$('toast');t.textContent=message;t.hidden=false;
 function formatDate(value){if(!value)return'—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
 function view(name){if(!['overview','inquiries','visitors'].includes(name))return;state.view=name;document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='view-'+name);document.querySelectorAll('[data-view]').forEach(x=>{x.classList.toggle('active',x.dataset.view===name);x.setAttribute('aria-current',x.dataset.view===name?'page':'false')});window.scrollTo({top:0,behavior:'instant'})}
 function enter(){ $('entry').hidden=true;$('console').hidden=false;view('overview');paint()}
-function reset(){state.token='';state.preview=!configured;state.loaded=false;state.rows=[];state.analytics=null;state.opened=null;state.period='day';$('console').hidden=true;$('entry').hidden=false;$('loginForm').reset();set('loginError','');paint()}
+function reset(){state.preview=!configured;state.loaded=false;state.rows=[];state.analytics=null;state.opened=null;state.period='day';$('console').hidden=true;$('entry').hidden=false;$('loginForm').reset();set('loginError','');paint()}
 function statusOf(s){return labels[s]||'신규'}
 function statusBadge(code){const e=el('span','status-badge',statusOf(code));e.dataset.status=code||'new';return e}
 function empty(node,message){node.replaceChildren(el('p','empty-note',message))}
@@ -111,38 +108,112 @@ function csv(){
  const output='\ufeff'+[columns.map(x=>quote(x[0])).join(','),...state.rows.map(r=>columns.map(c=>quote(r[c[1]])).join(','))].join('\r\n');
  const url=URL.createObjectURL(new Blob([output],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='orientive-inquiries-'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),800);
 }
+
+const krDate=(offset=0)=>{
+ const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const raw=new Date(d+'T00:00:00Z');raw.setUTCDate(raw.getUTCDate()+offset);return raw.toISOString().slice(0,10);
+};
+const weekStart=(date)=>{
+ const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);
+};
+const monthStart=(date)=>date.slice(0,7)+'-01';
+const shiftMonth=(date,n)=>{
+ const d=new Date(date+'T00:00:00Z');d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n);
+ return d.toISOString().slice(0,10);
+};
+const snapshotInquiry=s=>({id:s.id,...s.data(),
+ created_at:s.data().createdAt?.toDate?.()?.toISOString?.()||null,
+ updated_at:s.data().updatedAt?.toDate?.()?.toISOString?.()||null});
+async function readAnalytics(){
+ const now=krDate();
+ const dailyKeys=Array.from({length:30},(_,i)=>krDate(i-29));
+ const weeklyKeys=Array.from({length:12},(_,i)=>{
+   const d=new Date(weekStart(now)+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(11-i)*7);return d.toISOString().slice(0,10);
+ });
+ const monthlyKeys=Array.from({length:12},(_,i)=>shiftMonth(monthStart(now),i-11));
+ const lookups=[
+   ...dailyKeys.map(key=>['day',key]),
+   ...weeklyKeys.map(key=>['week',key]),
+   ...monthlyKeys.map(key=>['month',key])
+ ];
+ const docs=await Promise.all(lookups.map(([period,key])=>getDoc(doc(db,'visit_stats',period+'_'+key))));
+ const data=new Map(lookups.map(([period,key],i)=>[period+'_'+key,docs[i].exists()?docs[i].data():{}]));
+ const metric=(period,key)=>{const x=data.get(period+'_'+key)||{};return{sessions:Number(x.sessions||0),views:Number(x.views||0)};};
+ const daily=dailyKeys.slice(-14).map(key=>({label:key.slice(5).replace('-','.'),...metric('day',key)}));
+ const weekly=weeklyKeys.map(key=>({label:key.slice(5).replace('-','.'),...metric('week',key)}));
+ const monthly=monthlyKeys.map(key=>({label:key.slice(0,7).replace('-','.'),...metric('month',key)}));
+ const channels={},pages={};
+ dailyKeys.forEach(key=>{
+   const d=data.get('day_'+key)||{};
+   Object.entries(d.channels||{}).forEach(([c,n])=>channels[c]=(channels[c]||0)+Number(n||0));
+   Object.entries(d.pages||{}).forEach(([hash,n])=>{
+     const p=d.pageLabels?.[hash]||'/';pages[p]=(pages[p]||0)+Number(n||0);
+   });
+ });
+ const ranking=(map,label)=>Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([name,views])=>({[label]:name,views}));
+ return {summary:{today:metric('day',now),week:metric('week',weekStart(now)),month:metric('month',monthStart(now))},
+ daily,weekly,monthly,channels:ranking(channels,'channel'),pages:ranking(pages,'path')};
+}
 async function request(type,method='GET',payload){
- const path=cfg.api+'/api/admin?type='+encodeURIComponent(type);
- const response=await fetch(path,{method,headers:{Authorization:'Bearer '+state.token,'Content-Type':'application/json'},body:payload?JSON.stringify(payload):undefined,cache:'no-store',credentials:'omit'});
- const data=await response.json().catch(()=>({}));
- if(!response.ok||data.ok!==true)throw Error(data.error||'server_error');
- return data;
+ if(!configured||!auth.currentUser)throw Error('unauthorized');
+ if(type==='inquiries'&&method==='GET'){
+  const snap=await getDocs(query(collection(db,'inquiries'),orderBy('createdAt','desc'),limit(500)));
+  return{ok:true,inquiries:snap.docs.map(snapshotInquiry)};
+ }
+ if(type==='analytics'&&method==='GET')return{ok:true,analytics:await readAnalytics()};
+ if(type==='inquiry'&&method==='PATCH'){
+  const id=String(payload?.id||''),status=String(payload?.status||''),note=String(payload?.admin_note||'');
+  if(!id||!labels[status]||note.length>2000)throw Error('invalid_input');
+  const ref=doc(db,'inquiries',id);
+  await updateDoc(ref,{status,admin_note:note,updatedAt:serverTimestamp()});
+  const snap=await getDoc(ref);
+  return{ok:true,inquiry:snapshotInquiry(snap)};
+ }
+ throw Error('invalid_endpoint');
+}
+function subscribeInquiries(){
+ unsubscribeInquiries?.();
+ if(!auth.currentUser)return;
+ const q=query(collection(db,'inquiries'),orderBy('createdAt','desc'),limit(500));
+ unsubscribeInquiries=onSnapshot(q,snap=>{
+  state.rows=snap.docs.map(snapshotInquiry);
+  if(state.loaded)paint();
+ },()=>toast('문의 실시간 갱신이 중단되었습니다. 새로고침해 주세요.'));
 }
 async function refresh(){
  if(state.preview){paint();return}
  if(state.loading)return;
  state.loading=true;$('refreshAll').disabled=true;set('sessionState','불러오는 중...');
- try{const [a,b]=await Promise.all([request('inquiries'),request('analytics')]);state.rows=Array.isArray(a.inquiries)?a.inquiries:[];state.analytics=b.analytics||null;state.loaded=true;paint();}
- catch(error){state.loaded=false;paint();toast(error.message==='unauthorized'||error.message==='forbidden'?'인증 또는 관리자 권한을 확인해 주세요.':'데이터 서버에 연결할 수 없습니다. 설정 및 배포 상태를 확인해 주세요.');}
+ try{
+  const [a,b]=await Promise.all([request('inquiries'),request('analytics')]);
+  state.rows=a.inquiries;state.analytics=b.analytics;state.loaded=true;paint();
+ }catch(error){state.loaded=false;paint();toast('Firebase 데이터를 불러오지 못했습니다. 권한 및 데이터베이스 설정을 확인해 주세요.')}
  finally{state.loading=false;$('refreshAll').disabled=false}
 }
 async function login(e){
  e.preventDefault();const submit=$('signIn');submit.disabled=true;set('loginError','');
  try{
-  const response=await fetch(cfg.supabase+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:cfg.anon,'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('password').value}),cache:'no-store'});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok||!data.access_token)throw Error('이메일이나 비밀번호를 확인해 주세요.');
-  state.token=data.access_token;state.preview=false;
-  await request('inquiries');enter();await refresh();
- }catch(error){state.token='';set('loginError',error.message==='unauthorized'||error.message==='forbidden'?'접근 권한이 없는 계정입니다.':error.message==='이메일이나 비밀번호를 확인해 주세요.'?error.message:'관리자 계정 또는 서버 연결을 확인해 주세요.');}
+  await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);
+ }catch{set('loginError','이메일·비밀번호 또는 Firebase 연결 상태를 확인해 주세요.');}
  finally{submit.disabled=false;$('password').value=''}
 }
 function setup(){
  if(!configured){state.preview=true;state.loaded=false;enter();}
  else {$('loginForm').hidden=false;}
  $('loginForm').addEventListener('submit',login);
+ if(configured)onAuthStateChanged(auth,async user=>{
+   if(!user){unsubscribeInquiries?.();reset();return;}
+   try{
+     if(!user.emailVerified)throw Error('email_not_verified');
+     const admin=await getDoc(doc(db,'admins',user.uid));
+     if(!admin.exists()||admin.data().active!==true)throw Error('not_admin');
+     state.preview=false;enter();subscribeInquiries();await refresh();
+   }catch{
+     await signOut(auth);set('loginError','승인된 관리자 계정이 아닙니다. 관리자 권한을 확인해 주세요.');
+   }
+ });
  $('logout').textContent=configured?'로그아웃':'홈페이지로 이동';
- $('logout').addEventListener('click',()=>{if(!configured){location.href='../';return;}state.token='';reset()});
+ $('logout').addEventListener('click',async()=>{if(!configured){location.href='../';return;}unsubscribeInquiries?.();await signOut(auth);reset()});
  $('refreshAll').addEventListener('click',refresh);
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.nav)));
@@ -162,4 +233,3 @@ function setup(){
  paint();
 }
 setup();
-})();
