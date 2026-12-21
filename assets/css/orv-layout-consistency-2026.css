@@ -205,3 +205,69 @@ body.orv-journal main#content.journal-page .journal-related__grid > a img {
     padding-block: 4px;
   }
 }
+
+
+/* Final mobile reading proof: responsive line lengths, never fixed phrase breaks. */
+@media (max-width: 900px) {
+  body.orv-journal main#content.journal-page :is(h1,h2,h3,.journal-card__title) {
+    text-wrap: balance !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word;
+  }
+  body.orv-journal main#content.journal-page :is(.journal-article__lede,.journal-card__desc) {
+    text-wrap: balance !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word;
+  }
+  body.orv-journal main#content.journal-page :is(.journal-article__body p,.journal-article__body li,figcaption) {
+    text-wrap: pretty;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+@media (max-width: 760px) {
+  body main#content .orv-editorial-hero__copy br:is(.phone-break,.orv-copy-break,.orv-phrase-break,.orv-clause-break) {
+    display: none !important;
+  }
+  body main#content .orv-editorial-hero__copy :is(.company-lead,.business-lead,.program-lead,.orv-about-hero-secondary,.orv-about-copy,.orv-hero-lead) {
+    text-wrap: pretty !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+  }
+  body main#content.company-portfolio .portfolio-facts dd > span {
+    text-wrap: balance !important;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  body.orv-business-detail #op-services .business-service-row,
+  body.orv-business-detail #op-services .business-service-row:nth-child(even) {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+  }
+  body.orv-business-detail #op-services .business-service-row > h3 { max-width: none !important; }
+  body main#content.program-detail #scope :is(.program-work-head,.program-work) {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr) !important;
+    column-gap: 18px !important;
+  }
+}
+
+/* Compact magazine categories in two even rows; all eight controls remain visible. */
+@media (max-width: 520px) {
+  body.orv-journal main#content.journal-page .journal-shell:not(.journal-article) .journal-toolbar {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6px !important;
+  }
+  body.orv-journal main#content.journal-page .journal-toolbar .journal-filter {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 5px 2px !important;
+    font-size: 12px !important;
+    line-height: 1.25;
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
