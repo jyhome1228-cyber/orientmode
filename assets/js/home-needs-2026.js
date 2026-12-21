@@ -7,6 +7,7 @@
   const description=document.getElementById('homeNeedDescription');
   const solution=document.getElementById('homeNeedSolution');
   const link=document.getElementById('homeNeedLink');
+  const contact=document.getElementById('homeNeedContact');
   const count=document.getElementById('homeNeedCount');
   if(!buttons.length||![question,description,solution,link,count].every(Boolean))return;
   const content=[
@@ -16,6 +17,8 @@
     {q:'예약채널 콘텐츠와 후기 관리',d:'객실 사진과 소개 문구가 숙소의 강점을 잘 전달하는지 확인합니다. 고객 후기의 주요 불편 사항을 바탕으로 개선안을 제안합니다.',s:'BASIC · 온라인 환경 진단',url:'./solutions/basic/'},
     {q:'재방문 고객 관리',d:'회원 전용 상품과 방문 캠페인, 재방문 혜택의 운영 방향을 제안합니다.',s:'PREMIUM · 고객 접점 확대',url:'./solutions/premium/'}
   ];
+  const concerns=['search','weekday','pricing','reviews','returning'];
+  const programs=['basic','middle','middle','basic','premium'];
   let active=0;
   function draw(index){
     active=(index+content.length)%content.length;
@@ -28,6 +31,10 @@
     description.textContent=item.d;
     solution.textContent=item.s;
     link.href=item.url;
+    if(contact){
+      const query=new URLSearchParams({type:'diagnosis',program:programs[active],service:'hotel-sales-marketing',concern:concerns[active]});
+      contact.href='./contact/?'+query.toString();
+    }
     count.textContent=String(active+1).padStart(2,'0');
   }
   buttons.forEach((button,i)=>button.addEventListener('click',()=>draw(i)));
