@@ -44,6 +44,13 @@
   'brand-complex-development':'브랜드·복합사업 개발'
  };
  if(Object.prototype.hasOwnProperty.call(serviceMap,selectedService))document.getElementById('inqService').value=serviceMap[selectedService];
+ const concerns={search:'검색 노출과 예약 전환',weekday:'평일·비수기 객실 판매',pricing:'객실 요금 산정',reviews:'예약채널 콘텐츠와 후기 관리',returning:'재방문 고객 관리'};
+ const concern=(params.get('concern')||'').toLowerCase();
+ const inquiry=document.getElementById('inqMessage');
+ if(inquiry&&!inquiry.value&&Object.prototype.hasOwnProperty.call(concerns,concern)){
+  inquiry.value='주요 운영 과제: '+concerns[concern]+'\n';
+  inquiry.placeholder='현재 운영 상황과 구체적으로 개선하고 싶은 내용을 적어 주세요.';
+ }
  const get=id=>document.getElementById(id).value.trim();
  const message=(text)=>{status.textContent=text};
  function compose(){
