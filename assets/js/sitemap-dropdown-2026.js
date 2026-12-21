@@ -29,7 +29,8 @@ const items=[
  {name:'BUSINESS',label:'사업 역량',url:'business/',groups:businessGroups},
  {name:'PERFORMANCE',url:'performance/'},
  {name:'PORTFOLIO',url:'portfolio/'},
- {name:'SOLUTIONS',label:'월간 지원 프로그램',url:'solutions/',programs:solutions}
+ {name:'SOLUTIONS',label:'월간 지원 프로그램',url:'solutions/',programs:solutions},
+ {name:'MAGAZINE',url:'insights/'}
 ];
 const a=(name,path,extra='')=>'<a href="'+href(path)+'"'+extra+'>'+name+'</a>';
 function drop(item){
@@ -87,7 +88,7 @@ if(mobile){
    item.groups.flatMap(group=>group.items).map(link=>a(link.name,link.url)).join(''):
    item.programs.map(p=>a(p.name+' · '+p.description,p.url)).join('');
   return '<div class="orv-mobile-section"><button type="button" class="orv-mobile-parent" aria-controls="'+key+'" aria-expanded="false"><span class="orv-mobile-parent-label">'+item.name+'<span class="orv-mobile-parent-description">'+item.label+'</span></span><span class="orv-mobile-chevron" aria-hidden="true"></span></button><div class="orv-mobile-subnav" id="'+key+'" hidden>'+content+'</div></div>';
- }).join('')+a('무료 진단 신청','contact/',' class="orv-mobile-parent orv-mobile-contact"')+a('INSIGHTS','insights/',' class="orv-mobile-insights"');
+ }).join('')+a('무료 진단 신청','contact/',' class="orv-mobile-parent orv-mobile-contact"');
  mobile.querySelectorAll('.orv-mobile-section>button').forEach(button=>button.addEventListener('click',()=>{
   const next=button.getAttribute('aria-expanded')!=='true';
   mobile.querySelectorAll('.orv-mobile-section>button').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true});

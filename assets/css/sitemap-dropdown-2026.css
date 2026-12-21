@@ -149,3 +149,10 @@ body.menu-open{overflow:hidden}
 .site-header .orv-nav-dropdown .orv-nav-list-entry:hover,.site-header .orv-nav-dropdown .orv-nav-list-entry:focus-visible{background:#f2f4f5!important;color:#102635!important}
 .site-header .orv-nav-dropdown .orv-nav-list-overview{display:none!important}
 @media(max-width:1060px){.site-mobile-menu .orv-mobile-overview{display:none!important}}
+
+/* Extra Magazine entry: fit all links before the mobile breakpoint. */
+@media(min-width:1061px) and (max-width:1230px){
+ .site-header .site-nav{gap:clamp(10px,1.25vw,16px)!important}
+ .site-header .orv-nav-toggle{width:23px}
+ .site-header .site-nav .site-cta{padding-inline:13px}
+}

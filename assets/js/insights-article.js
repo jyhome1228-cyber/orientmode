@@ -10,7 +10,7 @@
  let canonical=document.querySelector('link[rel="canonical"]');
  if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}
  if(!item){
-  const title='콘텐츠를 찾을 수 없습니다 | ORIENTIVE Insights';
+  const title='콘텐츠를 찾을 수 없습니다 | ORIENTIVE Magazine';
   const description='해당 글을 찾을 수 없습니다.';
   document.title=title;
   canonical.href=origin+'/insights/';
@@ -24,7 +24,7 @@
   root.querySelector('.journal-related').hidden=true;
   return;
  }
- const title=item.title+' | ORIENTIVE Insights';
+ const title=item.title+' | ORIENTIVE Magazine';
  document.title=title;
  const canonicalUrl=origin+'/insights/article.html?slug='+encodeURIComponent(item.slug);
  canonical.href=canonicalUrl;
