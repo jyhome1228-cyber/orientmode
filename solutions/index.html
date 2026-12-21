@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="../assets/css/orv-reading-rhythm-2026.css?v=20261216-wrap3">
 <style>
 body .orv-program-faq{scroll-margin-top:100px}
+body.orv-faq-in-view #orvConsultFloat{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 body .orv-program-faq .orv-faq-list{border-top:1px solid #aeb9c6}
 body .orv-program-faq details{border-bottom:1px solid #dce2e8;padding:0;background:#fff}
 body .orv-program-faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;min-height:56px;cursor:pointer;list-style:none;color:#101f35;font-size:clamp(15px,1.25vw,18px);font-weight:550;word-break:keep-all;line-height:1.5}
@@ -202,4 +203,14 @@ body .orv-program-faq .orv-faq-action{margin:22px 0 0}
 </footer><script defer src="../assets/js/navigation.js?v=20261216-firebase2"></script>
 <script defer src="../assets/js/sitemap-dropdown-2026.js?v=20261215-v348"></script><script defer src="../assets/js/site-consult-float-2026.js?v=20261216-copy1"></script>
 <script defer src="../assets/js/site-motion-polish-2026.js?v=20261216-steps2"></script>
+<script>
+(()=>{
+ const faq=document.getElementById('faq');
+ if(!faq||!('IntersectionObserver' in window))return;
+ const observer=new IntersectionObserver(([entry])=>{
+  document.body.classList.toggle('orv-faq-in-view',entry.isIntersecting);
+ },{rootMargin:'0px 0px 0px 0px',threshold:0});
+ observer.observe(faq);
+})();
+</script>
 </body></html>
