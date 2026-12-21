@@ -1,0 +1,39 @@
+name: Refresh magazine RSS
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'insights/**/*.html'
+      - 'sitemap.xml'
+      - 'tools/generate_rss.py'
+      - '.github/workflows/magazine-rss.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: orientive-magazine-rss
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Regenerate and validate feed
+        run: python3 tools/generate_rss.py
+      - name: Publish changed feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- rss.xml; then
+            echo "RSS already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rss.xml
+          git commit -m "Refresh ORIENTIVE magazine RSS"
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
