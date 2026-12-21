@@ -149,7 +149,7 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
 @media(max-width:760px){body.orv-home .home-hero__detail .orv-hero-quick{gap:8px 20px;margin-top:14px}body.orv-home #challenges{scroll-margin-top:76px}}
 </style>
 <style>
-#resortGallery .orv-gallery-caption{position:absolute;z-index:3;left:clamp(12px,2vw,28px);top:clamp(12px,2vw,28px);max-width:calc(100% - 24px);margin:0;padding:7px 10px;background:rgba(16,31,53,.76);color:white;font-size:12px;line-height:1.4;letter-spacing:-.025em}
+#resortGallery .orv-gallery-caption{position:absolute;z-index:3;inset:auto auto clamp(12px,2vw,24px) clamp(12px,2vw,24px);width:max-content;height:auto;max-width:calc(100% - 32px);margin:0;padding:5px 9px;background:rgba(16,31,53,.72);color:white;font-size:12px;line-height:1.4;letter-spacing:-.025em;pointer-events:none}
 .orv-home-magazine{padding:clamp(48px,6vw,90px) 0;border-top:1px solid #dce2e8;background:#fff}
 .orv-home-magazine-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
 .orv-home-magazine-heading h2{margin:0;font-size:clamp(23px,2.2vw,30px);font-weight:600;letter-spacing:-.04em}
@@ -192,7 +192,7 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
           <a class="home-button home-button--outline" href="./solutions/#comparison">지원 프로그램 비교</a>
           <a class="home-button" href="./contact/?type=diagnosis">무료 초기 진단 신청</a>
         </div>
-        <p class="orv-hero-quick"><a class="home-text-link" href="#challenges">우리 숙소의 운영 과제 확인</a> <a class="home-text-link" href="./performance/">운영 실적 보기</a></p>
+        <p class="orv-hero-quick"><a class="home-text-link" href="#diagnosis-axes">운영 진단 항목 보기</a> <a class="home-text-link" href="./performance/">운영 실적 보기</a></p>
         
         
       </div>
@@ -210,30 +210,6 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
         <div><dt>제휴 숙소 수</dt><dd><strong>150</strong><span>곳</span></dd><small>2014~2017년 기준, 현재 제휴와 구분</small></div>
       </dl>
       
-    </div>
-  </section>
-
-  <section class="home-section home-challenges" id="challenges" aria-labelledby="challenges-title">
-    <div class="home-shell">
-      <div class="home-section-heading"><h2 id="challenges-title">숙박시설 운영 과제별 지원</h2><p>운영 과제에 따라 진단 항목과 지원 프로그램이 달라집니다.</p></div>
-      <div class="home-needs" data-home-needs>
-        <div class="home-needs__visual" aria-label="다섯 가지 운영 과제 선택">
-          <p class="home-needs__selector-title">운영 과제</p>
-          <div class="home-needs__points" aria-label="상황 선택">
-            <button class="home-needs__node is-active" type="button" data-need-index="0" aria-pressed="true"><span class="orv-copy-keep">검색·예약</span></button>
-            <button class="home-needs__node" type="button" data-need-index="1" aria-pressed="false"><span class="orv-copy-keep">평일·비수기</span></button>
-            <button class="home-needs__node" type="button" data-need-index="2" aria-pressed="false">객실 가격</button>
-            <button class="home-needs__node" type="button" data-need-index="3" aria-pressed="false"><span class="orv-copy-keep">후기·콘텐츠</span></button>
-            <button class="home-needs__node" type="button" data-need-index="4" aria-pressed="false">재방문 고객</button>
-          </div>
-        </div>
-        <div class="home-needs__detail">
-          <p class="home-needs__counter"><span id="homeNeedCount">01</span> / 05 <span class="home-needs__counter-label">선택한 과제</span></p>
-          <div class="home-needs__copy" aria-live="polite" aria-atomic="true"><h3 id="homeNeedQuestion">검색 노출과 예약 전환</h3><p id="homeNeedDescription">대표 사진과 시설 정보, 예약 페이지, 투숙객 후기를 분석해 예약을 어렵게 하는 요인을 찾습니다.</p></div>
-          <div class="home-needs__recommend"><p class="home-needs__recommend-label">관련 프로그램</p><strong id="homeNeedSolution">BASIC · 온라인 환경 진단</strong><a id="homeNeedLink" class="home-text-link" href="./solutions/basic/">관련 프로그램 보기</a></div>
-          <div class="home-needs__controls"><button type="button" class="home-needs__prev" aria-label="이전 과제 보기">이전</button><button type="button" class="home-needs__next" aria-label="다음 과제 보기">다음</button><a id="homeNeedContact" class="home-text-link" href="./contact/?type=diagnosis&amp;program=basic&amp;service=hotel-sales-marketing&amp;concern=search">선택한 과제로 상담</a></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -461,7 +437,6 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
  </div>
 </footer>
 <script defer src="./assets/js/navigation.js?v=20261216-firebase2"></script>
-<script defer src="./assets/js/home-needs-2026.js?v=20261221-consult1"></script>
 <script defer src="./assets/js/home-evidence-2026.js?v=20261216-stable1"></script>
 <script defer src="./assets/js/sitemap-dropdown-2026.js?v=20261221-magazine1"></script>
 <script defer src="./assets/js/site-consult-float-2026.js?v=20261216-copy1"></script>
