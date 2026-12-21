@@ -15,11 +15,13 @@ while(i<jobs.length){
  const {width,route}=jobs[i++];
  const context=await browser.newContext({viewport:{width,height:844},screen:{width,height:844},deviceScaleFactor:1,isMobile:width<768,hasTouch:true,reducedMotion:'reduce'});
  // Do not submit contact forms or send test visitor events to production Firebase.
- await context.route('**/*',async r=>{let u=r.request().url();if(u.startsWith(root)||/^(https:\/\/fonts\.(googleapis|gstatic)\.com\/|https:\/\/cdn\.jsdelivr\.net\/)/.test(u)) await r.continue();else await r.abort()});
+ await context.route('**/*',async r=>{let u=r.request().url();if(u.startsWith(root)||/^(https:\/\/fonts\.(googleapis|gstatic)\.com\/|https:\/\/cdn\.jsdelivr\.net\/)/.test(u)) await r.continue();else if(r.request().resourceType()==='image'&&/^https:\/\/(images\.unsplash\.com|nineworksdatabase\.planus253\.workers\.dev)\//.test(u))await r.continue();else await r.abort()});
  let page=await context.newPage();
  try{
  await page.goto(root+route,{waitUntil:'load',timeout:25000});
  await page.evaluate(()=>document.fonts.ready);
+ await page.evaluate(async()=>{for(const img of document.images)img.loading='eager';await Promise.race([Promise.allSettled([...document.images].map(img=>img.decode())),new Promise(r=>setTimeout(r,9000))]);});
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  const d=await page.evaluate(()=>{
  const W=document.documentElement.clientWidth,main=document.querySelector('main'),round=n=>Math.round(n);
  const isHidden=e=>{let c=getComputedStyle(e);return c.display==='none'||c.visibility==='hidden'||Number(c.opacity)===0||e.getAttribute('aria-hidden')==='true'&&e.tagName!=='IMG'};
@@ -30,8 +32,9 @@ while(i<jobs.length){
  const clippedText=[...document.querySelectorAll('main h1,main h2,main h3,main p,main a, main button, main dd, main dt,main strong')].filter(e=>!isHidden(e)&&e.clientWidth>0&&e.scrollWidth>e.clientWidth+3&&!e.closest('.program-table-scroll,.record-table-wrap')&&getComputedStyle(e).overflowX!=='auto').slice(0,12).map(e=>[id(e),e.clientWidth,e.scrollWidth,e.innerText?.trim().slice(0,55)]);
  const shells=[...main?.querySelectorAll('.home-shell,.company-shell,.business-shell,.program-shell,.contact-shell,.v206-wrap,.journal-shell,.legal-shell')||[]].filter(e=>e.offsetWidth).map(e=>rect(e).slice(0,3).join('/'));
  const header=document.querySelector('.site-header');const title=document.querySelector('main h1');const gallery=document.querySelector('#resortGalleryCaption');const footer=document.querySelector('.sf-shell');
+ const oversize=[...main?.querySelectorAll('img')||[]].filter(e=>e.offsetWidth>50&&e.offsetHeight>e.offsetWidth*1.8&&e.offsetHeight>400&&!isHidden(e)).map(e=>[id(e),rect(e),e.getAttribute('src')]).slice(0,12);
  const images=[...main?.querySelectorAll('img')||[]].filter(e=>e.complete&&e.naturalWidth===0&&!isHidden(e)).map(e=>e.getAttribute('src')).slice(0,8);
- return {W,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth,main:!!main,header:header?rect(header):null,footer:footer?rect(footer):null,title:title?rect(title):null,shells:[...new Set(shells)],overflow:over,clippedText,brokenImages:images,caption:gallery?rect(gallery):null};
+ return {W,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth,main:!!main,header:header?rect(header):null,footer:footer?rect(footer):null,title:title?rect(title):null,shells:[...new Set(shells)],overflow:over,clippedText,brokenImages:images,oversize,caption:gallery?rect(gallery):null};
  });
  result.push({route,width,...d});
  if(width===390&&samples.has(route)){
@@ -43,7 +46,7 @@ while(i<jobs.length){
 }));
 await browser.close();
 fs.writeFileSync('qa-mobile-output/results.json',JSON.stringify(result,null,2));
-const errors=result.filter(x=>x.error||!x.main||x.doc>x.W+2||x.overflow?.length||x.clippedText?.length||x.brokenImages?.length);
+const errors=result.filter(x=>x.error||!x.main||x.doc>x.W+2||x.overflow?.length||x.clippedText?.length||x.brokenImages?.length||x.oversize?.length);
 console.log('MOBILE QA SUMMARY: '+JSON.stringify({tests:result.length,errors:errors.length,widths}));
 for(const x of errors)console.log('ISSUE '+JSON.stringify(x));
 for(const x of result.filter(x=>x.width===390))console.log('FRAME '+JSON.stringify({route:x.route,width:x.width,W:x.W,doc:x.doc,shells:x.shells,title:x.title,header:x.header,footer:x.footer,caption:x.caption,error:x.error}));
