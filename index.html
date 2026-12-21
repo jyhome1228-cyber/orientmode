@@ -140,6 +140,14 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
 @media(max-width:760px){#main .home-capabilities .service-symbol{width:30px;height:30px;margin-bottom:10px}}
 </style>
 <link rel="stylesheet" href="./assets/css/orv-reading-rhythm-2026.css?v=20261216-wrap3">
+<style>
+body.orv-home .home-hero__detail .orv-hero-quick{display:flex;flex-wrap:wrap;gap:10px 24px;margin:15px 0 0;padding:0;line-height:1.65}
+body.orv-home .orv-hero-quick .home-text-link{color:#101f35;font-size:13px}
+body.orv-home .orv-evidence-action{margin:15px 0 0}
+body.orv-home #challenges{scroll-margin-top:100px}
+body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
+@media(max-width:760px){body.orv-home .home-hero__detail .orv-hero-quick{gap:8px 20px;margin-top:14px}body.orv-home #challenges{scroll-margin-top:76px}}
+</style>
 </head>
 <body class="orv-home">
 <div class="orv-brand-splash" id="orvBrandSplash" style="display:none"><img src="./assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="125" height="26" fetchpriority="high" decoding="async"><button class="orv-brand-splash__skip" type="button" aria-label="로고 인트로 건너뛰기">건너뛰기</button></div>
@@ -161,14 +169,15 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
     <div class="home-shell home-hero__intro">
       <div>
         
-        <h1 id="home-title"><span>숙박시설 운영과 객실 판매</span> <span>오리엔티브</span></h1>
+        <h1 id="home-title"><span>숙박시설 운영 경험을 바탕으로</span> <span>객실 판매 전략을 설계합니다.</span></h1>
       </div>
       <div class="home-hero__detail">
-        <p>객실 판매량과 요금, 채널별 예약 실적을 바탕으로<br class="orv-copy-break"> 시설별 판매 전략을 수립합니다.<br class="orv-sentence-break">매월 매출과 운영비의 변화를 분석해<br class="orv-copy-break"> 다음 달 실행계획에 반영합니다.</p>
+        <p>오리엔티브는 오리엔트그룹의 숙박사업 전문 브랜드입니다.<br class="orv-sentence-break">객실 요금, 예약채널, 고객 후기를 분석해 시설별 개선 방향을 정하고, 매월 실행과 성과 점검을 지원합니다.</p>
         <div class="home-actions">
-          <a class="home-button home-button--outline" href="./performance/">운영 실적 보기</a>
+          <a class="home-button home-button--outline" href="./solutions/#comparison">지원 프로그램 비교</a>
           <a class="home-button" href="./contact/?type=diagnosis">무료 초기 진단 신청</a>
         </div>
+        <p class="orv-hero-quick"><a class="home-text-link" href="#challenges">우리 숙소의 운영 과제 확인</a> <a class="home-text-link" href="./performance/">운영 실적 보기</a></p>
         
         
       </div>
@@ -189,11 +198,47 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
     </div>
   </section>
 
+  <section class="home-section home-challenges" id="challenges" aria-labelledby="challenges-title">
+    <div class="home-shell">
+      <div class="home-section-heading"><h2 id="challenges-title">숙박시설 운영 과제별 지원</h2><p>운영 과제에 따라 진단 항목과 지원 프로그램이 달라집니다.</p></div>
+      <div class="home-needs" data-home-needs>
+        <div class="home-needs__visual" aria-label="다섯 가지 운영 과제 선택">
+          <p class="home-needs__selector-title">운영 과제</p>
+          <div class="home-needs__points" aria-label="상황 선택">
+            <button class="home-needs__node is-active" type="button" data-need-index="0" aria-pressed="true"><span class="orv-copy-keep">검색·예약</span></button>
+            <button class="home-needs__node" type="button" data-need-index="1" aria-pressed="false"><span class="orv-copy-keep">평일·비수기</span></button>
+            <button class="home-needs__node" type="button" data-need-index="2" aria-pressed="false">객실 가격</button>
+            <button class="home-needs__node" type="button" data-need-index="3" aria-pressed="false"><span class="orv-copy-keep">후기·콘텐츠</span></button>
+            <button class="home-needs__node" type="button" data-need-index="4" aria-pressed="false">재방문 고객</button>
+          </div>
+        </div>
+        <div class="home-needs__detail">
+          <p class="home-needs__counter"><span id="homeNeedCount">01</span> / 05 <span class="home-needs__counter-label">선택한 과제</span></p>
+          <div class="home-needs__copy" aria-live="polite" aria-atomic="true"><h3 id="homeNeedQuestion">검색 노출과 예약 전환</h3><p id="homeNeedDescription">대표 사진과 시설 정보, 예약 페이지, 투숙객 후기를 분석해 예약을 어렵게 하는 요인을 찾습니다.</p></div>
+          <div class="home-needs__recommend"><p class="home-needs__recommend-label">관련 프로그램</p><strong id="homeNeedSolution">BASIC · 온라인 환경 진단</strong><a id="homeNeedLink" class="home-text-link" href="./solutions/basic/">관련 프로그램 보기</a></div>
+          <div class="home-needs__controls"><button type="button" class="home-needs__prev" aria-label="이전 과제 보기">이전</button><button type="button" class="home-needs__next" aria-label="다음 과제 보기">다음</button><a id="homeNeedContact" class="home-text-link" href="./contact/?type=diagnosis&amp;program=basic&amp;service=hotel-sales-marketing&amp;concern=search">선택한 과제로 상담</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="orv-diagnosis-axes" id="diagnosis-axes" aria-labelledby="orv-axes-title">
+  <div class="home-shell">
+    <div class="orv-axes-heading"><h2 id="orv-axes-title">숙박시설 운영 진단 기준</h2><p>객실 상품, 판매 가격, 예약채널, 투숙객 만족도를 기준으로 분석합니다.</p></div>
+    <ol class="orv-axes-grid">
+      <li><svg class="axis-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="--delay:0ms"><path d="M3 25V14a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v11M3 21h26M6 11V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4"/><path class="detail" pathLength="1" d="M7 17v-2h7v2m4 0v-2h7v2"/></svg><h3>상품</h3><p>객실 구성과 부대시설의 수요 적합성</p></li>
+      <li><svg class="axis-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="--delay:130ms"><path d="M4 9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM4 12h24M10 4v4m12-4v4"/><path class="detail" pathLength="1" d="M10 16l3 8 3-8 3 8 3-8M9 19h14"/></svg><h3>가격</h3><p><span class="orv-copy-keep">요일·시즌별</span> 객실 요금과 예약 수요</p></li>
+      <li><svg class="axis-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="--delay:260ms"><path d="M4 5v22h24M10 24v-5m7 5v-8m7 8V13"/><path class="detail" pathLength="1" d="M8 14l6-5 4 2 9-7m-6 0h6v6"/></svg><h3>판매</h3><p><span class="orv-copy-keep">네이버·OTA·직접</span> 예약채널별 판매 현황</p></li>
+      <li><svg class="axis-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="--delay:390ms"><path d="M13 25l-6 4v-5a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4Z"/><path class="detail" pathLength="1" d="M16 20l-5-5c-3-4 2-7 5-4 3-3 8 0 5 4Z"/></svg><h3>투숙객 관리</h3><p>투숙객 만족도, 후기 및 재방문 현황</p></li>
+    </ol>
+  </div>
+</section>
+
   <section class="home-section home-experience" id="experience" aria-labelledby="experience-title">
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--link">
         <div><h2 id="experience-title">주요 숙박시설 운영 이력</h2><p id="about">오리엔트그룹은 경포콘도에서 객실 운영을 시작해 평창 오리엔트리조트와 태안 오션더힐을 운영했습니다.</p></div>
-        <a class="home-text-link" href="./about/">오리엔티브 소개</a>
+        <a class="home-text-link" href="./portfolio/">전체 사업 이력 보기</a>
       </div>
       <div class="home-history" id="cases" aria-label="오리엔트그룹 숙박사업 연혁">
         <article class="home-history__entry home-history__entry--origin">
@@ -250,52 +295,17 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
   </figure>
   </div>
   
-  <p class="home-revenue__note">월별 매출 기록이며 특정 운영 개선에 따른 증가율을 뜻하지 않습니다.</p>
+  <p class="home-revenue__note">월별 매출 기록이며 특정 운영 개선에 따른 증가율을 뜻하지 않습니다.</p><p class="orv-evidence-action"><a class="home-text-link" href="./performance/">판매 운영 및 매출 실적 자세히 보기</a></p>
 </div>
       
     </div>
   </section>
 
-  <section class="home-section home-challenges" id="challenges" aria-labelledby="challenges-title">
-    <div class="home-shell">
-      <div class="home-section-heading"><h2 id="challenges-title">숙박시설 운영 과제별 지원</h2><p>운영 과제에 따라 진단 항목과 지원 프로그램이 달라집니다.</p></div>
-      <div class="home-needs" data-home-needs>
-        <div class="home-needs__visual" aria-label="다섯 가지 운영 과제 선택">
-          <p class="home-needs__selector-title">운영 과제</p>
-          <div class="home-needs__points" aria-label="상황 선택">
-            <button class="home-needs__node is-active" type="button" data-need-index="0" aria-pressed="true"><span class="orv-copy-keep">검색·예약</span></button>
-            <button class="home-needs__node" type="button" data-need-index="1" aria-pressed="false"><span class="orv-copy-keep">평일·비수기</span></button>
-            <button class="home-needs__node" type="button" data-need-index="2" aria-pressed="false">객실 가격</button>
-            <button class="home-needs__node" type="button" data-need-index="3" aria-pressed="false"><span class="orv-copy-keep">후기·콘텐츠</span></button>
-            <button class="home-needs__node" type="button" data-need-index="4" aria-pressed="false">재방문 고객</button>
-          </div>
-        </div>
-        <div class="home-needs__detail">
-          <p class="home-needs__counter"><span id="homeNeedCount">01</span> / 05 <span class="home-needs__counter-label">선택한 과제</span></p>
-          <div class="home-needs__copy" aria-live="polite" aria-atomic="true"><h3 id="homeNeedQuestion">검색 노출과 예약 전환</h3><p id="homeNeedDescription">대표 사진과 시설 정보, 예약 페이지, 투숙객 후기를 분석해 예약을 어렵게 하는 요인을 찾습니다.</p></div>
-          <div class="home-needs__recommend"><p class="home-needs__recommend-label">관련 프로그램</p><strong id="homeNeedSolution">BASIC · 온라인 환경 진단</strong><a id="homeNeedLink" class="home-text-link" href="./solutions/basic/">관련 프로그램 보기</a></div>
-          <div class="home-needs__controls"><button type="button" class="home-needs__prev" aria-label="이전 과제 보기">이전</button><button type="button" class="home-needs__next" aria-label="다음 과제 보기">다음</button><a class="home-text-link" href="./contact/">운영 상담 신청</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="orv-diagnosis-axes" id="diagnosis-axes" aria-labelledby="orv-axes-title">
-  <div class="home-shell">
-    <div class="orv-axes-heading"><h2 id="orv-axes-title">숙박시설 운영 진단 기준</h2><p>객실 상품, 판매 가격, 예약채널, 투숙객 만족도를 기준으로 분석합니다.</p></div>
-    <ol class="orv-axes-grid">
-      <li><svg class="axis-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="--delay:0ms"><path d="M3 25V14a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v11M3 21h26M6 11V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4"/><path class="detail" pathLength="1" d="M7 17v-2h7v2m4 0v-2h7v2"/></svg><h3>상품</h3><p>객실 구성과 부대시설의 수요 적합성</p></li>
-      <li><svg class="axis-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="--delay:130ms"><path d="M4 9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM4 12h24M10 4v4m12-4v4"/><path class="detail" pathLength="1" d="M10 16l3 8 3-8 3 8 3-8M9 19h14"/></svg><h3>가격</h3><p><span class="orv-copy-keep">요일·시즌별</span> 객실 요금과 예약 수요</p></li>
-      <li><svg class="axis-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="--delay:260ms"><path d="M4 5v22h24M10 24v-5m7 5v-8m7 8V13"/><path class="detail" pathLength="1" d="M8 14l6-5 4 2 9-7m-6 0h6v6"/></svg><h3>판매</h3><p><span class="orv-copy-keep">네이버·OTA·직접</span> 예약채널별 판매 현황</p></li>
-      <li><svg class="axis-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="--delay:390ms"><path d="M13 25l-6 4v-5a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4Z"/><path class="detail" pathLength="1" d="M16 20l-5-5c-3-4 2-7 5-4 3-3 8 0 5 4Z"/></svg><h3>투숙객 관리</h3><p>투숙객 만족도, 후기 및 재방문 현황</p></li>
-    </ol>
-  </div>
-</section>
 <section class="home-section home-programs" id="solutions" aria-labelledby="programs-title">
     <div class="home-shell">
       <div class="home-section-heading home-section-heading--link">
         <div><h2 id="programs-title">월간 숙박사업 지원 프로그램</h2><p>월간 프로그램은 온라인 환경 진단, 판매 구조 개선,<br class="orv-copy-break"> 고객 접점 확대로 구성됩니다.</p></div>
-        
+        <a class="home-text-link" href="./solutions/#comparison">프로그램별 지원 범위 비교</a>
       </div>
       <div class="home-programs__grid">
         <article class="home-program">
@@ -435,7 +445,7 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
  </div>
 </footer>
 <script defer src="./assets/js/navigation.js?v=20261216-firebase2"></script>
-<script defer src="./assets/js/home-needs-2026.js?v=20261216-copy4"></script>
+<script defer src="./assets/js/home-needs-2026.js?v=20261221-consult1"></script>
 <script defer src="./assets/js/home-evidence-2026.js?v=20261216-stable1"></script>
 <script defer src="./assets/js/sitemap-dropdown-2026.js?v=20261215-v348"></script>
 <script defer src="./assets/js/site-consult-float-2026.js?v=20261216-copy1"></script>
