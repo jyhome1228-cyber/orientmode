@@ -70,3 +70,14 @@
  .orv-consult-float__note{font-size:11px!important;line-height:1.6!important}
  .orv-consult-float__intro{margin-bottom:12px}
 }
+
+/* Keep the consultation invitation compact on phones and out of editorial reading. */
+body.orv-journal #orvConsultFloat{display:none!important}
+@media(max-width:760px){
+ .orv-consult-float{width:min(198px,calc(100vw - 24px))!important;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px) + 12px)}
+ .orv-consult-float__inner{padding:6px 50px 6px 6px!important}
+ .orv-consult-float__intro,.orv-consult-float__fine{display:none!important}
+ .orv-consult-float__link{box-sizing:border-box;min-height:44px!important;padding:8px 10px!important;font-size:12px!important;white-space:nowrap!important}
+ .orv-consult-float__link span{margin-left:4px;font-size:14px}
+ .orv-consult-float__close{width:44px!important;height:44px!important;min-height:44px!important;right:3px!important;top:50%!important;transform:translateY(-50%)}
+}

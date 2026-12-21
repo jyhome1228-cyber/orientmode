@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="./assets/css/footer-refinement-2026.css?v=20261216-footer1">
 <link rel="stylesheet" href="./assets/css/orientive-unified-ui-2026.css?v=20261214-v322">
 <link rel="stylesheet" href="./assets/css/home-evidence-2026.css?v=20261215-v338">
-<link rel="stylesheet" href="./assets/css/site-consult-float-2026.css?v=20261215-v362">
+<link rel="stylesheet" href="./assets/css/site-consult-float-2026.css?v=20261221-qa1">
 <link rel="stylesheet" href="./assets/css/home-visual-refinement-2026.css?v=20261216-programs">
 <link rel="stylesheet" href="./assets/css/mobile-content-rhythm-2026.css?v=20261216-v01">
 <link rel="stylesheet" href="./assets/css/site-commercial-polish-2026.css?v=20261216-flow5">
@@ -148,7 +148,20 @@ body.orv-home #challenges{scroll-margin-top:100px}
 body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
 @media(max-width:760px){body.orv-home .home-hero__detail .orv-hero-quick{gap:8px 20px;margin-top:14px}body.orv-home #challenges{scroll-margin-top:76px}}
 </style>
-</head>
+<style>
+#resortGallery .orv-gallery-caption{position:absolute;z-index:3;left:clamp(12px,2vw,28px);top:clamp(12px,2vw,28px);max-width:calc(100% - 24px);margin:0;padding:7px 10px;background:rgba(16,31,53,.76);color:white;font-size:12px;line-height:1.4;letter-spacing:-.025em}
+.orv-home-magazine{padding:clamp(48px,6vw,90px) 0;border-top:1px solid #dce2e8;background:#fff}
+.orv-home-magazine-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+.orv-home-magazine-heading h2{margin:0;font-size:clamp(23px,2.2vw,30px);font-weight:600;letter-spacing:-.04em}
+.orv-home-magazine-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,4vw,60px);align-items:center}
+.orv-home-magazine-photo{display:block;overflow:hidden;aspect-ratio:2/1}
+.orv-home-magazine-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.orv-home-magazine-copy time{font-size:12px;color:#586777}
+.orv-home-magazine-copy h3{font-size:clamp(19px,2vw,26px);line-height:1.45;font-weight:600;letter-spacing:-.035em;margin:12px 0}
+.orv-home-magazine-copy h3 a{color:inherit;text-decoration:none}
+.orv-home-magazine-copy p{font-size:15px;line-height:1.8;margin:0 0 18px;word-break:keep-all}
+@media(max-width:760px){.orv-home-magazine-grid{grid-template-columns:1fr;gap:20px}.orv-home-magazine-heading{margin-bottom:18px}.orv-home-magazine-copy h3{margin:8px 0}.orv-home-magazine-copy p{font-size:14px}}
+</style></head>
 <body class="orv-home">
 <div class="orv-brand-splash" id="orvBrandSplash" style="display:none"><img src="./assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="125" height="26" fetchpriority="high" decoding="async"><button class="orv-brand-splash__skip" type="button" aria-label="로고 인트로 건너뛰기">건너뛰기</button></div>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -157,7 +170,7 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
 <main id="main" class="home-main" tabindex="-1">
   <section class="home-hero" aria-labelledby="home-title">
     <figure class="home-hero__photo" id="resortGallery" aria-label="숙박시설 전경 및 조감도">
-      <img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261215-070033-kakaotalk-photo-2026-12-15-15-57-08-002-45d5130e.webp" alt="해안 숙박시설과 녹지, 해안선의 항공 전경" width="3080" height="1105" fetchpriority="high" decoding="async">
+      <img src="./assets/images/operations/taean-coast.jpg" alt="태안 오션더힐의 해안과 객실동 전경" width="2200" height="810" fetchpriority="high" decoding="async">
       <img src="./assets/images/hero/hotel.webp" alt="해안 호텔 두 동과 야외 수영장 조감도" aria-hidden="true" decoding="async" fetchpriority="low">
       <img src="./assets/images/hero/villas.webp" alt="숲을 따라 배치된 빌라 단지 조감도" aria-hidden="true" decoding="async" fetchpriority="low">
       <div class="gallery-dots" role="group" aria-label="배너 사진 선택" hidden>
@@ -165,6 +178,7 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
         <button type="button" aria-label="해안 호텔 조감도 보기"></button>
         <button type="button" aria-label="빌라 단지 조감도 보기"></button>
       </div>
+    <figcaption id="resortGalleryCaption" class="orv-gallery-caption">태안 오션더힐 전경</figcaption>
     </figure>
     <div class="home-shell home-hero__intro">
       <div>
@@ -409,6 +423,7 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
     </div>
   </section>
 
+  <section class="home-section orv-home-magazine" aria-labelledby="orv-home-magazine-title"><div class="home-shell"><div class="orv-home-magazine-heading"><h2 id="orv-home-magazine-title">매거진</h2><a class="home-text-link" href="./insights/">전체 콘텐츠 보기</a></div><div class="orv-home-magazine-grid"><a class="orv-home-magazine-photo" href="./insights/2027-operations-plan.html" aria-label="2027년 숙박시설 운영계획, 연말에 점검할 다섯 가지 읽기"><img src="./assets/images/operations/taean-coast.jpg" width="2200" height="810" loading="lazy" decoding="async" alt="태안 오션더힐 해안 전경"></a><div class="orv-home-magazine-copy"><time datetime="2026-12-21">2026.12.21</time><h3><a href="./insights/2027-operations-plan.html">2027년 숙박시설 운영계획, 연말에 점검할 다섯 가지</a></h3><p>새해 운영계획을 수립하기 위해 객실 판매, 현장 운영 및 고객 경험에서 우선적으로 점검할 항목을 정리했습니다.</p><a class="home-text-link" href="./insights/2027-operations-plan.html">매거진 읽기</a></div></div></div></section>
   <section class="home-contact" id="contact" aria-labelledby="contact-title">
     <div class="home-shell home-contact__inner"><div><h2 id="contact-title">숙박시설 운영 및 매출 개선 상담</h2><p>시설별 운영 현황과 매출에 따라 지원 범위를 협의합니다.</p></div><a class="home-button home-button--light" href="./contact/?type=diagnosis">초기 진단 신청</a></div>
   </section>
@@ -457,6 +472,7 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
  function show(next){
   pending=null;
   index=next;
+  document.getElementById('resortGalleryCaption').textContent=['태안 오션더힐 전경','숙박시설 개발 구상 조감도','숙박시설 개발 구상 조감도'][index];
   slides.forEach((img,i)=>{
    img.classList.toggle('shown',i===index);
    img.setAttribute('aria-hidden',String(i!==index));
