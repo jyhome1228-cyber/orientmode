@@ -252,3 +252,22 @@ body.orv-journal main#content.journal-page .journal-related__grid > a img {
     column-gap: 18px !important;
   }
 }
+
+/* Compact magazine categories in two even rows; all eight controls remain visible. */
+@media (max-width: 520px) {
+  body.orv-journal main#content.journal-page .journal-shell:not(.journal-article) .journal-toolbar {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6px !important;
+  }
+  body.orv-journal main#content.journal-page .journal-toolbar .journal-filter {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 5px 2px !important;
+    font-size: 12px !important;
+    line-height: 1.25;
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
