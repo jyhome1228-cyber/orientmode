@@ -17,7 +17,7 @@
  const fallback='이메일 앱에서 직접 발송하거나 문의 내용을 복사해 전송해 주세요.';
  if(apiMode){
   submitButton.textContent='상담 신청서 접수하기';
-  if(notice)notice.textContent='상담 내용을 안전하게 접수 서버에 전송합니다. 접수가 완료되면 접수번호가 표시됩니다. 자동 접수가 실패하면 이메일로 직접 문의하실 수 있습니다.';
+  if(notice)notice.textContent='상담 신청 내용을 접수합니다. 접수가 완료되면 접수번호가 표시됩니다. 자동 접수가 실패하면 이메일로 직접 문의하실 수 있습니다.';
   if(captchaContainer){
    captchaContainer.hidden=false;
    const loader=document.createElement('script');
@@ -26,7 +26,7 @@
    loader.addEventListener('load',()=>{
     if(window.turnstile?.render)captchaId=window.turnstile.render(captchaContainer,{sitekey:siteKey,theme:'light'});
    });
-   loader.addEventListener('error',()=>{message('스팸 검증을 불러오지 못했습니다. 문의 내용 복사 기능으로 이메일을 보내주세요.')});
+   loader.addEventListener('error',()=>{message('자동 접수 확인을 불러오지 못했습니다. 문의 내용 복사 기능으로 이메일을 발송해 주시기 바랍니다.')});
    document.head.appendChild(loader);
   }
  }
@@ -49,7 +49,7 @@
  const inquiry=document.getElementById('inqMessage');
  if(inquiry&&!inquiry.value&&Object.prototype.hasOwnProperty.call(concerns,concern)){
   inquiry.value='주요 운영 과제: '+concerns[concern]+'\n';
-  inquiry.placeholder='현재 운영 상황과 구체적으로 개선하고 싶은 내용을 적어 주세요.';
+  inquiry.placeholder='시설 운영 현황과 주요 개선 과제를 기재해 주세요.';
  }
  const get=id=>document.getElementById(id).value.trim();
  const message=(text)=>{status.textContent=text};
@@ -90,7 +90,7 @@
   e.preventDefault();if(!validate())return;
   if(!apiMode){
    const {subject,body}=compose();
-   message('이메일 앱이 열리면 직접 발송해 주세요. 아직 상담 신청이 접수된 것은 아닙니다.');
+   message('이메일 앱에서 발송을 완료하면 상담 문의가 접수됩니다.');
    const a=document.createElement('a');a.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);a.click();
    return;
   }
@@ -116,7 +116,7 @@
     form.reset();preview.hidden=true;
    }else throw Error('submission_failed');
   }catch{
-   message('자동 접수가 완료되지 않았습니다. 접수된 것으로 간주하지 말고 문의 내용을 복사해 '+recipient+'으로 직접 보내주세요.');
+   message('자동 접수가 완료되지 않았습니다. 문의 내용을 복사하여 '+recipient+'으로 발송해 주시기 바랍니다.');
   }finally{
    submitButton.disabled=false;
    if(captchaId!==null&&window.turnstile?.reset)window.turnstile.reset(captchaId);
@@ -128,11 +128,11 @@
   try{
    if(!navigator.clipboard?.writeText)throw Error('Clipboard unsupported');
    await navigator.clipboard.writeText(text);preview.hidden=true;
-   message('문의 내용을 복사했습니다. '+recipient+'으로 직접 보내주세요. 아직 접수된 것은 아닙니다.');
+   message('문의 내용을 복사했습니다. '+recipient+'으로 발송해 주시기 바랍니다. 이메일 발송 후 접수됩니다.');
   }catch{
    preview.hidden=false;previewText.value=text;previewText.focus();previewText.select();
    try{previewText.setSelectionRange(0,text.length)}catch{}
-   message('자동 복사가 지원되지 않습니다. 아래 내용을 직접 복사해 '+recipient+'으로 이메일을 보내주세요.');
+   message('자동 복사를 사용할 수 없습니다. 아래 내용을 복사하여 '+recipient+'으로 이메일을 발송해 주시기 바랍니다.');
   }
  });
 })();
