@@ -2,6 +2,8 @@
 (()=>{
  const articles=Array.isArray(window.ORIENTIVE_INSIGHTS)?window.ORIENTIVE_INSIGHTS:[];
  const slug=new URLSearchParams(location.search).get('slug');
+ const known=new Set(["why-bookings-stall","daily-operations-check","room-pricing","metrics-beyond-occupancy","why-brand-matters","guest-experience-over-room","channel-strategy","hotel-photography","better-reviews","repeat-visitors","off-season-demand","where-to-improve","taean-17-months","member-sales-history","food-brand-operations","2027-operations-plan"]);
+ if(known.has(slug)){location.replace('./'+slug+'.html');return;}
  const item=articles.find(a=>a.slug===slug);
  const root=document.getElementById('journalArticle');
  if(!root)return;
