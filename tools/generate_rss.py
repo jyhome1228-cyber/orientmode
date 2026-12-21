@@ -68,7 +68,7 @@ def rss_date(value):
 def main():
     items = []
     for path in sorted((ROOT / "insights").glob("*.html")):
-        if path.name == "index.html":
+        if path.name in {"index.html", "article.html"}:
             continue
         source = path.read_text(encoding="utf-8")
         data = article_data(source)
