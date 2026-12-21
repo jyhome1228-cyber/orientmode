@@ -1,0 +1,30 @@
+name: Notify IndexNow after ORIENTIVE deployment
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'assets/**'
+      - 'js/**'
+      - 'css/**'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'tools/indexnow_notify.py'
+      - '.github/workflows/indexnow.yml'
+      - '6b9c684b87c71aacb356f73d73126bec.txt'
+permissions:
+  contents: read
+concurrency:
+  group: orientive-indexnow
+  cancel-in-progress: true
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify deployed pages and submit changed URLs
+        run: python3 tools/indexnow_notify.py
