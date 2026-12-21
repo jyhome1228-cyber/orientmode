@@ -44,7 +44,7 @@ while(i<jobs.length){
  return {orphan:orphan.slice(0,30),W,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth,main:!!main,header:header?rect(header):null,footer:footer?rect(footer):null,title:title?rect(title):null,shells:[...new Set(shells)],overflow:over,clippedText,brokenImages:images,oversize,caption:gallery?rect(gallery):null};
  });
  result.push({route,width,...d});
- if(width===390||(width===320&&samples.has(route))){
+ if((width===390&&samples.has(route))||((width===320||width===390)&&route.startsWith('/insights/'))||(width===768&&['/business/','/business/hotel-sales-marketing/','/solutions/middle/'].includes(route))){
   let key=route==='/'?'home':route.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   await page.screenshot({path:'qa-mobile-output/'+key+'-'+width+'.jpg',type:'jpeg',quality:65,fullPage:true,animations:'disabled',timeout:15000});
  }
@@ -57,10 +57,13 @@ await check('mobile menu opens and navigation works','/',async p=>{const b=p.loc
 await check('mobile menu close','/about/',async p=>{let b=p.locator('.site-menu-toggle');await b.click();await p.waitForTimeout(250);let opened=await b.getAttribute('aria-expanded');await b.click();return opened==='true'&&await b.getAttribute('aria-expanded')==='false'});
 await check('magazine category switches','/insights/',async p=>{const a=p.locator('.journal-filter');let all=await p.locator('.journal-card:visible').count();await a.nth(1).click();let filtered=await p.locator('.journal-card:visible').count();await a.first().click();return all>filtered&&filtered>0&&await p.locator('.journal-card:visible').count()===all});
 await check('magazine article link','/insights/',async p=>{const a=p.locator('.journal-card a').first();const href=await a.getAttribute('href');await a.click();await p.waitForURL('**/*.html');return p.url().includes(href.split('/').at(-1))});
+await check('resort gallery all slides','/',async p=>{await p.unroute('**/*');await p.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());const g=p.locator('#resortGallery');const dots=g.locator('button');await p.waitForFunction(()=>[...document.querySelectorAll('#resortGallery img')].every(i=>i.complete&&i.naturalWidth>0));for(let i of [1,2,0]){await dots.nth(i).click();if(await dots.nth(i).getAttribute('aria-pressed')!=='true')return false;let overlap=await g.evaluate(e=>{let c=e.querySelector('figcaption').getBoundingClientRect(),d=e.querySelector('.gallery-dots').getBoundingClientRect();return c.left<d.right&&c.right>d.left&&c.top<d.bottom&&c.bottom>d.top});if(overlap)return false;}return true;});
 await check('contact empty input validation','/contact/',async p=>{const form=p.locator('#orientContactForm');await form.waitFor();const submit=form.locator('button[type=submit],input[type=submit]').first();await submit.click();return await p.evaluate(()=>!document.querySelector('#orientContactForm').checkValidity()||!!document.querySelector('#inqStatus')?.textContent.trim())});
+await check('FAQ opens and closes','/solutions/',async p=>{let item=p.locator('#faq details').first();if(!await item.count())return false;let summary=item.locator('summary');await summary.click();if(await item.getAttribute('open')===null)return false;await summary.click();return await item.getAttribute('open')===null;});
 await check('service comparison horizontal scroll','/solutions/',async p=>{let d=await p.locator('.program-table-scroll').first().evaluate(e=>{const start=e.scrollLeft;e.scrollLeft=100;return {width:e.clientWidth,scrollWidth:e.scrollWidth,scrolled:e.scrollLeft>start}});return d.scrolled?d:false});
 fs.writeFileSync('qa-mobile-output/interactions.json',JSON.stringify(interactions,null,2));console.log('INTERACTIONS '+JSON.stringify(interactions));
 await browser.close();
+for(const x of result.filter(x=>x.orphan?.length)) { const a=x.orphan.filter(o=>/^(h[123]|p\.journal-article__lede)/.test(o[0]));if(a.length)console.log('WRAP '+JSON.stringify({route:x.route,width:x.width,orphan:a})); }
 fs.writeFileSync('qa-mobile-output/results.json',JSON.stringify(result,null,2));
 const errors=result.filter(x=>x.error||!x.main||x.doc>x.W+2||x.overflow?.length||x.clippedText?.length||x.brokenImages?.length||x.oversize?.length);
 console.log('MOBILE QA SUMMARY: '+JSON.stringify({tests:result.length,errors:errors.length,widths}));
