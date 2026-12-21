@@ -29,6 +29,19 @@
 <link rel="stylesheet" href="../assets/css/site-motion-polish-2026.css?v=20261216-motion1">
 <script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).get('maintenance-preview')==='1'||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;var k='orv-brand-entry-20261216';if(sessionStorage.getItem(k)==='1')return;sessionStorage.setItem(k,'1');document.documentElement.classList.add('orv-brand-intro')}catch(_){}})();</script>
 <link rel="stylesheet" href="../assets/css/orv-reading-rhythm-2026.css?v=20261216-wrap3">
+<style>
+body .orv-program-faq{scroll-margin-top:100px}
+body .orv-program-faq .orv-faq-list{border-top:1px solid #aeb9c6}
+body .orv-program-faq details{border-bottom:1px solid #dce2e8;padding:0;background:#fff}
+body .orv-program-faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;min-height:56px;cursor:pointer;list-style:none;color:#101f35;font-size:clamp(15px,1.25vw,18px);font-weight:550;word-break:keep-all;line-height:1.5}
+body .orv-program-faq summary::-webkit-details-marker{display:none}
+body .orv-program-faq summary::after{content:"+";flex:none;font-size:24px;font-weight:400;line-height:1}
+body .orv-program-faq details[open]>summary::after{content:"−"}
+body .orv-program-faq summary:focus-visible{outline:2px solid #29435f;outline-offset:3px}
+body .orv-program-faq details p{max-width:900px;padding:0 24px 22px 0;margin:0;line-height:1.8;color:#35465a;word-break:keep-all;overflow-wrap:anywhere}
+body .orv-program-faq .orv-faq-action{margin:22px 0 0}
+@media(max-width:760px){body .orv-program-faq{scroll-margin-top:76px}body .orv-program-faq summary{padding:16px 0;gap:12px}body .orv-program-faq details p{padding-right:10px}}
+</style>
 </head>
 <body class="orv-programs">
 <div class="orv-brand-splash" id="orvBrandSplash" style="display:none"><img src="../assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="125" height="26" fetchpriority="high" decoding="async"><button class="orv-brand-splash__skip" type="button" aria-label="로고 인트로 건너뛰기">건너뛰기</button></div><a class="skip" href="#content">본문 바로가기</a>
@@ -36,7 +49,7 @@
 <nav class="overlaymenu site-mobile-menu" id="mobileNav" aria-label="모바일 메뉴" aria-hidden="true"><a href="../about/">ABOUT</a><a href="../business/">BUSINESS</a><a href="../performance/">PERFORMANCE</a><a href="../portfolio/">PORTFOLIO</a><a href="../solutions/" aria-current="page">SOLUTIONS</a><a href="../contact/" class="menu-contact">CONTACT</a></nav>
 <main id="content" tabindex="-1" class="program-main program-overview">
   <section class="program-overview-hero orv-editorial-hero" id="programs"><div class="program-shell orv-editorial-hero__grid"><div class="orv-editorial-hero__copy"><h1><span class="orv-hero-line">숙박시설 월간</span><span class="orv-hero-line"><span class="orv-copy-keep">운영·판매</span> 지원 프로그램</span></h1><p class="program-lead orv-hero-lead">온라인 환경 진단, 판매 구조 개선, 고객 접점 확대를 월 단위로 지원합니다.<br class="orv-sentence-break">
-모든 프로그램에 사업 진단보고서와 월간 리포트가 포함됩니다.</p><div class="orv-hero-actions"><a class="orv-hero-button" href="../contact/">무료 초기 진단 신청</a></div><nav class="program-jumps" aria-label="프로그램 안내 바로가기"><a class="program-text-link" href="#program-options">프로그램 선택</a><a class="program-text-link" href="#comparison">지원 범위 비교</a><a class="program-text-link" href="#conditions"><span class="orv-copy-keep">비용·진행</span> 조건</a><a class="program-text-link" href="#process">진행 방식</a></nav></div><figure class="orv-editorial-hero__photo"><img src="../assets/images/operations/taean-dusk.jpg" alt="태안 오션더힐 숙박시설 전경" decoding="async" fetchpriority="high"></figure></div></section>
+모든 프로그램에 사업 진단보고서와 월간 리포트가 포함됩니다.</p><div class="orv-hero-actions"><a class="orv-hero-button" href="../contact/">무료 초기 진단 신청</a></div><nav class="program-jumps" aria-label="프로그램 안내 바로가기"><a class="program-text-link" href="#program-options">프로그램 선택</a><a class="program-text-link" href="#comparison">지원 범위 비교</a><a class="program-text-link" href="#conditions"><span class="orv-copy-keep">비용·진행</span> 조건</a><a class="program-text-link" href="#process">진행 방식</a><a class="program-text-link" href="#faq">자주 묻는 질문</a></nav></div><figure class="orv-editorial-hero__photo"><img src="../assets/images/operations/taean-dusk.jpg" alt="태안 오션더힐 숙박시설 전경" decoding="async" fetchpriority="high"></figure></div></section>
   <section class="orv-diagnosis-axes" id="diagnosis-axes" aria-labelledby="orv-axes-title">
   <div class="program-shell">
     <div class="orv-axes-heading"><h2 id="orv-axes-title">숙박시설 운영 진단 기준</h2><p>객실 상품, 판매 가격, 예약채널, 투숙객 만족도를 기준으로 분석합니다.</p></div>
@@ -131,6 +144,20 @@
   <li><span class="orv-process-index" aria-hidden="true">03</span><h3>실행 지원</h3><p>합의된 범위에서 채널 정보·콘텐츠·요금·숙박상품을 개선합니다.</p><strong class="orv-step-output">수행 결과물 및 실행 내역</strong></li>
   <li><span class="orv-process-index" aria-hidden="true">04</span><h3>결과 점검</h3><p><span class="orv-copy-keep">예약·매출·비용·후기</span> 변화를 확인하고<br class="orv-copy-break"> 다음 달 과제를 정합니다.</p><strong class="orv-step-output">월간 성과보고 및 다음 달 운영계획</strong></li>
 </ol>
+    </div>
+  </section>
+
+  <section class="program-section orv-program-faq" id="faq" aria-labelledby="faq-title">
+    <div class="program-shell">
+      <div class="program-section-heading"><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div class="orv-faq-list">
+        <details><summary>어떤 프로그램을 선택해야 하나요?</summary><p>검색 노출과 사진·후기 정비가 우선이라면 BASIC, 객실 요금과 평일·비수기 판매 개선이 필요하다면 GROWTH, 회원 연계 가능성과 재방문 고객 전략까지 검토하려면 PREMIUM을 상담해 보세요. 시설별 현황에 따라 적합한 범위를 안내합니다.</p></details>
+        <details><summary>무료 초기 진단을 신청하면 바로 진행되나요?</summary><p>신청 내용을 검토해 시설 유형, 운영 현황, 개선 과제 및 지원 가능 범위를 확인합니다. 선정된 시설에 초기 진단과 후속 상담 절차를 개별 안내합니다.</p></details>
+        <details><summary>광고비와 콘텐츠 제작비도 월 이용료에 포함되나요?</summary><p>월 이용료는 VAT 별도이며 사업 진단보고서와 월간 리포트가 포함됩니다. 광고 집행, 추가 콘텐츠 제작 및 예약채널 직접 운영의 범위와 비용은 계약 시 별도로 협의합니다.</p></details>
+        <details><summary>프로그램 이용 중 기존 시설 운영은 누가 담당하나요?</summary><p>일상적인 객실·시설 관리, 현장 인력 배치 및 고객 응대는 기존 운영자가 담당합니다. 오리엔티브는 합의된 업무 범위에서 운영 진단, 판매 전략, 실행 지원 및 성과 점검을 담당합니다. 위탁운영은 별도 문의가 필요합니다.</p></details>
+        <details><summary>회원 연계나 매출 증가가 보장되나요?</summary><p>회원 연계는 시설 조건과 상품 구성, 실제 운영 가능 범위를 확인해 협의합니다. 과거 운영 실적은 참고 자료이며 특정 매출이나 예약 증가를 보장하지 않습니다.</p></details>
+      </div>
+      <p class="orv-faq-action"><a class="program-text-link" href="../contact/?type=diagnosis">우리 숙소에 맞는 프로그램 상담하기</a></p>
     </div>
   </section>
 
