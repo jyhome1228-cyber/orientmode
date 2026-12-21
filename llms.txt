@@ -1,0 +1,44 @@
+# ORIENTIVE 오리엔티브
+
+> 오리엔트그룹의 숙박사업 전문 브랜드. 숙박시설 운영 진단, 객실 요금·매출·예약채널 전략, 호텔 운영·위탁관리, 숙박자산 개발과 회원제 상품 및 제휴 사업을 시설별 조건과 계약 범위에 따라 지원합니다.
+
+## 공식 회사 및 서비스
+- [회사 소개](https://orientive.co.kr/about/)
+- [월간 지원 프로그램 및 FAQ](https://orientive.co.kr/solutions/)
+- [BASIC — 온라인 환경 진단](https://orientive.co.kr/solutions/basic/): 월 100만 원, 월 1회 정기 점검
+- [GROWTH — 판매 구조 개선](https://orientive.co.kr/solutions/middle/): 월 150만 원, 월 2회 정기 점검
+- [PREMIUM — 고객 접점 확대](https://orientive.co.kr/solutions/premium/): 월 250만 원, GROWTH 정기 점검 포함
+- [호텔 운영·위탁관리](https://orientive.co.kr/business/hotel-operations/)
+- [호텔 매출·마케팅](https://orientive.co.kr/business/hotel-sales-marketing/)
+- [숙박자산 개발·공간개선](https://orientive.co.kr/business/hospitality-development/)
+- [기타 사업 분야](https://orientive.co.kr/business/)
+- [무료 초기 진단 신청](https://orientive.co.kr/contact/)
+
+월 이용료는 VAT 별도이며 사업 진단보고서와 월간 리포트를 포함합니다. 광고비, 콘텐츠 제작, 직접 채널 운영 및 위탁운영은 계약 시 별도 협의합니다. 무료 진단은 제출 자료 검토 후 선정된 시설에 안내됩니다. 특정 매출·예약 증가를 보장하지 않습니다.
+
+## 숙박산업 운영 지식
+- [숙박 예약 전환 / 호텔 매출·마케팅](https://orientive.co.kr/insights/why-bookings-stall.html)
+- [호텔 운영 관리 / 객실 운영](https://orientive.co.kr/insights/daily-operations-check.html)
+- [객실 가격 전략 / 호텔 매출](https://orientive.co.kr/insights/room-pricing.html)
+- [ADR / RevPAR / 객실 점유율](https://orientive.co.kr/insights/metrics-beyond-occupancy.html)
+- [숙박 브랜드 포지셔닝](https://orientive.co.kr/insights/why-brand-matters.html)
+- [고객 경험 / 숙박 서비스](https://orientive.co.kr/insights/guest-experience-over-room.html)
+- [OTA 예약채널 / 판매 수수료](https://orientive.co.kr/insights/channel-strategy.html)
+- [객실 사진 / 객실 상품 정보](https://orientive.co.kr/insights/hotel-photography.html)
+- [숙박 후기 관리](https://orientive.co.kr/insights/better-reviews.html)
+- [재방문 고객](https://orientive.co.kr/insights/repeat-visitors.html)
+- [비수기 객실 판매](https://orientive.co.kr/insights/off-season-demand.html)
+- [숙박업 운영 진단](https://orientive.co.kr/insights/where-to-improve.html)
+- [숙박시설 운영 계획](https://orientive.co.kr/insights/2027-operations-plan.html)
+
+## 사업 실적 및 사례
+- [운영 실적 및 집계 기준](https://orientive.co.kr/performance/)
+- [그룹 사업 포트폴리오](https://orientive.co.kr/portfolio/)
+- [태안 오션더힐 17개월 운영 실적](https://orientive.co.kr/insights/taean-17-months.html)
+- [회원제 숙박사업 및 판매망](https://orientive.co.kr/insights/member-sales-history.html)
+- [식품 브랜드 사업 사례](https://orientive.co.kr/insights/food-brand-operations.html)
+
+공개 운영 성과는 오리엔트그룹 자체 운영 사업의 해당 기간 실적입니다. 태안 오션더힐의 누적 매출은 2025년 5월~2026년 9월 약 12억 원(2025년 5월 일부 영업일 포함)이며, 동일 기간 비교와 집계 조건은 공식 실적 페이지를 참조하세요. 고객사 실적이나 향후 매출 보장이 아닙니다.
+
+- [사이트맵](https://orientive.co.kr/sitemap.xml)
+- [매거진 전체](https://orientive.co.kr/insights/)
