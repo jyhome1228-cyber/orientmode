@@ -156,3 +156,52 @@ body main#content.legal-main .legal-content :is(p,li,dd,a) {
     overflow-wrap: anywhere;
   }
 }
+
+/* Visual QA: image dimensions from HTML attributes must not override card proportions. */
+body main#content.orv-v206 .v206-case .v206-photo img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+body.orv-journal main#content.journal-page .journal-related__grid > a img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  align-self: start;
+}
+@media (max-width: 760px) {
+  body main#content.orv-v206 .v206-case .v206-photo img {
+    aspect-ratio: 16 / 9;
+  }
+  body.orv-home main#main .home-hero__detail > p.orv-hero-quick {
+    margin: 14px 0 0 !important;
+    gap: 8px 20px;
+  }
+  body main#content.journal-page .journal-article .journal-back {
+    margin-bottom: 24px;
+  }
+  body.orv-journal main#content.journal-page .journal-article p.journal-article__lede {
+    margin-bottom: 26px !important;
+  }
+  body main#content.program-detail > section.orv-program-fit-section {
+    padding-top: 0 !important;
+  }
+}
+@media (max-width: 480px) {
+  body.orv-journal main#content.journal-page .journal-related__grid > a img {
+    width: 96px;
+    max-width: 100%;
+    height: 72px !important;
+    max-height: 72px;
+    margin: 0;
+    align-self: center;
+  }
+  body.orv-journal main#content.journal-page .journal-related__grid > a {
+    min-height: 72px;
+    padding-block: 4px;
+  }
+}
