@@ -1,0 +1,158 @@
+/* ORIENTIVE public layout — shared frame and editorial spacing.
+   Keep individual component designs; normalize only page frames, section rhythm and overflow. */
+body {
+  --orv-editorial-width: 1440px;
+  --orv-frame-gutter: 40px;
+  --orv-gutter: var(--orv-frame-gutter);
+  --orv-layout-section: 64px;
+  --orv-layout-hero: 56px;
+  --orv-layout-compact: 40px;
+  --orv-layout-close: 40px;
+  --orv-layout-heading-gap: 26px;
+}
+@media (max-width: 1060px) {
+  body {
+    --orv-frame-gutter: 28px;
+    --orv-layout-section: 48px;
+    --orv-layout-hero: 40px;
+    --orv-layout-compact: 32px;
+    --orv-layout-close: 36px;
+    --orv-layout-heading-gap: 24px;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    --orv-frame-gutter: 20px;
+    --orv-layout-section: 40px;
+    --orv-layout-hero: 32px;
+    --orv-layout-compact: 28px;
+    --orv-layout-close: 32px;
+    --orv-layout-heading-gap: 20px;
+  }
+}
+@media (max-width: 400px) {
+  body { --orv-frame-gutter: 16px; }
+}
+
+/* One width for public header, section shells and footer. */
+body .site-header {
+  padding-inline: max(var(--orv-frame-gutter), calc((100% - var(--orv-editorial-width)) / 2)) !important;
+}
+body main:is(#main,#content) :is(.home-shell,.company-shell,.business-shell,.program-shell,.contact-shell,.v206-wrap,.journal-shell:not(.journal-article)),
+body .site-footer.footer .sf-shell {
+  box-sizing: border-box;
+  width: min(var(--orv-editorial-width), calc(100% - 2 * var(--orv-frame-gutter))) !important;
+  max-width: var(--orv-editorial-width) !important;
+  min-width: 0;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+/* Long-form articles and legal texts retain their deliberately narrower reading measure. */
+body.orv-journal main#content.journal-page .journal-shell.journal-article {
+  width: min(860px, calc(100% - 2 * var(--orv-frame-gutter))) !important;
+  max-width: 860px !important;
+  min-width: 0;
+  padding-inline: 0 !important;
+  margin-inline: auto !important;
+}
+body main#content.legal-main .legal-shell {
+  width: min(900px, calc(100% - 2 * var(--orv-frame-gutter))) !important;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-inline: auto !important;
+}
+
+/* Page sections use one rhythm; smaller proof strips and closing CTAs use a compact rhythm.
+   Explicit scope/title selectors supersede older page-only spacing rules. */
+body main#main.home-main > section:is(.home-section,.home-qualification),
+body main#main.home-main > section#business-capabilities,
+body main#content.company-main > section.company-section,
+body main#content.company-main > section#history,
+body main#content.business-main > section.business-section,
+body main#content.program-main > section:is(.program-section,.program-directory),
+body main#content.program-detail > section#scope,
+body main#content.orv-v206 > section.v206-section {
+  padding-block: var(--orv-layout-section) !important;
+}
+body main#main.home-main > section:is(.home-proof,.orv-diagnosis-axes),
+body main#content.program-main > section:is(.orv-diagnosis-axes,.orv-program-fit-section),
+body main#content.orv-v206 > section:is(.v206-proof,.v206-image-examples) {
+  padding-block: var(--orv-layout-compact) !important;
+}
+body main#main.home-main > section.home-hero > .home-hero__intro,
+body main#content:is(.company-main,.business-main,.program-main,.orv-v206) > section.orv-editorial-hero,
+body main#content.program-detail > section.program-hero.orv-editorial-hero {
+  padding-block: var(--orv-layout-hero) !important;
+}
+body main#main.home-main > section.home-contact,
+body main#content:is(.company-main,.business-main,.program-main,.orv-v206,.contact-main) > section:is(.company-close,.business-close,.program-close,.v206-close,.contact-direct) {
+  padding-block: var(--orv-layout-close) !important;
+}
+body main#content.contact-main > section.contact-experience > .contact-shell {
+  padding-block: var(--orv-layout-section) !important;
+}
+body main#content.journal-page .journal-shell:not(.journal-article) {
+  padding-block: var(--orv-layout-hero) var(--orv-layout-section) !important;
+}
+body main#content.legal-main > section.legal-header {
+  padding-block: var(--orv-layout-hero) var(--orv-layout-compact) !important;
+}
+body main#content.legal-main > .legal-content {
+  padding-bottom: var(--orv-layout-section) !important;
+}
+
+/* Heading-to-content spacing; keep the existing text measures and photo ratios. */
+body main:is(#main,#content) > section > :is(.home-shell,.company-shell,.business-shell,.program-shell,.v206-wrap) > :is(.home-section-heading,.company-heading,.business-heading,.program-section-heading,.orv-about-section-header,.orv-axes-heading,.portfolio-project-heading,.orv-home-magazine-heading) {
+  margin-bottom: var(--orv-layout-heading-gap) !important;
+}
+
+/* Grid/flex children must be allowed to shrink inside their columns.
+   Only these known public components are targeted; no canvas/chart clipping or page-level overflow masking. */
+body main:is(#main,#content) :is(.home-shell,.company-shell,.business-shell,.program-shell,.contact-shell,.v206-wrap,.journal-grid,.journal-related__grid,.home-proof__numbers,.home-programs__grid,.home-history,.home-capabilities,.home-process__steps,.orv-axes-grid,.orv-home-magazine-grid,.v206-directory,.v206-proof__grid,.v206-image-examples__grid,.portfolio-feature,.portfolio-project-body,.portfolio-stage-grid,.portfolio-secondary,.pf-source-gallery,.pf-history-grid,.pf-case-grid,.record-summary,.record-charts,.orv-record-compare__grid,.orv-record-commission__grid,.program-choice-grid,.program-term-grid,.program-process,.program-agreement-grid,.business-service-rows,.business-related-grid,.contact-fields) > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+body main:is(#main,#content) :is(.program-table-scroll,.record-table-wrap) {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+body main#content.contact-main :is(.contact-form,fieldset,.contact-field,.contact-fields,.contact-actions,input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+body main#content.legal-main .legal-content :is(p,li,dd,a) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  /* On small screens, long labels and values wrap rather than widening a panel. */
+  body.orv-home main#main .home-proof__numbers dd {
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    gap: 2px 3px;
+  }
+  body main#content.orv-v206 .v206-proof__grid dd {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body.orv-performance-page main#content .record-summary strong,
+  body.orv-performance-page main#content .record-peak strong {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  body main#content.journal-page .journal-head,
+  body main#content.journal-page .journal-toolbar {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  body main:is(#main,#content) :is(.home-actions,.company-actions,.business-actions,.program-actions,.v206-hero-actions,.contact-actions) > :is(a,button) {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
