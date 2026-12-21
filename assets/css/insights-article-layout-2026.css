@@ -1,0 +1,94 @@
+/* ORIENTIVE magazine detail: one editorial column shared by all articles.
+   Keep the existing 860px hero width and responsive site gutters. */
+body.orv-journal main#content.journal-page .journal-shell.journal-article{
+  --orv-article-width:860px;
+  box-sizing:border-box;
+  width:min(var(--orv-article-width),calc(100% - 2 * var(--orv-gutter)))!important;
+  max-width:var(--orv-article-width)!important;
+  margin-inline:auto!important;
+  padding-inline:0!important;
+  min-width:0;
+}
+/* Title, deck, main image, captions, body, and related articles share both edges. */
+body.orv-journal main#content.journal-page .journal-article > :is(.journal-article__category,#articleTitle,.journal-article__lede,.journal-article__visual,.orv-article-caption,.journal-article__body,.journal-related){
+  box-sizing:border-box;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0;
+  margin-inline:0!important;
+}
+body.orv-journal main#content.journal-page .journal-article > :is(.journal-article__category,#articleTitle,.journal-article__lede),
+body.orv-journal main#content.journal-page .journal-article__body :is(h2,h3,p,li,figcaption),
+body.orv-journal main#content.journal-page .journal-related__grid a{
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+body.orv-journal main#content.journal-page .journal-article__body > :is(section,.orv-article-cta,.orv-case-source),
+body.orv-journal main#content.journal-page .journal-article__body :is(.orv-case-image,.orv-case-chart,.orv-case-metrics,.orv-article-checklist),
+body.orv-journal main#content.journal-page .journal-related__grid{
+  box-sizing:border-box;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0;
+  margin-inline:0!important;
+}
+body.orv-journal main#content.journal-page .journal-article__body section > :is(h2,h3,p,figure),
+body.orv-journal main#content.journal-page .journal-article__body figure figcaption{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%!important;
+  min-width:0;
+  margin-inline:0!important;
+}
+/* Do not shrink the visible pixels inside a full-width figure: retain the source ratio. */
+body.orv-journal main#content.journal-page .journal-article__body figure.orv-case-image img{
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  object-fit:contain;
+  border-radius:0;
+}
+/* The hero remains a 16:9 visual, but is aligned with every content block. */
+body.orv-journal main#content.journal-page .journal-article__visual img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+body.orv-journal main#content.journal-page .journal-related__grid > a{
+  min-width:0;
+}
+body.orv-journal main#content.journal-page .journal-related__grid > a:nth-child(3){
+  display:block;
+}
+@media(max-width:640px){
+  body.orv-journal main#content.journal-page .journal-related__grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px 16px;
+  }
+}
+@media(max-width:480px){
+  body.orv-journal main#content.journal-page .journal-shell.journal-article{
+    width:calc(100% - 40px)!important;
+  }
+  body.orv-journal main#content.journal-page .journal-related__grid{
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  body.orv-journal main#content.journal-page .journal-related__grid > a,
+  body.orv-journal main#content.journal-page .journal-related__grid > a:nth-child(3){
+    display:grid;
+    grid-template-columns:minmax(0,96px) minmax(0,1fr);
+    gap:14px;
+    align-items:center;
+    min-width:0;
+  }
+  body.orv-journal main#content.journal-page .journal-related__grid > a img{
+    margin:0;
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+  }
+}
