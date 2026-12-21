@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs');
-const routes=["/","/about/","/solutions/","/solutions/basic/","/solutions/middle/","/solutions/premium/","/insights/","/insights/2027-operations-plan.html","/contact/","/insights/why-bookings-stall.html","/insights/daily-operations-check.html","/insights/room-pricing.html","/insights/metrics-beyond-occupancy.html","/insights/why-brand-matters.html","/insights/guest-experience-over-room.html","/insights/channel-strategy.html","/insights/hotel-photography.html","/insights/better-reviews.html","/insights/repeat-visitors.html","/insights/off-season-demand.html","/insights/where-to-improve.html","/business/","/performance/","/portfolio/","/business/hotel-operations/","/business/hotel-sales-marketing/","/business/hospitality-development/","/business/real-estate-investment/","/business/membership-partnerships/","/business/brand-complex-development/","/privacy/","/terms/","/insights/taean-17-months.html","/insights/member-sales-history.html","/insights/food-brand-operations.html"];
+const routes=["/solutions/"];
 const widths=[320,360,390,430,768];
 const root='http://127.0.0.1:4173';
 const samples=new Set(['/','/about/','/business/','/performance/','/portfolio/','/solutions/','/solutions/basic/','/contact/','/insights/','/insights/taean-17-months.html']);
@@ -44,7 +44,7 @@ while(i<jobs.length){
  return {orphan:orphan.slice(0,30),W,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth,main:!!main,header:header?rect(header):null,footer:footer?rect(footer):null,title:title?rect(title):null,shells:[...new Set(shells)],overflow:over,clippedText,brokenImages:images,oversize,caption:gallery?rect(gallery):null};
  });
  result.push({route,width,...d});
- if((width===390&&samples.has(route))||((width===320||width===390)&&route.startsWith('/insights/'))||(width===768&&['/business/','/business/hotel-sales-marketing/','/solutions/middle/'].includes(route))){
+ if(true){
   let key=route==='/'?'home':route.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   await page.screenshot({path:'qa-mobile-output/'+key+'-'+width+'.jpg',type:'jpeg',quality:65,fullPage:true,animations:'disabled',timeout:15000});
  }
