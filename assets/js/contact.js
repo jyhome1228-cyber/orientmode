@@ -14,9 +14,13 @@
  const captchaContainer=document.getElementById('inqTurnstile');
  const notice=document.getElementById('inqDeliveryNotice');
  const submitButton=form.querySelector('button[type="submit"]');
- const fallback='이메일 앱에서 직접 발송하거나 문의 내용을 복사해 전송해 주세요.';
+ const stepDelivery=document.getElementById('inqStepDelivery');
+ const typeField=document.getElementById('inqType');
+ const initialType=typeField.value;
+ const updateDeliveryStep=text=>{if(stepDelivery)stepDelivery.textContent=text};
  if(apiMode){
   submitButton.textContent='상담 신청서 접수하기';
+  updateDeliveryStep('신청서 접수');
   if(notice)notice.textContent='상담 신청 내용을 접수합니다. 접수가 완료되면 접수번호가 표시됩니다. 자동 접수가 실패하면 이메일로 직접 문의하실 수 있습니다.';
   if(captchaContainer){
    captchaContainer.hidden=false;
@@ -44,6 +48,21 @@
   'brand-complex-development':'브랜드·복합사업 개발'
  };
  if(Object.prototype.hasOwnProperty.call(serviceMap,selectedService))document.getElementById('inqService').value=serviceMap[selectedService];
+ const typeParam=(params.get('type')||'').toLowerCase();
+ if(typeParam==='general'||typeParam==='consultation'||(!typeParam&&(Object.prototype.hasOwnProperty.call(programs,requested)||Object.prototype.hasOwnProperty.call(serviceMap,selectedService))))typeField.value='일반 상담';
+ if(typeParam==='quote')typeField.value='서비스 견적 요청';
+ if(typeParam==='diagnosis')typeField.value=initialType;
+ const heading=document.getElementById('contact-page-title');
+ const desc=document.querySelector('.contact-intro__description');
+ const selection=document.querySelector('.contact-intro__selection');
+ const defaults={heading:heading?.textContent,desc:desc?.innerHTML,selection:selection?.textContent};
+ function updateIntro(){
+  if(typeField.value===initialType){if(heading)heading.textContent=defaults.heading;if(desc)desc.innerHTML=defaults.desc;if(selection)selection.textContent=defaults.selection;return;}
+  if(heading)heading.textContent=typeField.value==='서비스 견적 요청'?'서비스 견적 요청':'숙박사업 상담 문의';
+  if(desc)desc.textContent='시설 운영 현황과 필요한 지원 분야를 알려주시면 상담 내용을 검토합니다.';
+  if(selection)selection.textContent='시설별 지원 범위 및 진행 조건은 별도 협의합니다.';
+ }
+ typeField.addEventListener('change',updateIntro);updateIntro();
  const concerns={search:'검색 노출과 예약 전환',weekday:'평일·비수기 객실 판매',pricing:'객실 요금 산정',reviews:'예약채널 콘텐츠와 후기 관리',returning:'재방문 고객 관리'};
  const concern=(params.get('concern')||'').toLowerCase();
  const inquiry=document.getElementById('inqMessage');
@@ -54,12 +73,13 @@
  const get=id=>document.getElementById(id).value.trim();
  const message=(text)=>{status.textContent=text};
  function compose(){
-  const subject='[ORIENTIVE '+get('inqType')+'] '+get('inqProperty');
+  const type=get('inqType')===initialType?'무료 초기 진단 신청':get('inqType');
+  const subject='[ORIENTIVE '+type+'] '+get('inqProperty').replace(/[\r\n]+/g,' ');
   const body=[
-   '문의 유형: '+get('inqType'),'담당자: '+get('inqName'),
+   '문의 유형: '+type,'담당자명: '+get('inqName'),
    '연락처: '+get('inqPhone'),'이메일: '+get('inqEmail'),
-   '숙소명: '+get('inqProperty'),
-   '소재 지역: '+get('inqRegion'),'객실 수 및 규모: '+get('inqRooms'),
+   '시설명: '+get('inqProperty'),
+   '소재 지역: '+get('inqRegion'),'객실 수: '+get('inqRooms'),
    '관심 사업 분야: '+get('inqService'),'관심 프로그램: '+get('inqProgram'),
    '','문의 내용:',get('inqMessage')
   ].join('\n');
@@ -70,16 +90,21 @@
    const f=document.getElementById(id);
    f.setCustomValidity(f.value.trim()?'':'필수 항목을 입력해 주세요.');
   });
+  const phone=document.getElementById('inqPhone');
+  if(phone.value.trim()&&(!/^[+\d\s().-]+$/.test(phone.value.trim())||phone.value.replace(/\D/g,'').length<8))phone.setCustomValidity('연락 가능한 전화번호를 입력해 주세요.');
   const invalid=[...form.querySelectorAll('input,select,textarea')].filter(f=>!f.checkValidity());
   form.querySelectorAll('[aria-invalid]').forEach(f=>f.removeAttribute('aria-invalid'));
   if(invalid.length){
    invalid.forEach(f=>f.setAttribute('aria-invalid','true'));
    const first=invalid[0];
-   const text=first.id==='inqConfirm'?'이메일 발송 안내를 확인해 주세요.':'필수 항목 또는 입력 형식을 확인해 주세요: '+(form.querySelector('label[for="'+first.id+'"]')?.textContent.trim()||'입력 항목');
+   const text=first.id==='inqConfirm'?'개인정보처리방침 및 상담 접수 안내를 확인해 주세요.':'필수 항목 또는 입력 형식을 확인해 주세요: '+(form.querySelector('label[for="'+first.id+'"]')?.textContent.trim()||'입력 항목');
    message(text);first.focus();first.reportValidity();return false;
   }
   return true;
  }
+ function showDraft(text){preview.hidden=false;previewText.value=text;}
+ form.addEventListener('reset',()=>setTimeout(updateIntro,0));
+ form.orientiveValidate=validate;
  function refresh(){
   form.querySelectorAll('[aria-invalid]').forEach(f=>{if(f.checkValidity())f.removeAttribute('aria-invalid')});
   if(!preview.hidden)previewText.value=compose().text;
@@ -89,8 +114,9 @@
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(!validate())return;
   if(!apiMode){
-   const {subject,body}=compose();
-   message('이메일 앱에서 발송을 완료하면 상담 문의가 접수됩니다.');
+   const {subject,body,text}=compose();
+   showDraft(text);
+   message('이메일 초안이 준비되었습니다. 아직 문의가 전달되지 않았습니다. 이메일 앱에서 직접 발송해 주세요. 앱이 열리지 않으면 아래 내용을 복사해 '+recipient+'으로 보내주세요.');
    const a=document.createElement('a');a.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);a.click();
    return;
   }
@@ -127,8 +153,8 @@
   const {text}=compose();
   try{
    if(!navigator.clipboard?.writeText)throw Error('Clipboard unsupported');
-   await navigator.clipboard.writeText(text);preview.hidden=true;
-   message('문의 내용을 복사했습니다. '+recipient+'으로 발송해 주시기 바랍니다. 이메일 발송 후 접수됩니다.');
+   await navigator.clipboard.writeText(text);showDraft(text);
+   message('문의 내용을 복사했습니다. '+recipient+'으로 발송해 주시기 바랍니다. 복사만으로는 문의가 전달되지 않습니다.');
   }catch{
    preview.hidden=false;previewText.value=text;previewText.focus();previewText.select();
    try{previewText.setSelectionRange(0,text.length)}catch{}
