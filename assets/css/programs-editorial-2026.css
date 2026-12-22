@@ -16,7 +16,7 @@ body.orv-programs {
   margin: 0; padding-top: var(--orv-header-height);
   background: #fff; color: var(--program-ink);
   font-family: var(--orv-ui-font); font-size: 16px; line-height: 1.75;
-  letter-spacing: -.03em; word-break: keep-all; overflow-wrap: break-word;
+  letter-spacing:0; word-break: keep-all; overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
@@ -37,9 +37,9 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 .program-shell { width: min(var(--orv-content-width), calc(100% - 2 * var(--orv-gutter))); margin-inline: auto; min-width: 0; }
 .program-section { padding-block: 56px; }
 .program-section--tint { background: var(--program-tint); }
-.program-main h1 { font-size: clamp(27px, 2.1vw, 32px); font-weight: 500; line-height: 1.45; letter-spacing: -.03em; }
-.program-main h2 { font-size: clamp(23px, 1.7vw, 27px); font-weight: 500; line-height: 1.5; letter-spacing: -.03em; }
-.program-main h3 { font-size: 19px; font-weight: 500; line-height: 1.55; letter-spacing: -.03em; }
+.program-main h1 { font-size: clamp(27px, 2.1vw, 32px); font-weight: 500; line-height: 1.45; letter-spacing:0; }
+.program-main h2 { font-size: clamp(23px, 1.7vw, 27px); font-weight: 500; line-height: 1.5; letter-spacing:0; }
+.program-main h3 { font-size: 19px; font-weight: 500; line-height: 1.55; letter-spacing:0; }
 .program-main p { color: var(--program-body); }
 .program-eyebrow { font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--program-accent) !important; margin-bottom: 10px; }
 .program-eyebrow[lang=en] { font-size: 12px; letter-spacing: .04em; }
@@ -55,7 +55,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 11px 18px; border: 1px solid var(--program-ink);
   background: var(--program-ink); color: #fff; border-radius: 0;
-  font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -.03em;
+  font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing:0;
   text-align: center; transition: background-color .18s ease, border-color .18s ease;
 }
 .program-button:hover { background: #29435f; border-color: #29435f; }
@@ -63,7 +63,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 .program-button--light { background: #fff; border-color: #fff; color: var(--program-ink); }
 .program-button--light:hover { background: #e8edf3; border-color: #e8edf3; }
 .program-fee__amount { color: var(--program-ink) !important; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-.program-fee__amount strong { margin-inline: 3px; font-size: 30px; font-weight: 500; letter-spacing: -.035em; }
+.program-fee__amount strong { margin-inline: 3px; font-size: 30px; font-weight: 500; letter-spacing:0; }
 .program-fee__terms { margin-top: 6px; font-size: 13px; line-height: 1.6; }
 .program-list { padding: 0; margin: 0; list-style: none; }
 .program-list li { position: relative; padding-left: 13px; }
@@ -130,7 +130,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 /* Detail: the need, the review, and the agreed engagement stay distinct. */
 .program-subnav { display: flex; align-items: stretch; gap: 28px; padding-block: 12px; border-bottom: 1px solid var(--program-line); }
 .program-subnav a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; font-size: 13px; line-height: 1.5; letter-spacing: 0; }
-.program-subnav a:first-child { letter-spacing: -.03em; }
+.program-subnav a:first-child { letter-spacing:0; }
 .program-subnav a[aria-current] { color: var(--program-accent); text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
 .program-subnav a:hover { text-decoration: underline; text-underline-offset: 7px; }
 .program-hero { padding-block: 44px 48px; border-bottom: 1px solid var(--program-line); }
@@ -290,7 +290,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 .program-choice-card__cadence,.program-included-note{
   display:block;margin:16px 0 10px!important;
   font-size:14px!important;line-height:1.65!important;
-  font-weight:620!important;color:#a54c21!important;letter-spacing:-.02em;
+  font-weight:620!important;color:#a54c21!important;letter-spacing:0;
 }
 .program-choice-card__cadence{margin-top:auto!important;padding-top:14px}
 .program-choice-card__list{margin-bottom:0}
@@ -382,7 +382,7 @@ body.orv-programs .program-overview .program-choice-card__footer .program-fee__a
  display:block;white-space:normal;line-height:1.45;margin:0 0 16px;font-size:15px
 }
 body.orv-programs .program-overview .program-choice-card__footer .program-fee__amount strong{
- font-size:32px;letter-spacing:-.045em;margin-inline:2px
+ font-size:32px;letter-spacing:0;margin-inline:2px
 }
 body.orv-programs .program-overview .program-choice-card__footer .program-fee__vat{
  display:inline-block;margin-left:7px;font-size:11px;white-space:nowrap
@@ -418,7 +418,7 @@ body.orv-programs .program-overview #process .program-process>li>p{
 body.orv-programs .program-overview #process .orv-step-output{
  display:flex;align-items:center;min-height:60px;margin:0;padding:11px 14px;
  border:0;border-left:2px solid #DC763D;background:#F6F7F8;color:#101F35;
- font-size:14px!important;font-weight:550;line-height:1.55;letter-spacing:-.025em;
+ font-size:14px!important;font-weight:550;line-height:1.55;letter-spacing:0;
  word-break:keep-all;overflow-wrap:anywhere
 }
 @media(max-width:1060px){

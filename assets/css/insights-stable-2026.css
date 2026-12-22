@@ -4,7 +4,7 @@
 :root{--orv-header-height:72px;--orv-gutter:clamp(24px,4.5vw,72px)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--orv-header-height) + 24px)}
-body.orv-journal{margin:0;padding-top:var(--orv-header-height);font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;color:#101F35;background:#fff;word-break:keep-all;overflow-wrap:break-word}
+body.orv-journal{margin:0;padding-top:var(--orv-header-height);font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;color:#101F35;background:#fff;word-break:keep-all;overflow-wrap:break-word}
 body.orv-journal a{color:inherit;text-decoration:none}
 body.orv-journal img{max-width:100%}
 body.orv-journal :is(button,input,select,textarea){font:inherit}
@@ -13,9 +13,9 @@ body.orv-journal .skip{position:fixed;top:8px;left:var(--orv-gutter);z-index:100
 body.orv-journal .skip:focus{transform:none}
 .journal-semantic-title{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 
-body main#content.journal-page h1{font-size:clamp(26px,2.15vw,34px)!important;font-weight:500!important;line-height:1.42!important;letter-spacing:-.03em!important}
-body main#content.journal-page h2{font-size:clamp(23px,1.8vw,28px)!important;font-weight:500!important;line-height:1.45!important;letter-spacing:-.03em!important}
-body main#content.journal-page h3,body main#content.journal-page .journal-card__title{font-size:clamp(17px,1.3vw,21px)!important;font-weight:550!important;line-height:1.5!important;letter-spacing:-.03em!important}
+body main#content.journal-page h1{font-size:clamp(26px,2.15vw,34px)!important;font-weight:500!important;line-height:1.42!important;letter-spacing:0!important}
+body main#content.journal-page h2{font-size:clamp(23px,1.8vw,28px)!important;font-weight:500!important;line-height:1.45!important;letter-spacing:0!important}
+body main#content.journal-page h3,body main#content.journal-page .journal-card__title{font-size:clamp(17px,1.3vw,21px)!important;font-weight:550!important;line-height:1.5!important;letter-spacing:0!important}
 @media(max-width:760px){body main#content.journal-page h1{font-size:26px!important}body main#content.journal-page h2{font-size:23px!important}body main#content.journal-page h3,body main#content.journal-page .journal-card__title{font-size:18px!important}}
 
 body.orv-journal .journal-card__media,body.orv-journal .journal-article__visual{overflow:hidden}

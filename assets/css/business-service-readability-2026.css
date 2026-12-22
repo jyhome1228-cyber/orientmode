@@ -20,7 +20,7 @@ body.orv-business-detail #op-services .business-heading h2 {
   font-size: clamp(24px,2.1vw,31px);
   line-height: 1.36;
   font-weight: 630;
-  letter-spacing: -.045em;
+  letter-spacing:0;
 }
 body.orv-business-detail #op-services .business-heading p {
   max-width: 550px;
@@ -28,7 +28,7 @@ body.orv-business-detail #op-services .business-heading p {
   color: #4e5d6d;
   font-size: 15px;
   line-height: 1.8;
-  letter-spacing: -.025em;
+  letter-spacing:0;
 }
 /* Rows share one source of truth across all six business service areas. */
 body.orv-business-detail #op-services .business-service-rows {
@@ -59,7 +59,7 @@ body.orv-business-detail #op-services .business-service-row > h3 {
   color: #102635;
   font-size: clamp(19px,1.45vw,22px);
   line-height: 1.55;
-  letter-spacing: -.035em;
+  letter-spacing:0;
   font-weight: 650;
   word-break: keep-all;
 }
@@ -85,7 +85,7 @@ body.orv-business-detail #op-services .business-service-row > div > p {
   color: #293b4b;
   font-size: clamp(15px,1.14vw,16px);
   line-height: 1.75;
-  letter-spacing: -.023em;
+  letter-spacing:0;
   font-weight: 450;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -111,7 +111,7 @@ body.orv-business-detail #op-services .business-service-row .business-list li + 
   color: #596776;
   font-size: 14px;
   line-height: 1.7;
-  letter-spacing: -.018em;
+  letter-spacing:0;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -159,7 +159,7 @@ body main#content.orv-v206 .v206-directory .v206-item h3 {
   font-size: clamp(19px,1.5vw,22px) !important;
   font-weight: 630 !important;
   line-height: 1.46 !important;
-  letter-spacing: -.035em;
+  letter-spacing:0;
 }
 body main#content.orv-v206 .v206-directory .v206-item .v206-itemlead {
   margin: 0 0 10px;
@@ -174,7 +174,7 @@ body main#content.orv-v206 .v206-directory .v206-item > div > p:not(.v206-itemle
   color: #596776;
   font-size: 14px;
   line-height: 1.82;
-  letter-spacing: -.02em;
+  letter-spacing:0;
 }
 body main#content.orv-v206 .v206-directory .v206-item .v206-link {
   display: inline-block;

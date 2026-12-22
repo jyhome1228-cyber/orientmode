@@ -6,11 +6,11 @@ body.orv-company-page .company-about .orv-about-hero .orv-editorial-hero__grid{
 body.orv-company-page .company-about .orv-about-hero .orv-editorial-hero__copy{min-width:0}
 body.orv-company-page .company-about .orv-about-hero h1{
  max-width:670px!important;font-size:clamp(29px,2.85vw,41px)!important;line-height:1.42!important;font-weight:650!important;
- letter-spacing:-.053em!important;color:#102635!important;word-break:keep-all;overflow-wrap:break-word;margin:0 0 27px!important
+ letter-spacing:0!important;color:#102635!important;word-break:keep-all;overflow-wrap:break-word;margin:0 0 27px!important
 }
 body.orv-company-page .company-about .orv-about-hero .company-lead{
  display:block!important;max-width:640px!important;margin:0 0 13px!important;
- color:#293a4b!important;font-weight:500!important;font-size:clamp(16px,1.2vw,18px)!important;line-height:1.8!important;letter-spacing:-.028em
+ color:#293a4b!important;font-weight:500!important;font-size:clamp(16px,1.2vw,18px)!important;line-height:1.8!important;letter-spacing:0
 }
 body.orv-company-page .company-about .orv-about-hero .orv-about-hero-secondary{
  max-width:630px;color:#596979;font-size:15px;line-height:1.85;margin:0;word-break:keep-all
@@ -30,7 +30,7 @@ body.orv-company-page .company-about .orv-about-section-header{
 }
 body.orv-company-page .company-about .orv-about-section-header h2{
  max-width:630px;margin:0!important;font-size:clamp(25px,2.3vw,33px)!important;
- line-height:1.43!important;font-weight:640!important;letter-spacing:-.045em!important;color:#102635
+ line-height:1.43!important;font-weight:640!important;letter-spacing:0!important;color:#102635
 }
 body.orv-company-page .company-about .orv-about-section-header>p{
  max-width:640px;margin:3px 0 0!important;font-size:15px!important;line-height:1.85!important;color:#556677!important;word-break:keep-all
@@ -46,7 +46,7 @@ body.orv-company-page .company-about .orv-about-number{
  display:block;color:#ad623a;font-size:12px;line-height:1.5;margin:0 0 20px;font-weight:660;font-variant-numeric:tabular-nums
 }
 body.orv-company-page .company-about .orv-about-service-grid h3{
- margin:0 0 13px!important;font-size:20px!important;font-weight:630!important;letter-spacing:-.037em!important;color:#102635
+ margin:0 0 13px!important;font-size:20px!important;font-weight:630!important;letter-spacing:0!important;color:#102635
 }
 body.orv-company-page .company-about .orv-about-service-grid p{
  max-width:420px;font-size:15px;line-height:1.83;color:#526473;margin:0;word-break:keep-all

@@ -15,7 +15,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--orv-header-height
 body.orv-company-page {
   margin: 0; padding-top: var(--orv-header-height); background: #fff; color: var(--company-ink);
   font-family: var(--orv-ui-font); font-size: 16px; line-height: 1.75;
-  letter-spacing: -.03em; word-break: keep-all; overflow-wrap: break-word;
+  letter-spacing:0; word-break: keep-all; overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
@@ -33,9 +33,9 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 .skip:focus { transform: translateY(0); }
 .company-main:focus { outline: none; }
 .company-shell { width: min(var(--orv-content-width), calc(100% - 2 * var(--orv-gutter))); margin-inline: auto; min-width: 0; }
-.company-main h1 { font-size: clamp(27px, 2.1vw, 32px); font-weight: 500; line-height: 1.45; letter-spacing: -.03em; }
-.company-main h2 { font-size: clamp(23px, 1.7vw, 27px); font-weight: 500; line-height: 1.5; letter-spacing: -.03em; }
-.company-main h3 { font-size: 19px; font-weight: 500; line-height: 1.55; letter-spacing: -.03em; }
+.company-main h1 { font-size: clamp(27px, 2.1vw, 32px); font-weight: 500; line-height: 1.45; letter-spacing:0; }
+.company-main h2 { font-size: clamp(23px, 1.7vw, 27px); font-weight: 500; line-height: 1.5; letter-spacing:0; }
+.company-main h3 { font-size: 19px; font-weight: 500; line-height: 1.55; letter-spacing:0; }
 .company-main h4 { font-size: 17px; font-weight: 500; line-height: 1.6; }
 .company-main p { color: var(--company-body); }
 .company-section { padding-block: 56px; }
@@ -50,7 +50,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
   padding: 11px 18px; border: 1px solid var(--company-ink); border-radius: 0;
   background: var(--company-ink); color: #fff; text-align: center;
-  font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -.03em;
+  font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing:0;
   transition: background-color .18s ease, border-color .18s ease;
 }
 .company-button:hover { background: #29435f; border-color: #29435f; }

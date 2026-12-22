@@ -22,7 +22,7 @@ body:has(> main.journal-page){
  font-family:var(--orv-ui-font);
  color:var(--orv-ink);
  background:#fff;
- letter-spacing:-.03em;
+ letter-spacing:0;
  word-break:keep-all;
  overflow-wrap:break-word;
 }
@@ -52,7 +52,7 @@ body .program-main .program-section-heading h2{
  font-size:clamp(23px,1.7vw,27px);
  font-weight:500;
  line-height:1.48;
- letter-spacing:-.03em;
+ letter-spacing:0;
 }
 /* Shared actionable controls: no mixture of square and rounded corners. */
 body :is(.home-button,.business-button,.company-button,.program-button,.v206-button,.site-cta,.journal-filter,.journal-back,.contact-actions button){
@@ -64,7 +64,7 @@ body :is(.home-button,.business-button,.company-button,.program-button,.v206-but
  padding:11px 18px;
  font-size:14px;
  font-weight:500;
- letter-spacing:-.03em;
+ letter-spacing:0;
 }
 body :is(.home-button,.business-button,.company-button,.program-button,.v206-button,.journal-filter):focus-visible{
  outline:2px solid var(--orv-accent-ink);

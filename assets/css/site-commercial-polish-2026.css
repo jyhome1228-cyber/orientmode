@@ -14,7 +14,7 @@ body .orv-diagnosis-axes{padding:46px 0 48px;background:#fff;border-block:1px so
 body .orv-axes-heading{display:flex;justify-content:space-between;align-items:end;gap:15px 45px;margin:0 0 23px}
 body .orv-axes-heading h2{
   color:#102635;font-size:clamp(21px,1.75vw,27px)!important;
-  font-weight:630!important;letter-spacing:-.042em;line-height:1.45!important;margin:0!important
+  font-weight:630!important;letter-spacing:0;line-height:1.45!important;margin:0!important
 }
 body .orv-axes-heading p{max-width:450px;margin:0!important;color:#5a6977;font-size:14px!important;line-height:1.7!important}
 body .orv-axes-grid{
@@ -27,7 +27,7 @@ body .orv-axes-grid>li>span{
 }
 body .orv-axes-grid h3{
   color:#102635;margin:8px 0 10px!important;font-size:20px!important;
-  font-weight:620!important;line-height:1.45!important;letter-spacing:-.03em
+  font-weight:620!important;line-height:1.45!important;letter-spacing:0
 }
 body .orv-axes-grid p{
   margin:0!important;color:#566575;font-size:14px!important;line-height:1.72!important;
@@ -42,14 +42,14 @@ body :is(.home-process__steps,.program-process) .orv-process-index{
 }
 body :is(.home-process__steps,.program-process)>li>h3{
   margin:0 0 9px!important;font-size:19px!important;line-height:1.45!important;
-  color:#102635;font-weight:630!important;letter-spacing:-.035em
+  color:#102635;font-weight:630!important;letter-spacing:0
 }
 body :is(.home-process__steps,.program-process)>li>p{
   color:#546373;margin:0!important;font-size:14px!important;line-height:1.75!important
 }
 body :is(.home-process__steps,.program-process) .orv-step-output{
   display:block;margin-top:18px;padding:11px 0 0;border-top:1px solid #dbe2e8;
-  color:#a54c21;font-size:14px;font-weight:620;line-height:1.55;letter-spacing:-.025em
+  color:#a54c21;font-size:14px;font-weight:620;line-height:1.55;letter-spacing:0
 }
 /* Taean case — operational proof with one dominant metric. */
 body .orv-marketing-case{padding-block:60px!important;background:#fff}
@@ -59,7 +59,7 @@ body .orv-marketing-case__head{
 }
 body .orv-marketing-case__head h2{
   margin:0 0 13px!important;color:#102635;font-size:clamp(23px,2.05vw,31px)!important;
-  font-weight:630;line-height:1.38;letter-spacing:-.04em
+  font-weight:630;line-height:1.38;letter-spacing:0
 }
 body .orv-marketing-case__head>div:first-child>p{
   margin:0;max-width:650px;color:#586878;font-size:15px;line-height:1.75
@@ -72,7 +72,7 @@ body .orv-marketing-case__result>span{
 }
 body .orv-marketing-case__result strong{
   display:block;color:#fff;margin:8px 0;font-size:clamp(24px,2.3vw,34px);
-  line-height:1.3;font-weight:660;letter-spacing:-.06em;
+  line-height:1.3;font-weight:660;letter-spacing:0;
   font-variant-numeric:tabular-nums;white-space:nowrap
 }
 body .orv-marketing-case__result strong span{color:#dc8e5f;margin:0 3px}
@@ -94,7 +94,7 @@ body .company-portfolio .orv-portfolio-marketing{
   margin:29px 0 20px;padding:23px 0;border-top:1px solid #cdd7e0;border-bottom:1px solid #cdd7e0
 }
 body .company-portfolio .orv-portfolio-marketing h3{
-  font-size:19px;font-weight:630;margin:0 0 8px;letter-spacing:-.035em;color:#102635
+  font-size:19px;font-weight:630;margin:0 0 8px;letter-spacing:0;color:#102635
 }
 body .company-portfolio .orv-portfolio-marketing p{
   max-width:810px;font-size:14px;line-height:1.75;margin:0;color:#536474
@@ -118,7 +118,7 @@ body .company-performance .record-comparisons h3{
 }
 body .company-performance .record-comparisons strong.record-change{
   display:block;margin:15px 0 19px!important;font-size:clamp(37px,3.9vw,50px)!important;
-  letter-spacing:-.065em;font-weight:660;line-height:1.2;color:#102635
+  letter-spacing:0;font-weight:660;line-height:1.2;color:#102635
 }
 body .company-performance .record-comparisons>article:nth-child(2) strong.record-change{color:#a54c21}
 body .company-performance .record-comparisons .record-pair{margin:0 0 14px}
@@ -128,7 +128,7 @@ body .company-performance .record-comparisons .record-pair>div{
 body .company-performance .record-comparisons .record-pair dt{font-size:13px}
 body .company-performance .record-comparisons .record-pair dd{
   font-size:clamp(16px,1.35vw,19px);font-weight:590;
-  white-space:nowrap;color:#102635;letter-spacing:-.03em
+  white-space:nowrap;color:#102635;letter-spacing:0
 }
 body .company-performance .record-comparisons>article>p{font-size:13px;line-height:1.65;color:#657384}
 @media(max-width:1060px){
@@ -291,7 +291,7 @@ body .company-performance .record-peak>div{
 body .company-performance .record-peak>div>span{grid-column:1/-1;color:#425363}
 body .company-performance .record-peak strong{
   margin:0!important;font-size:clamp(23px,2.2vw,32px)!important;
-  font-weight:620;line-height:1.35;letter-spacing:-.045em;
+  font-weight:620;line-height:1.35;letter-spacing:0;
   font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 body .company-performance .record-peak time{margin:0!important;font-size:13px;white-space:nowrap}

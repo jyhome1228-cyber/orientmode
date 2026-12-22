@@ -14,7 +14,7 @@
 .orv-consult-float__inner{padding:23px 23px 19px}
 .orv-consult-float__intro{margin:0 0 17px}
 .orv-consult-float__eyebrow{display:block;color:#ad5932;font-size:10px;letter-spacing:.07em;font-weight:600;margin-bottom:12px}
-.orv-consult-float__title{margin:0!important;padding:0 24px 0 0;color:#102635!important;font-size:19px!important;font-weight:600!important;line-height:1.45!important;letter-spacing:-.045em!important}
+.orv-consult-float__title{margin:0!important;padding:0 24px 0 0;color:#102635!important;font-size:19px!important;font-weight:600!important;line-height:1.45!important;letter-spacing:0!important}
 .orv-consult-float__note{margin:10px 0 0!important;color:#5a6878!important;font-size:13px!important;line-height:1.7!important}
 .orv-consult-float__link{
  display:flex!important;align-items:center!important;justify-content:space-between!important;

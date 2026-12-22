@@ -4,7 +4,7 @@ body.orv-home #business-capabilities.home-business{background:#fff!important;pad
 body.orv-home #business-capabilities .home-section-heading{margin-bottom:29px!important}
 body.orv-home #business-capabilities .home-section-heading h2{
  font-size:clamp(24px,2.05vw,30px)!important;line-height:1.45!important;
- font-weight:600!important;letter-spacing:-.04em!important;color:#102635
+ font-weight:600!important;letter-spacing:0!important;color:#102635
 }
 body.orv-home #business-capabilities .home-ecosystem{display:block!important}
 body.orv-home #business-capabilities .home-capabilities{
@@ -31,12 +31,12 @@ body.orv-home #business-capabilities .home-capabilities>a::after{
 }
 body.orv-home #business-capabilities .home-capabilities>a h3{
  margin:0 24px 9px 0!important;font-size:19px!important;line-height:1.5!important;
- font-weight:600!important;letter-spacing:-.03em!important;
+ font-weight:600!important;letter-spacing:0!important;
  word-break:keep-all
 }
 body.orv-home #business-capabilities .home-capabilities>a p{
  margin:0!important;color:#667482!important;font-size:14px!important;
- line-height:1.75!important;letter-spacing:-.025em!important;
+ line-height:1.75!important;letter-spacing:0!important;
  word-break:keep-all;overflow-wrap:break-word
 }
 body.orv-home #business-capabilities .home-capabilities>a:hover h3{color:#a6532d;text-decoration:none!important}
@@ -68,7 +68,7 @@ body.orv-home #business-capabilities .home-network dd{
 }
 body.orv-home #business-capabilities .home-network dd strong{
  font-size:clamp(26px,2.3vw,33px)!important;font-weight:600!important;
- letter-spacing:-.05em!important;font-variant-numeric:tabular-nums
+ letter-spacing:0!important;font-variant-numeric:tabular-nums
 }
 body.orv-home #business-capabilities .home-network dd.home-network__period{
  color:#7f8d98!important;font-size:11px!important;margin-top:5px!important

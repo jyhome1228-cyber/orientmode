@@ -13,7 +13,7 @@ body.orv-home .orv-diagnosis-flow__head>div{min-width:0}
 body.orv-home .orv-diagnosis-flow__head h2{
  margin:0!important;color:#102635;
  font-size:clamp(24px,2.1vw,30px)!important;
- line-height:1.4!important;font-weight:600!important;letter-spacing:-.045em!important;
+ line-height:1.4!important;font-weight:600!important;letter-spacing:0!important;
 }
 body.orv-home .orv-diagnosis-flow__head p{
  max-width:690px;margin:15px 0 0!important;
@@ -50,7 +50,7 @@ body.orv-home .orv-diagnosis-flow__number{
 body.orv-home .orv-diagnosis-flow__steps>li>div{min-width:0}
 body.orv-home .orv-diagnosis-flow__steps h3{
  color:#102635!important;font-size:18px!important;line-height:1.5!important;
- font-weight:600!important;letter-spacing:-.025em!important;margin:0 0 9px!important;
+ font-weight:600!important;letter-spacing:0!important;margin:0 0 9px!important;
 }
 body.orv-home .orv-diagnosis-flow__steps p{
  color:#63717e!important;font-size:14px!important;line-height:1.75!important;
@@ -68,7 +68,7 @@ body.orv-home .orv-service-process__head{
 body.orv-home .orv-service-process__head h2{
  margin:0!important;color:#102635!important;
  font-size:clamp(24px,2.1vw,30px)!important;
- font-weight:600!important;line-height:1.4!important;letter-spacing:-.045em!important;
+ font-weight:600!important;line-height:1.4!important;letter-spacing:0!important;
 }
 body.orv-home .orv-service-process__head p{
  margin:0!important;max-width:460px!important;
@@ -100,7 +100,7 @@ body.orv-home .orv-service-process .orv-service-process__steps>li>div:not(.orv-s
 body.orv-home .orv-service-process .orv-service-process__steps h3{
  margin:0 0 12px!important;color:#102635!important;
  font-size:20px!important;font-weight:600!important;line-height:1.45!important;
- letter-spacing:-.03em!important;
+ letter-spacing:0!important;
 }
 body.orv-home .orv-service-process .orv-service-process__steps p{
  max-width:465px!important;margin:0!important;color:#526575!important;
@@ -122,7 +122,7 @@ body.orv-home .orv-service-process__deliverable>span{
 body.orv-home .orv-service-process__deliverable>strong{
  color:#a45129!important;font-size:16px!important;
  font-weight:600!important;line-height:1.5!important;
- letter-spacing:-.025em!important;
+ letter-spacing:0!important;
 }
 @media(max-width:900px){
  body.orv-home .orv-diagnosis-flow__head{align-items:flex-start;gap:20px}

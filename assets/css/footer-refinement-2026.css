@@ -10,7 +10,7 @@ body .site-footer.footer{
  background:#0B1729;color:var(--footer-ink);
  border-top:1px solid var(--footer-rule);
  font-family:var(--orv-ui-font,"Pretendard","Apple SD Gothic Neo",sans-serif);
- letter-spacing:-.025em;
+ letter-spacing:0;
 }
 body .site-footer.footer *,
 body .site-footer.footer *::before,
@@ -49,7 +49,7 @@ body .site-footer.footer .sf-desc{
  max-width:340px;margin:18px 0 0;
  color:var(--footer-body);
  font-size:14px;font-weight:400;line-height:1.75;
- letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word;
+ letter-spacing:0;word-break:keep-all;overflow-wrap:break-word;
 }
 body .site-footer.footer .sf-label{
  display:block;margin:1px 0 14px;padding:0;
@@ -67,7 +67,7 @@ body .site-footer.footer .sf-links a{
  width:auto;min-height:32px;margin:0;padding:3px 0;
  border:0;color:var(--footer-ink);
  font-size:14px;font-weight:400;line-height:1.6;
- letter-spacing:-.015em;text-decoration:none;
+ letter-spacing:0;text-decoration:none;
  white-space:normal;
 }
 body .site-footer.footer .sf-links a:hover{
@@ -84,12 +84,12 @@ body .site-footer.footer .sf-business>div{
 body .site-footer.footer .sf-business dt{
  margin:0;color:var(--footer-muted);
  font-size:12px;font-weight:400;line-height:1.75;
- letter-spacing:-.025em;white-space:nowrap;
+ letter-spacing:0;white-space:nowrap;
 }
 body .site-footer.footer .sf-business dd{
  min-width:0;margin:0;color:var(--footer-ink);
  font-size:14px;font-weight:400;line-height:1.6;
- letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;
+ letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere;
 }
 body .site-footer.footer .sf-business dd a{
  color:inherit;border:0;padding:0;
@@ -103,7 +103,7 @@ body .site-footer.footer .sf-bottom{
  width:100%;max-width:none;margin:0;padding:16px 60px 0 0;
  border-top:1px solid var(--footer-rule);
  color:var(--footer-muted);font-size:12px;font-weight:400;
- line-height:1.6;letter-spacing:-.015em;
+ line-height:1.6;letter-spacing:0;
 }
 body .site-footer.footer .sf-bottom strong{font-weight:500}
 body .site-footer.footer :is(a,button):focus-visible{
@@ -168,7 +168,7 @@ html.orv-maintenance-active,body.orv-maintenance-active{overflow:hidden!importan
  overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,4vw,48px);
  background:rgba(9,19,33,.76);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
  font-family:var(--orv-ui-font,"Pretendard","Apple SD Gothic Neo",sans-serif);
- letter-spacing:-.03em;
+ letter-spacing:0;
 }
 .orv-maintenance-panel{
  box-sizing:border-box;width:min(100%,540px);max-height:calc(100dvh - 36px);overflow-y:auto;
@@ -182,7 +182,7 @@ html.orv-maintenance-active,body.orv-maintenance-active{overflow:hidden!importan
 }
 .orv-maintenance-panel h2{
  margin:0!important;padding:0!important;color:#101F35!important;
- font-size:clamp(22px,2.2vw,27px)!important;font-weight:550!important;line-height:1.42!important;letter-spacing:-.03em!important;
+ font-size:clamp(22px,2.2vw,27px)!important;font-weight:550!important;line-height:1.42!important;letter-spacing:0!important;
 }
 .orv-maintenance-panel #orvMaintenanceDescription{
  margin:16px 0 0!important;color:#45515E!important;font-size:15px!important;line-height:1.85!important;font-weight:400!important;
@@ -196,7 +196,7 @@ html.orv-maintenance-active,body.orv-maintenance-active{overflow:hidden!importan
  box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;
  flex:1 1 170px;min-height:46px;margin:0;padding:11px 16px;border:1px solid #101F35;
  border-radius:var(--orv-control-radius)!important;
- font:500 14px/1.5 var(--orv-ui-font,"Pretendard",sans-serif)!important;letter-spacing:-.03em;
+ font:500 14px/1.5 var(--orv-ui-font,"Pretendard",sans-serif)!important;letter-spacing:0;
  text-decoration:none!important;box-shadow:none!important;cursor:pointer;
 }
 .orv-maintenance-panel .orv-maintenance-primary{background:#101F35!important;color:#fff!important}
@@ -274,12 +274,12 @@ body .site-footer.footer .site-back-top{width:40px;height:40px;min-height:40px;b
 body .legal-main{color:#142436;background:#fff}
 body .legal-main .legal-header{border-bottom:1px solid #e1e5ea;padding:54px 0 30px}
 body .legal-main .legal-shell{width:min(900px,calc(100% - 80px));margin-inline:auto;box-sizing:border-box}
-body .legal-main .legal-header h1{font-size:clamp(27px,3vw,38px);line-height:1.3;letter-spacing:-.04em;margin:0 0 15px;font-weight:650}
+body .legal-main .legal-header h1{font-size:clamp(27px,3vw,38px);line-height:1.3;letter-spacing:0;margin:0 0 15px;font-weight:650}
 body .legal-main .legal-header p{font-size:15px;line-height:1.8;margin:0;color:#4d6070}
 body .legal-main .legal-content{padding-block:25px 64px}
 body .legal-main .legal-section{padding:25px 0;border-bottom:1px solid #e1e5ea}
 body .legal-main .legal-section:last-child{border-bottom:0}
-body .legal-main .legal-section h2{font-size:20px;line-height:1.45;letter-spacing:-.03em;font-weight:620;margin:0 0 13px}
+body .legal-main .legal-section h2{font-size:20px;line-height:1.45;letter-spacing:0;font-weight:620;margin:0 0 13px}
 body .legal-main .legal-section :is(p,li,dd,dt){font-size:15px;line-height:1.8;color:#35495b;word-break:keep-all;overflow-wrap:break-word}
 body .legal-main .legal-section p{margin:0 0 10px}
 body .legal-main .legal-section ul{padding:0 0 0 20px;margin:8px 0;list-style:disc}

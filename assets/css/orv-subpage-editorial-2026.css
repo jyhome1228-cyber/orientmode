@@ -16,12 +16,12 @@ body main#content .orv-editorial-hero__copy,body main#content.orv-v206 .orv-edit
 body main#content .orv-editorial-hero h1,body main#content.orv-v206 .orv-editorial-hero h1{
  max-width:none!important;margin:0!important;color:#101F35!important;
  font-size:clamp(28px,2.35vw,36px)!important;font-weight:550!important;
- letter-spacing:-.045em!important;line-height:1.43!important;word-break:keep-all;overflow-wrap:break-word;
+ letter-spacing:0!important;line-height:1.43!important;word-break:keep-all;overflow-wrap:break-word;
 }
 body main#content .orv-editorial-hero h1>.orv-hero-line{display:block}
 body main#content .orv-editorial-hero .orv-hero-lead,body main#content.orv-v206 .orv-editorial-hero .orv-hero-lead{
  max-width:620px!important;margin:19px 0 0!important;font-size:15px!important;font-weight:400!important;
- line-height:1.85!important;color:#45515E!important;letter-spacing:-.025em!important;
+ line-height:1.85!important;color:#45515E!important;letter-spacing:0!important;
  word-break:keep-all;overflow-wrap:break-word;text-wrap:wrap;
 }
 .orv-hero-lead>span{display:block}
@@ -73,7 +73,7 @@ body main#content .orv-program-fit-section .program-fit .program-list{display:gr
 body main#content .orv-program-fit-section .program-fit .program-list li{margin:0!important;font-size:14px;line-height:1.75;min-width:0}
 body main#content :is(.company-section,.business-section,.program-section){scroll-margin-top:18px}
 body main#content :is(.company-heading,.business-heading,.program-section-heading)>p{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
-body main#content .journal-head.orv-journal-intro h1{font-size:clamp(28px,2.35vw,36px);font-weight:550;line-height:1.43;letter-spacing:-.04em}
+body main#content .journal-head.orv-journal-intro h1{font-size:clamp(28px,2.35vw,36px);font-weight:550;line-height:1.43;letter-spacing:0}
 body main#content .journal-head.orv-journal-intro{margin-bottom:28px}
 body main#content .orv-journal-intro .journal-head__desc{font-size:15px!important;line-height:1.85!important;margin-top:13px}
 @media(max-width:1060px){body{--orv-frame-gutter:28px}body main#content .orv-editorial-hero>.orv-editorial-hero__grid,body main#content.orv-v206 .orv-editorial-hero>.orv-editorial-hero__grid{gap:30px!important}body main#content .orv-program-fit-section .program-fit{grid-template-columns:1fr}}

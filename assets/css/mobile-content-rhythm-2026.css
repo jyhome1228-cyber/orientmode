@@ -10,14 +10,14 @@
   body.orv-home .home-hero .home-hero__intro h1{
     margin:0!important;max-width:100%!important;
     font-size:clamp(20px,5.45vw,24px)!important;line-height:1.4!important;
-    font-weight:630!important;letter-spacing:-.05em!important;
+    font-weight:630!important;letter-spacing:0!important;
     word-break:keep-all;overflow-wrap:break-word;
   }
   body.orv-home .home-hero .home-hero__intro h1 span{display:block!important}
   body.orv-home .home-hero .home-hero__intro h1 span+span{margin-top:4px}
   body.orv-home .home-hero__detail{min-width:0}
   body.orv-home .home-hero__detail>p{
-    font-size:14px!important;line-height:1.73!important;letter-spacing:-.025em;
+    font-size:14px!important;line-height:1.73!important;letter-spacing:0;
     margin:0 0 16px!important;max-width:560px;
     word-break:keep-all;overflow-wrap:break-word;
   }
@@ -29,7 +29,7 @@
   body.orv-home .home-hero__evidence span{font-size:10px!important;line-height:1.5}
   body.orv-home .home-section-heading h2,body.orv-home .home-proof__top h2{
     font-size:clamp(20px,5.4vw,24px)!important;line-height:1.4!important;
-    font-weight:620!important;letter-spacing:-.04em!important;
+    font-weight:620!important;letter-spacing:0!important;
     word-break:keep-all;overflow-wrap:break-word;
   }
   body.orv-home .home-section-heading p{font-size:14px!important;line-height:1.7!important}
@@ -43,7 +43,7 @@
   body.orv-home .home-proof__numbers>div{min-width:0;padding:12px 0 1px!important;border-top:1px solid #cbd2d9}
   body.orv-home .home-proof__numbers dt{
     min-height:0!important;font-size:12px!important;line-height:1.55!important;
-    letter-spacing:-.015em;word-break:keep-all;
+    letter-spacing:0;word-break:keep-all;
   }
   body.orv-home .home-proof__numbers dd{
     margin:8px 0 5px!important;min-height:0!important;gap:3px!important;
@@ -51,7 +51,7 @@
   }
   body.orv-home .home-proof__numbers dd strong{
     font-size:clamp(24px,7vw,31px)!important;line-height:1.2!important;
-    font-weight:650!important;letter-spacing:-.06em!important;
+    font-weight:650!important;letter-spacing:0!important;
   }
   body.orv-home .home-proof__numbers>div:nth-child(4) dd strong{font-size:clamp(22px,6vw,28px)!important}
   body.orv-home .home-proof__numbers dd span,body.orv-home .home-proof__numbers dd em{font-size:12px!important}
@@ -71,7 +71,7 @@
   }
   body.orv-home .home-proof__numbers>div:last-child small{grid-column:1;grid-row:2}
   body.orv-home .home-history__story h3{
-    font-size:21px!important;line-height:1.4!important;letter-spacing:-.04em!important;
+    font-size:21px!important;line-height:1.4!important;letter-spacing:0!important;
   }
   body.orv-home .home-history__story>p:not(.home-history__fact):not(.home-history__fine){
     font-size:13.5px!important;line-height:1.7!important;
@@ -85,11 +85,11 @@
   body.orv-company-page .company-about .company-hero h1{
     font-size:clamp(22px,5.8vw,26px)!important;
     line-height:1.4!important;font-weight:630!important;
-    letter-spacing:-.045em!important;word-break:keep-all;overflow-wrap:break-word;
+    letter-spacing:0!important;word-break:keep-all;overflow-wrap:break-word;
   }
   body.orv-company-page .company-about .company-heading h2{
     font-size:clamp(20px,5.4vw,24px)!important;line-height:1.42!important;
-    font-weight:610!important;letter-spacing:-.04em!important;
+    font-weight:610!important;letter-spacing:0!important;
     word-break:keep-all;overflow-wrap:break-word;
   }
   body.orv-company-page .company-about .company-hero p,
@@ -115,12 +115,12 @@
     grid-column:1;grid-row:1;min-width:0;
     font-size:12.5px!important;line-height:1.5!important;font-weight:640!important;
     font-variant-numeric:tabular-nums;
-    letter-spacing:-.025em;white-space:nowrap;
+    letter-spacing:0;white-space:nowrap;
   }
   body.orv-company-page .company-about .company-history h3{
     grid-column:2;grid-row:1;margin:0!important;min-width:0;
     font-size:15.5px!important;line-height:1.45!important;font-weight:620!important;
-    letter-spacing:-.03em;word-break:keep-all;
+    letter-spacing:0;word-break:keep-all;
   }
   body.orv-company-page .company-about .company-history p,
   body.orv-company-page .company-about .company-history>li>p{
@@ -144,11 +144,11 @@
   }
   body.orv-programs .program-main.program-detail h1{
     font-size:clamp(22px,5.8vw,26px)!important;line-height:1.4!important;
-    font-weight:630!important;letter-spacing:-.04em!important;
+    font-weight:630!important;letter-spacing:0!important;
   }
   body.orv-programs .program-main.program-detail h2{
     font-size:21px!important;line-height:1.45!important;
-    font-weight:620!important;letter-spacing:-.035em!important;
+    font-weight:620!important;letter-spacing:0!important;
   }
   body.orv-programs .program-main.program-detail .program-lead{
     margin-top:11px!important;font-size:14px!important;line-height:1.72!important;
@@ -179,7 +179,7 @@
   }
   body.orv-programs .program-main.program-detail .program-work h3{
     font-size:17px!important;font-weight:630!important;line-height:1.46!important;
-    letter-spacing:-.03em!important;margin:0!important;
+    letter-spacing:0!important;margin:0!important;
   }
   body.orv-programs .program-main.program-detail .program-work__review .program-list{
     margin:0!important;padding:0!important;
