@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="./assets/css/footer-refinement-2026.css?v=20261216-footer1">
 <link rel="stylesheet" href="./assets/css/orientive-unified-ui-2026.css?v=20261214-v322">
 <link rel="stylesheet" href="./assets/css/home-evidence-2026.css?v=20261215-v338">
-<link rel="stylesheet" href="./assets/css/site-consult-float-2026.css?v=20261221-qa1">
+<link rel="stylesheet" href="./assets/css/site-consult-float-2026.css?v=20261222-clean1">
 <link rel="stylesheet" href="./assets/css/home-visual-refinement-2026.css?v=20261216-programs">
 <link rel="stylesheet" href="./assets/css/mobile-content-rhythm-2026.css?v=20261216-v01">
 <link rel="stylesheet" href="./assets/css/site-commercial-polish-2026.css?v=20261216-flow5">
@@ -122,7 +122,7 @@ body.orv-home .home-revenue__plot .home-revenue__month.is-peak .home-revenue__ba
 @keyframes axisReplay{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 }
 </style>
-<link rel="stylesheet" href="./assets/css/site-motion-polish-2026.css?v=20261216-motion1">
+<link rel="stylesheet" href="./assets/css/site-motion-polish-2026.css?v=20261222-clean1">
 <script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).get('maintenance-preview')==='1'||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;var k='orv-brand-entry-20261216';if(sessionStorage.getItem(k)==='1')return;sessionStorage.setItem(k,'1');document.documentElement.classList.add('orv-brand-intro')}catch(_){}})();</script>
 <style>
 .home-programs__grid .home-program{min-width:0}
@@ -149,7 +149,6 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
 @media(max-width:760px){body.orv-home .home-hero__detail .orv-hero-quick{gap:8px 20px;margin-top:14px}body.orv-home #challenges{scroll-margin-top:76px}}
 </style>
 <style>
-#resortGallery .orv-gallery-caption{position:absolute;z-index:3;inset:auto auto clamp(12px,2vw,24px) clamp(12px,2vw,24px);width:max-content;height:auto;max-width:calc(100% - 32px);margin:0;padding:5px 9px;background:rgba(16,31,53,.72);color:white;font-size:12px;line-height:1.4;letter-spacing:-.025em;pointer-events:none}
 .orv-home-magazine{padding:clamp(48px,6vw,90px) 0;border-top:1px solid #dce2e8;background:#fff}
 .orv-home-magazine-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
 .orv-home-magazine-heading h2{margin:0;font-size:clamp(23px,2.2vw,30px);font-weight:600;letter-spacing:-.04em}
@@ -167,9 +166,34 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
 <link rel="alternate" type="application/rss+xml" title="ORIENTIVE 매거진" href="https://orientive.co.kr/rss.xml">
 <meta name="google-site-verification" content="tHXo1DoGG76AFggtk9vGWml7-kqRe-drewZlQjfscZY" />
 <meta name="msvalidate.01" content="27FB4C0DEEBCAB9BF7A9E2582A1CF821" />
+<style>
+/* Photo-first homepage: a stable frame for all three slides. */
+body.orv-home #main #resortGallery {
+  position:relative; width:100%; margin:0; height:clamp(420px,42vw,760px);
+  overflow:hidden; isolation:isolate;
+}
+body.orv-home #main #resortGallery > img {
+  position:absolute; inset:0; display:block; width:100%; height:100%!important;
+  max-height:none!important; aspect-ratio:auto!important; object-fit:cover;
+  object-position:center; opacity:0;
+}
+body.orv-home #main #resortGallery > img:first-child {opacity:1}
+body.orv-home #main #resortGallery > img.shown {opacity:1}
+body.orv-home #main #resortGallery > img:nth-child(2) {object-position:35% 50%}
+body.orv-home #main #resortGallery .gallery-dots:not([hidden]) {bottom:12px}
+body.orv-home #main .home-hero__detail .home-actions {margin-bottom:0}
+body.orv-home #main .home-proof__numbers {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:760px){body.orv-home #main .home-proof__numbers{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.orv-home #main .home-proof__numbers>div:last-child{grid-column:auto!important;display:block!important}body.orv-home #main .home-proof__numbers>div:last-child dd{justify-content:flex-start!important}}
+@media(max-width:760px) {
+  body.orv-home #main #resortGallery {height:clamp(300px,88vw,480px)}
+  body.orv-home #main #resortGallery .gallery-dots:not([hidden]) {bottom:5px}
+  body.orv-home #main .home-hero__detail > p {word-break:keep-all;overflow-wrap:break-word;line-height:1.75}
+  body.orv-home #main .home-hero__detail .orv-sentence-break {display:none}
+}
+</style>
 </head>
 <body class="orv-home">
-<div class="orv-brand-splash" id="orvBrandSplash" style="display:none"><img src="./assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="125" height="26" fetchpriority="high" decoding="async"><button class="orv-brand-splash__skip" type="button" aria-label="로고 인트로 건너뛰기">건너뛰기</button></div>
+<div class="orv-brand-splash" id="orvBrandSplash" style="display:none"><img src="./assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="125" height="26" fetchpriority="high" decoding="async"></div>
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="header site-header is-home at-top" id="header"><a href="./" class="site-logo" aria-label="ORIENTIVE 홈"><img src="./assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="428" height="73" decoding="async"></a><nav class="site-nav" aria-label="주요 메뉴"><a href="./about/">ABOUT</a><a href="./business/">BUSINESS</a><a href="./performance/">PERFORMANCE</a><a href="./portfolio/">PORTFOLIO</a><a href="./solutions/">SOLUTIONS</a><a href="./insights/">MAGAZINE</a><a href="./contact/" class="site-cta">무료 진단 신청</a></nav><button class="hamb site-menu-toggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="메뉴 열기"><span class="menu-icon" aria-hidden="true"></span></button></header>
 <nav class="overlaymenu site-mobile-menu" id="mobileNav" aria-label="모바일 메뉴" aria-hidden="true"><a href="./about/">ABOUT</a><a href="./business/">BUSINESS</a><a href="./performance/">PERFORMANCE</a><a href="./portfolio/">PORTFOLIO</a><a href="./solutions/">SOLUTIONS</a><a href="./insights/">MAGAZINE</a><a href="./contact/" class="menu-contact">CONTACT</a></nav>
@@ -184,7 +208,6 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
         <button type="button" aria-label="해안 호텔 조감도 보기"></button>
         <button type="button" aria-label="빌라 단지 조감도 보기"></button>
       </div>
-    <figcaption id="resortGalleryCaption" class="orv-gallery-caption">태안 오션더힐 전경</figcaption>
     </figure>
     <div class="home-shell home-hero__intro">
       <div>
@@ -197,20 +220,18 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
           <a class="home-button home-button--outline" href="./solutions/#comparison">지원 프로그램 비교</a>
           <a class="home-button" href="./contact/?type=diagnosis">무료 초기 진단 신청</a>
         </div>
-        <p class="orv-hero-quick"><a class="home-text-link" href="#diagnosis-axes">운영 진단 항목 보기</a> <a class="home-text-link" href="./performance/">운영 실적 보기</a></p>
-        
-        
+
       </div>
     </div>
   </section>
 
   <section class="home-proof" id="proof" aria-labelledby="home-proof-title">
     <div class="home-shell">
-      <div class="home-proof__top"><div><h2 id="home-proof-title">오리엔트그룹 주요 사업 실적</h2></div><p>각 사업 당시의 운영 규모 및 실적입니다.</p></div>
+      <div class="home-proof__top"><div><h2 id="home-proof-title">오리엔트그룹 주요 사업 이력</h2></div><p>각 사업 당시의 운영 규모입니다.</p></div>
       <dl class="home-proof__numbers">
         <div><dt>숙박시설 운영 시작</dt><dd><strong>2006</strong><span>년</span></dd><small>경포콘도 객실 운영 시작</small></div>
         <div><dt>리조트 인수 당시 규모</dt><dd><strong>167</strong><span>실</span></dd><small>평창 오리엔트리조트 · 2011년</small></div>
-        <div><dt>태안 운영 누적 매출</dt><dd><em>약</em><strong>12</strong><span>억 원</span></dd><small>2025.05~2026.09 · 17개월, 5월 부분 집계</small></div>
+        
         <div><dt>유료회원 수</dt><dd><em>약</em><strong>10만</strong><span>명</span></dd><small>2022년 유료회원 규모</small></div>
         <div><dt>제휴 숙소 수</dt><dd><strong>150</strong><span>곳</span></dd><small>2014~2017년 제휴 숙소 규모</small></div>
       </dl>
@@ -261,40 +282,14 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
             <span class="home-history__year">2024 · 태안</span>
             <h3>태안 오션더힐 <span class="orv-copy-keep">인수·운영</span></h3>
             <p>2024년 태안 캐리비안리조트를 인수했습니다.<br>시설을 정비한 뒤 2025년 오션더힐을 개장했습니다.</p>
-            <p class="home-history__fact home-history__taean-sales"><small>17개월 누적 매출</small><strong>약 12</strong>억 원</p>
-            <p class="home-history__fine">2025.05–2026.09 (2025년 5월 부분 집계 포함)</p>
+            
             
           </div>
           <figure class="home-history__image"><img src="./assets/images/operations/taean-dusk.jpg" alt="태안 오션더힐 숙박시설 전경" width="1920" height="1080" loading="lazy" decoding="async"></figure>
         </article>
       </div>
-      <div class="home-revenue" aria-labelledby="home-revenue-title">
-  <div class="home-revenue__heading"><div><h3 id="home-revenue-title">태안 오션더힐 월별 운영 매출</h3><p>태안 오션더힐 2026년 1~9월 월별 매출 · 단위: 백만 원</p></div></div>
-  <div class="home-revenue__highlights" aria-label="태안 운영 기록 요약">
-    <div><span>2026년 1~9월 매출 합계</span><strong>637,035,212<small>원</small></strong></div>
-    <div><span>해당 기간 최고 매출 월</span><strong>8월 <em>113,112,340원</em></strong></div>
-    <div><span>집계 기준</span><strong>월별 운영 매출 <em>2026.01–09</em></strong></div>
-  </div>
-  <div class="home-revenue__scale"><span>매출액 (백만 원)</span><span>세로축 0–150</span></div>
-  <div class="home-revenue__plot">
-    <div class="home-revenue__axis" aria-hidden="true"><span>150</span><span>100</span><span>50</span><span>0</span></div>
-  <figure class="home-revenue__chart" role="img" aria-label="태안 오션더힐 2026년 월별 매출. 세로축 0~150백만 원. 1월 55.7, 2월 46.6, 3월 48.7, 4월 72.9, 5월 95.4, 6월 68.0, 7월 92.3, 8월 113.1, 9월 44.4백만 원. 시즌별 월간 운영 매출입니다.">
-    <div class="home-revenue__month" tabindex="0" title="1월 매출 55,654,339원"><span class="home-revenue__value">55.7</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:37.1%"></span></span><span class="home-revenue__label">1월</span></div>
-    <div class="home-revenue__month" title="2월 매출 46,554,650원"><span class="home-revenue__value">46.6</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:31%"></span></span><span class="home-revenue__label">2월</span></div>
-    <div class="home-revenue__month" title="3월 매출 48,712,079원"><span class="home-revenue__value">48.7</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:32.5%"></span></span><span class="home-revenue__label">3월</span></div>
-    <div class="home-revenue__month" title="4월 매출 72,886,915원"><span class="home-revenue__value">72.9</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:48.6%"></span></span><span class="home-revenue__label">4월</span></div>
-    <div class="home-revenue__month" title="5월 매출 95,447,077원"><span class="home-revenue__value">95.4</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:63.6%"></span></span><span class="home-revenue__label">5월</span></div>
-    <div class="home-revenue__month" title="6월 매출 68,013,698원"><span class="home-revenue__value">68.0</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:45.3%"></span></span><span class="home-revenue__label">6월</span></div>
-    <div class="home-revenue__month" title="7월 매출 92,276,014원"><span class="home-revenue__value">92.3</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:61.5%"></span></span><span class="home-revenue__label">7월</span></div>
-    <div class="home-revenue__month is-peak" tabindex="0" title="8월 매출 113,112,340원"><span class="home-revenue__value">113.1</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:75.4%"></span></span><span class="home-revenue__label">8월</span></div>
-    <div class="home-revenue__month" title="9월 매출 44,378,100원"><span class="home-revenue__value">44.4</span><span class="home-revenue__track"><span class="home-revenue__bar" style="--bar-height:29.6%"></span></span><span class="home-revenue__label">9월</span></div>
-  </figure>
-  </div>
-  
-  <p class="home-revenue__note">2026년 1~9월 운영 실적</p><p class="orv-evidence-action"><a class="home-text-link" href="./performance/">판매 운영 및 매출 실적 자세히 보기</a></p>
+      <p class="orv-evidence-action"><a class="home-text-link" href="./performance/">숙박시설 운영 사례 보기</a></p>
 </div>
-      
-    </div>
   </section>
 
 <section class="home-section home-programs" id="solutions" aria-labelledby="programs-title">
@@ -405,7 +400,7 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
     </div>
   </section>
 
-  <section class="home-section orv-home-magazine" aria-labelledby="orv-home-magazine-title"><div class="home-shell"><div class="orv-home-magazine-heading"><h2 id="orv-home-magazine-title">매거진</h2><a class="home-text-link" href="./insights/">전체 콘텐츠 보기</a></div><div class="orv-home-magazine-grid"><a class="orv-home-magazine-photo" href="./insights/taean-17-months.html" aria-label="태안 오션더힐의 재개장과 운영 실적 읽기"><img src="./assets/images/operations/taean-lodge.jpg" width="1609" height="1193" loading="lazy" decoding="async" alt="태안 오션더힐 객실동 야간 전경"></a><div class="orv-home-magazine-copy"><time datetime="2026-12-21">2026.12.21</time><h3><a href="./insights/taean-17-months.html">태안 오션더힐의 재개장과 운영 실적</a></h3><p>2024년 리조트 인수, 2025년 재개장과 이후 17개월간의 매출 및 판매채널 운영 성과.</p><a class="home-text-link" href="./insights/taean-17-months.html">사업 사례 보기</a></div></div></div></section>
+  <section class="home-section orv-home-magazine" aria-labelledby="orv-home-magazine-title"><div class="home-shell"><div class="orv-home-magazine-heading"><h2 id="orv-home-magazine-title">매거진</h2><a class="home-text-link" href="./insights/">전체 콘텐츠 보기</a></div><div class="orv-home-magazine-grid"><a class="orv-home-magazine-photo" href="./insights/taean-17-months.html" aria-label="태안 오션더힐의 재개장과 운영 읽기"><img src="./assets/images/operations/taean-lodge.jpg" width="1609" height="1193" loading="lazy" decoding="async" alt="태안 오션더힐 객실동 야간 전경"></a><div class="orv-home-magazine-copy"><time datetime="2026-12-21">2026.12.21</time><h3><a href="./insights/taean-17-months.html">태안 오션더힐의 재개장과 운영</a></h3><p>2024년 리조트 인수부터 2025년 재개장, 객실 판매와 채널 운영까지.</p><a class="home-text-link" href="./insights/taean-17-months.html">사업 사례 보기</a></div></div></div></section>
   <section class="home-contact" id="contact" aria-labelledby="contact-title">
     <div class="home-shell home-contact__inner"><div><h2 id="contact-title">숙박시설 운영 및 매출 개선 상담</h2><p>시설별 운영 현황과 매출에 따라 지원 범위를 협의합니다.</p></div><a class="home-button home-button--light" href="./contact/?type=diagnosis">초기 진단 신청</a></div>
   </section>
@@ -453,7 +448,6 @@ body.orv-home .home-needs__controls #homeNeedContact{font-weight:600}
  function show(next){
   pending=null;
   index=next;
-  document.getElementById('resortGalleryCaption').textContent=['태안 오션더힐 전경','숙박시설 개발 구상 조감도','숙박시설 개발 구상 조감도'][index];
   slides.forEach((img,i)=>{
    img.classList.toggle('shown',i===index);
    img.setAttribute('aria-hidden',String(i!==index));

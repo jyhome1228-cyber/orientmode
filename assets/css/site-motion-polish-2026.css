@@ -110,3 +110,6 @@ body #resortGallery button:active::before{transform:scale(.82)}
   body :is(.home-button,.business-button,.company-button,.program-button,.orv-hero-button,.v206-hero-cta,.v206-button,.site-cta,.contact-actions button,.orv-consult-float__link,.home-needs__node,.home-needs__prev,.home-needs__next,.journal-filter,.site-back-top){translate:none!important;scale:none!important}
   main img,body #resortGallery img+img,body #resortGallery button::before{transition:none!important;scale:none!important}
 }
+
+/* The short logo entry dismisses automatically; no visible auxiliary skip label. */
+body .orv-brand-splash__skip{display:none!important}

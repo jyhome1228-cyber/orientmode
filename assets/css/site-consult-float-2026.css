@@ -81,3 +81,8 @@ body.orv-journal #orvConsultFloat{display:none!important}
  .orv-consult-float__link span{margin-left:4px;font-size:14px}
  .orv-consult-float__close{width:44px!important;height:44px!important;min-height:44px!important;right:3px!important;top:50%!important;transform:translateY(-50%)}
 }
+
+/* Mobile: inline and menu consultation links remain; no overlay over page content. */
+@media(max-width:900px){
+ body #orvConsultFloat{display:none!important}
+}
