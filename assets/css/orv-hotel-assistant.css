@@ -1,7 +1,7 @@
 /* ORIENTIVE conversational hotel assistant */
 #orvHotelChat{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;color:#14243a}
 #orvHotelChat *{box-sizing:border-box}
-#orvHotelChat .orv-chat-launcher{position:fixed;z-index:120;right:112px;bottom:24px;display:flex;align-items:center;gap:10px;border:0;border-radius:2px;background:#11243b;color:#fff;padding:13px 17px;min-height:54px;box-shadow:0 8px 28px rgba(16,31,53,.18);font:600 13px/1.2 inherit;letter-spacing:0;cursor:pointer;transition:background .2s,transform .2s}
+#orvHotelChat .orv-chat-launcher{position:fixed;z-index:120;right:112px;bottom:24px;display:flex;align-items:center;gap:10px;border:0;border-radius:2px;background:#11243b;color:#fff;padding:13px 17px;min-height:54px;box-shadow:0 8px 28px rgba(16,31,53,.18);font:600 13px/1.2 Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:0;cursor:pointer;transition:background .2s,transform .2s}
 #orvHotelChat .orv-chat-launcher:hover{background:#243d59;transform:translateY(-2px)}
 #orvHotelChat .orv-chat-launcher svg{width:19px;height:19px;flex:none}
 #orvHotelChat .orv-chat-launcher .orv-chat-dot{width:7px;height:7px;border-radius:50%;background:#d47a43}
