@@ -1,5 +1,5 @@
 /* Editorial articles and consistent portfolio project profiles */
-body.orv-journal main#content.journal-page .journal-article__body h2{font-size:21.39px!important;line-height:1.45!important;letter-spacing:-.025em!important}
+body.orv-journal main#content.journal-page .journal-article__body h2{font-size:clamp(21.39px,1.674vw,26.04px)!important;line-height:1.45!important;letter-spacing:-.025em!important}
 body.orv-journal main#content.journal-page .journal-article__body section>p{line-height:1.95!important;word-break:keep-all;overflow-wrap:break-word}
 body.orv-journal main#content.journal-page .journal-article__body section>p+p{margin-top:16px!important}
 body.orv-journal main#content.journal-page .journal-article__body section{padding-block:32px!important}
@@ -27,7 +27,7 @@ body main#content.company-portfolio .pf-unified-project .pf-project-process>h3{f
 body main#content.company-portfolio .pf-unified-project .pf-results{margin-top:26px!important}
 body main#content.company-portfolio #development .portfolio-stage-grid>article>.pf-source-photo>img{aspect-ratio:4/3!important}
 @media(max-width:760px){
- body.orv-journal main#content.journal-page .journal-article__body h2{font-size:19.53px!important}
+ body.orv-journal main#content.journal-page .journal-article__body h2{font-size:21.39px!important}
  body.orv-journal main#content.journal-page .journal-article__body section{padding-block:24px!important}
  body main#content.company-portfolio .pf-unified-primary,body main#content.company-portfolio .pf-unified-project .pf-source-gallery{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
  body main#content.company-portfolio .pf-unified-project{padding-block:36px!important}
