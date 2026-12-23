@@ -61,3 +61,63 @@ body main#content.program-detail #scope .orv-final-line{display:inline!important
  body main#content.program-detail #scope .program-work__direction p{font-size:14px!important;line-height:1.75!important}
 }
 @media(prefers-reduced-motion:reduce){body.orv-contact .orv-select-trigger::after{transition:none}}
+
+/* Compact proportional figures for display prices; leave aligned data tables unchanged. */
+body.orv-home #main #solutions .orv-program-price strong,
+body main#content .program-fee__amount strong,
+body main#content.program-detail .program-hero .program-fee__amount strong {
+ font-variant-numeric:lining-nums proportional-nums!important;
+ font-feature-settings:"pnum" 1,"tnum" 0!important;
+ font-kerning:normal!important;
+ letter-spacing:-.045em!important;
+ word-spacing:normal!important;
+ margin-inline:3px!important;
+}
+body.orv-home #main #solutions .orv-program-title .orv-program-price,
+body main#content .program-fee__amount{
+ font-variant-numeric:lining-nums proportional-nums!important;
+ font-feature-settings:"pnum" 1,"tnum" 0!important;
+}
+body.orv-home .home-proof__numbers dd strong,
+body.orv-home .home-history__origin-record dd {
+ font-variant-numeric:lining-nums proportional-nums!important;
+ font-feature-settings:"pnum" 1,"tnum" 0!important;
+ font-kerning:normal!important;
+ letter-spacing:-.035em!important;
+}
+
+/* Program detail: independent, equal-height target panels with a standalone section heading. */
+body main#content.program-detail>section.orv-program-fit-section{padding-block:6px 0!important}
+body main#content.program-detail .orv-program-fit-section .program-fit{
+ background:transparent!important;border:0!important;padding:0!important;gap:18px!important;
+}
+body main#content.program-detail .orv-program-fit-section .program-fit h2{
+ font-size:clamp(22px,1.9vw,26px)!important;font-weight:600!important;margin:0!important;line-height:1.4!important;
+}
+body main#content.program-detail .orv-program-fit-section .program-fit .program-list{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important;
+}
+body main#content.program-detail .orv-program-fit-section .program-fit .program-list li,
+body main#content.program-detail .orv-program-fit-section .program-fit .program-list li:first-child,
+body main#content.program-detail .orv-program-fit-section .program-fit .program-list li:last-child{
+ box-sizing:border-box;padding:23px 24px!important;margin:0!important;border:1px solid #DCE1E6!important;background:#F7F8F9!important;
+ font-size:15px!important;line-height:1.75!important;word-break:keep-all;overflow-wrap:break-word;
+}
+body main#content.program-detail .orv-program-fit-section .program-fit .program-list li strong{
+ font-size:18px!important;font-weight:600!important;margin:0 0 8px!important;line-height:1.4!important;letter-spacing:-.02em!important;
+}
+@media(max-width:900px){
+ body main#content.program-detail .orv-program-fit-section .program-fit .program-list{gap:12px!important}
+ body main#content.program-detail .orv-program-fit-section .program-fit .program-list li,
+ body main#content.program-detail .orv-program-fit-section .program-fit .program-list li:first-child,
+ body main#content.program-detail .orv-program-fit-section .program-fit .program-list li:last-child{padding:18px 16px!important}
+}
+@media(max-width:760px){
+ body main#content.program-detail>section.orv-program-fit-section{padding-block:0!important}
+ body main#content.program-detail .orv-program-fit-section .program-fit{gap:14px!important}
+ body main#content.program-detail .orv-program-fit-section .program-fit .program-list{grid-template-columns:1fr!important;gap:10px!important}
+ body main#content.program-detail .orv-program-fit-section .program-fit .program-list li,
+ body main#content.program-detail .orv-program-fit-section .program-fit .program-list li:first-child,
+ body main#content.program-detail .orv-program-fit-section .program-fit .program-list li:last-child{padding:17px 18px!important;font-size:14px!important}
+ body main#content.program-detail .orv-program-fit-section .program-fit .program-list li strong{font-size:16px!important;margin-bottom:5px!important}
+}
