@@ -224,6 +224,17 @@ body.orv-home #main #solutions .orv-program-footer a{font-size:14px;white-space:
 body.orv-home #main #solutions .orv-program-terms{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap;margin-top:28px}
 body.orv-home #main #solutions .orv-program-terms p{margin:0;color:#59636e;font-size:13px;line-height:1.65;word-break:keep-all}
 @media(max-width:760px){body.orv-home #main #solutions .orv-program-editorial{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:22px}body.orv-home #main #solutions .orv-program-title{margin-top:16px}body.orv-home #main #solutions .orv-program-summary{min-height:0;margin-bottom:15px}body.orv-home #main #solutions .orv-program-items{margin-bottom:18px;padding-top:13px}body.orv-home #main #solutions .orv-program-terms{margin-top:22px;gap:6px}}
+
+/* Restrained rectangular program boxes */
+body.orv-home #main #solutions .orv-program-editorial{gap:clamp(16px,1.7vw,28px)}
+body.orv-home #main #solutions .orv-program-plan{--plan-inset:clamp(17px,1.7vw,26px);border:1px solid #cdd4da;background:#fff;border-radius:0;overflow:hidden}
+body.orv-home #main #solutions .orv-program-visual{border-bottom:1px solid #cdd4da}
+body.orv-home #main #solutions .orv-program-plan>:not(.orv-program-visual){margin-inline:var(--plan-inset)}
+body.orv-home #main #solutions .orv-program-title{margin-top:20px}
+body.orv-home #main #solutions .orv-program-summary{margin-bottom:16px;min-height:3.3em}
+body.orv-home #main #solutions .orv-program-items{margin-bottom:20px;padding-top:16px}
+body.orv-home #main #solutions .orv-program-footer{padding:15px 0 20px}
+@media(max-width:900px){body.orv-home #main #solutions .orv-program-editorial{grid-template-columns:minmax(0,1fr);gap:22px}body.orv-home #main #solutions .orv-program-plan{--plan-inset:20px}body.orv-home #main #solutions .orv-program-summary{min-height:0}body.orv-home #main #solutions .orv-program-title{margin-top:16px}}
 </style>
 </head>
 <body class="orv-home">
