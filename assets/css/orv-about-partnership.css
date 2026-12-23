@@ -1,0 +1,42 @@
+/* ABOUT — compare the roles of the property and ORIENTIVE. */
+body.orv-company-page main.company-about #expertise .orv-partner-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch
+}
+body.orv-company-page main.company-about #expertise .orv-partner-panel{
+ min-width:0;box-sizing:border-box;padding:clamp(22px,2.5vw,34px);background:#fff;border:1px solid #dce1e5;color:#102635
+}
+body.orv-company-page main.company-about #expertise .orv-partner-panel--orientive{
+ background:#101f35;color:#fff;border-color:#101f35
+}
+body.orv-company-page main.company-about #expertise .orv-partner-heading p{
+ font-weight:600!important;font-size:15px!important;line-height:1.5;letter-spacing:-.02em;margin:0 0 12px!important;color:#536373
+}
+body.orv-company-page main.company-about #expertise .orv-partner-heading h3{
+ font-size:clamp(19px,1.9vw,25px)!important;font-weight:650!important;letter-spacing:-.035em!important;line-height:1.4!important;word-break:keep-all;color:inherit!important;margin:0 0 21px!important
+}
+body.orv-company-page main.company-about #expertise .orv-partner-panel ul{
+ list-style:none;padding:0!important;margin:0!important;border-top:1px solid #e0e4e7
+}
+body.orv-company-page main.company-about #expertise .orv-partner-panel li{
+ font-size:15px!important;line-height:1.6!important;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;padding:13px 0!important;margin:0!important;border-bottom:1px solid #e0e4e7;color:#283b46
+}
+body.orv-company-page main.company-about #expertise .orv-partner-panel li:last-child{border-bottom:0;padding-bottom:0!important}
+body.orv-company-page main.company-about #expertise .orv-partner-panel--orientive .orv-partner-heading p{color:#d4dce6}
+body.orv-company-page main.company-about #expertise .orv-partner-panel--orientive ul,
+body.orv-company-page main.company-about #expertise .orv-partner-panel--orientive li{border-color:#ffffff26}
+body.orv-company-page main.company-about #expertise .orv-partner-panel--orientive li{color:#f1f3f5}
+body.orv-company-page main.company-about #expertise .orv-partner-followup{
+ display:flex;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:18px
+}
+body.orv-company-page main.company-about #expertise .orv-partner-followup p{font-size:14px!important;line-height:1.7;margin:0!important;word-break:keep-all}
+body.orv-company-page main.company-about #expertise .orv-about-text-link{font-size:14px!important;white-space:nowrap}
+body.orv-company-page main.company-about #expertise .orv-about-capability{margin-top:25px!important;padding-top:22px!important}
+@media(max-width:760px){
+ body.orv-company-page main.company-about #expertise .orv-partner-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ body.orv-company-page main.company-about #expertise .orv-partner-panel{padding:22px}
+ body.orv-company-page main.company-about #expertise .orv-partner-heading h3{font-size:20px!important;margin-bottom:16px!important}
+ body.orv-company-page main.company-about #expertise .orv-partner-heading p{margin-bottom:8px!important}
+ body.orv-company-page main.company-about #expertise .orv-partner-panel li{font-size:14px!important;padding:11px 0!important}
+ body.orv-company-page main.company-about #expertise .orv-partner-followup{display:block;margin-top:16px}
+ body.orv-company-page main.company-about #expertise .orv-partner-followup .orv-about-text-link{display:inline-block;margin-top:10px}
+}
