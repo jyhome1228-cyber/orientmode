@@ -1,0 +1,42 @@
+/* Editorial articles and consistent portfolio project profiles */
+body.orv-journal main#content.journal-page .journal-article__body h2{font-size:21.39px!important;line-height:1.45!important;letter-spacing:-.025em!important}
+body.orv-journal main#content.journal-page .journal-article__body section>p{line-height:1.95!important;word-break:keep-all;overflow-wrap:break-word}
+body.orv-journal main#content.journal-page .journal-article__body section>p+p{margin-top:16px!important}
+body.orv-journal main#content.journal-page .journal-article__body section{padding-block:32px!important}
+body main#content.company-portfolio .pf-unified-project{padding-block:clamp(50px,5vw,84px)!important;border-top:1px solid #dce1e5;background:#fff}
+body main#content.company-portfolio .pf-unified-project:nth-of-type(even){background:#f5f6f7}
+body main#content.company-portfolio .pf-unified-primary{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+body main#content.company-portfolio .pf-project-image{margin:0!important;aspect-ratio:4/3;overflow:hidden;align-self:start;min-width:0;background:#e8eaec;border-radius:0!important}
+body main#content.company-portfolio .pf-project-image img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;object-position:center}
+body main#content.company-portfolio .pf-unified-copy{min-width:0}
+body main#content.company-portfolio .pf-unified-copy>.company-eyebrow{margin:0 0 9px!important;font-size:13px!important}
+body main#content.company-portfolio .pf-unified-copy>h2{font-size:clamp(26px,2.5vw,36px)!important;line-height:1.3!important;letter-spacing:-.03em!important;margin:0 0 18px!important}
+body main#content.company-portfolio .pf-unified-description{font-size:16px!important;line-height:1.85!important;word-break:keep-all;overflow-wrap:break-word;margin:0 0 24px!important}
+body main#content.company-portfolio .pf-unified-facts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px!important;padding:18px 0!important;border-top:1px solid #bbc5ce;border-bottom:1px solid #d5dbe0}
+body main#content.company-portfolio .pf-unified-facts>div{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+body main#content.company-portfolio .pf-unified-facts>div+div{border-left:1px solid #d5dbe0;padding-left:12px}
+body main#content.company-portfolio .pf-unified-facts dt{font-size:12px!important;line-height:1.45!important;color:#53606d;word-break:keep-all}
+body main#content.company-portfolio .pf-unified-facts dd{font-size:clamp(17px,1.7vw,25px)!important;line-height:1.35!important;font-weight:650!important;letter-spacing:-.03em!important;margin:0;word-break:keep-all;color:#101f35}
+body main#content.company-portfolio .pf-unified-copy>h3{font-size:17px!important;line-height:1.5;margin:0 0 8px!important}
+body main#content.company-portfolio .pf-unified-copy>.portfolio-list{margin:0 0 14px!important;font-size:14px!important;line-height:1.7!important}
+body main#content.company-portfolio .pf-unified-project .pf-source-gallery{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important;align-items:start!important;gap:clamp(28px,4vw,64px)!important;margin-top:36px!important;padding-top:30px!important;border-top:1px solid #d5dbe0}
+body main#content.company-portfolio .pf-unified-project .pf-source-gallery>.pf-source-photo{display:block!important;aspect-ratio:16/9!important;width:100%!important;overflow:hidden!important;margin:0!important;border-radius:0!important}
+body main#content.company-portfolio .pf-unified-project .pf-source-gallery>.pf-source-photo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+body main#content.company-portfolio .pf-unified-project .pf-project-process{min-width:0}
+body main#content.company-portfolio .pf-unified-project .pf-project-process>h3{font-size:19px!important;margin:0 0 12px!important}
+body main#content.company-portfolio .pf-unified-project .pf-results{margin-top:26px!important}
+body main#content.company-portfolio #development .portfolio-stage-grid>article>.pf-source-photo>img{aspect-ratio:4/3!important}
+@media(max-width:760px){
+ body.orv-journal main#content.journal-page .journal-article__body h2{font-size:19.53px!important}
+ body.orv-journal main#content.journal-page .journal-article__body section{padding-block:24px!important}
+ body main#content.company-portfolio .pf-unified-primary,body main#content.company-portfolio .pf-unified-project .pf-source-gallery{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ body main#content.company-portfolio .pf-unified-project{padding-block:36px!important}
+ body main#content.company-portfolio .pf-project-image{aspect-ratio:16/10}
+ body main#content.company-portfolio .pf-unified-copy>h2{font-size:26px!important;margin-bottom:13px!important}
+ body main#content.company-portfolio .pf-unified-description{font-size:15px!important;margin-bottom:18px!important}
+ body main#content.company-portfolio .pf-unified-facts{gap:8px;padding-block:14px!important}
+ body main#content.company-portfolio .pf-unified-facts>div+div{padding-left:8px}
+ body main#content.company-portfolio .pf-unified-facts dt{font-size:11px!important}
+ body main#content.company-portfolio .pf-unified-facts dd{font-size:18px!important}
+ body main#content.company-portfolio .pf-unified-project .pf-source-gallery{margin-top:28px!important;padding-top:22px!important}
+}
