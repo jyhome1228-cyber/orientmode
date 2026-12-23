@@ -1,0 +1,60 @@
+/* Image-led programme comparison, without boxed price cards */
+body.orv-programs main#content #program-options .orv-program-editorial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.5vw,46px);margin-top:32px}
+body.orv-programs main#content #program-options .orv-program-plan{display:flex;flex-direction:column;min-width:0;padding:0;margin:0;border:0;background:transparent;box-shadow:none}
+body.orv-programs main#content #program-options .orv-program-visual{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border:0;border-radius:0}
+body.orv-programs main#content #program-options .orv-program-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0}
+body.orv-programs main#content #program-options .orv-program-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 0 9px;color:#101f35}
+body.orv-programs main#content #program-options .orv-program-title>p{margin:0;font-size:clamp(16px,1.3vw,21px);font-weight:650;letter-spacing:0;line-height:1.4}
+body.orv-programs main#content #program-options .orv-program-title .orv-program-price{white-space:nowrap;font-size:14px;font-weight:500;color:#101f35}
+body.orv-programs main#content #program-options .orv-program-price strong{font-size:clamp(22px,2vw,30px);font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;margin-inline:2px}
+body.orv-programs main#content #program-options .orv-program-plan h3{margin:0;font-size:clamp(21px,1.7vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.4;color:#101f35;word-break:keep-all}
+body.orv-programs main#content #program-options .orv-program-summary{margin:10px 0 20px;min-height:3.3em;font-size:15px;line-height:1.65;color:#45515e;word-break:keep-all}
+body.orv-programs main#content #program-options .orv-program-items{display:grid;gap:8px;align-content:start;list-style:none;margin:0 0 24px;padding:18px 0 0;border-top:1px solid #dce1e5;color:#243344;font-size:15px;line-height:1.65;word-break:keep-all}
+body.orv-programs main#content #program-options .orv-program-items li{position:relative;margin:0;padding:0 0 0 12px}
+body.orv-programs main#content #program-options .orv-program-items li::before{content:"";position:absolute;top:.75em;left:0;width:4px;height:4px;background:#71808f}
+body.orv-programs main#content #program-options .orv-program-footer{margin-top:auto;padding:16px 0 0;border-top:1px solid #dce1e5;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px}
+body.orv-programs main#content #program-options .orv-program-footer p{margin:0;font-size:14px;line-height:1.5;font-weight:500;color:#45515e}
+body.orv-programs main#content #program-options .orv-program-footer a{font-size:14px;white-space:nowrap}
+body.orv-programs main#content #program-options .orv-program-terms{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap;margin-top:28px}
+body.orv-programs main#content #program-options .orv-program-terms p{margin:0;color:#59636e;font-size:13px;line-height:1.65;word-break:keep-all}
+@media(max-width:760px){body.orv-programs main#content #program-options .orv-program-editorial{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:22px}body.orv-programs main#content #program-options .orv-program-title{margin-top:16px}body.orv-programs main#content #program-options .orv-program-summary{min-height:0;margin-bottom:15px}body.orv-programs main#content #program-options .orv-program-items{margin-bottom:18px;padding-top:13px}body.orv-programs main#content #program-options .orv-program-terms{margin-top:22px;gap:6px}}
+
+/* Restrained rectangular program boxes */
+body.orv-programs main#content #program-options .orv-program-editorial{gap:clamp(16px,1.7vw,28px)}
+body.orv-programs main#content #program-options .orv-program-plan{--plan-inset:clamp(17px,1.7vw,26px);border:1px solid #cdd4da;background:#fff;border-radius:0;overflow:hidden}
+body.orv-programs main#content #program-options .orv-program-visual{border-bottom:1px solid #cdd4da}
+body.orv-programs main#content #program-options .orv-program-plan>:not(.orv-program-visual){margin-inline:var(--plan-inset)}
+body.orv-programs main#content #program-options .orv-program-title{margin-top:20px}
+body.orv-programs main#content #program-options .orv-program-summary{margin-bottom:16px;min-height:3.3em}
+body.orv-programs main#content #program-options .orv-program-items{margin-bottom:20px;padding-top:16px}
+body.orv-programs main#content #program-options .orv-program-footer{padding:15px 0 20px}
+@media(max-width:900px){body.orv-programs main#content #program-options .orv-program-editorial{grid-template-columns:minmax(0,1fr);gap:22px}body.orv-programs main#content #program-options .orv-program-plan{--plan-inset:20px}body.orv-programs main#content #program-options .orv-program-summary{min-height:0}body.orv-programs main#content #program-options .orv-program-title{margin-top:16px}}
+
+
+/* Put service value first, with a quiet price at the end of each plan. */
+body.orv-programs main#content #program-options .orv-program-title{align-items:center;flex-wrap:wrap;gap:6px 12px}
+body.orv-programs main#content #program-options .orv-program-title>.program-text-link{font-size:13px;line-height:1.5;white-space:nowrap;font-weight:500}
+body.orv-programs main#content #program-options .orv-program-footer{align-items:center;gap:8px 12px}
+body.orv-programs main#content #program-options .orv-program-footer .orv-program-price{margin-left:auto;white-space:nowrap;font-size:13px;line-height:1.35;color:#101f35}
+body.orv-programs main#content #program-options .orv-program-footer .orv-program-price strong{font-size:clamp(22px,1.75vw,26px);font-weight:600;letter-spacing:-.045em!important;font-variant-numeric:lining-nums proportional-nums!important}
+@media(max-width:760px){
+ body.orv-programs main#content #program-options .orv-program-title>.program-text-link{font-size:13px}
+ body.orv-programs main#content #program-options .orv-program-footer .orv-program-price strong{font-size:23px}
+}
+
+body.orv-programs main#content #program-options .orv-program-title h3.program-tier-name{font-size:clamp(25px,2.2vw,32px)!important;line-height:1.2!important;letter-spacing:-.025em!important;font-weight:680!important;color:#101f35;margin:0!important}
+body.orv-programs main#content #program-options .orv-program-focus{font-size:16px;line-height:1.5;font-weight:550;letter-spacing:-.02em;color:#45515e;margin:0 0 8px}
+body.orv-programs main#content #program-options .orv-program-price strong{font-variant-numeric:lining-nums proportional-nums!important;font-feature-settings:"pnum" 1,"tnum" 0!important;font-kerning:normal!important;letter-spacing:-.045em!important;word-spacing:normal!important;margin-inline:3px!important}
+body.orv-programs main#content #program-options{background:#fff!important}
+body.orv-programs main#content #program-options h2#program-choice-title,
+body.orv-programs main#content #comparison .program-section-heading h2{font-weight:700!important;letter-spacing:-.03em!important}
+body.orv-programs main#content #program-options .program-choose-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+body.orv-programs main#content #program-options .program-choose-heading p{margin-top:10px}
+body.orv-programs main#content #program-options .program-choose-heading>a{margin-top:6px}
+body.orv-programs main#content #program-options .program-directory-terms{margin-top:28px}
+body.orv-programs main#content #diagnosis-axes .orv-axes-grid{gap:clamp(12px,1.5vw,22px)}
+body.orv-programs main#content #diagnosis-axes .orv-axes-grid>li{background:#fff!important;border:1px solid #dce1e5!important;border-radius:12px!important;padding:clamp(18px,2vw,28px)!important;min-width:0}
+body.orv-programs main#content #diagnosis-axes .orv-axes-grid>li h3{font-weight:650!important}
+@media(max-width:900px){body.orv-programs main#content #diagnosis-axes .orv-axes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body.orv-programs main#content #program-options .orv-program-focus{font-size:15px}body.orv-programs main#content #diagnosis-axes .orv-axes-grid>li{padding:17px 14px!important}body.orv-programs main#content #program-options .program-choose-heading>a{margin-top:0}}
+@media(max-width:360px){body.orv-programs main#content #diagnosis-axes .orv-axes-grid{grid-template-columns:1fr}}
