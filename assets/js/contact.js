@@ -70,6 +70,12 @@
   inquiry.value='주요 운영 과제: '+concerns[concern]+'\n';
   inquiry.placeholder='시설 운영 현황과 주요 개선 과제를 기재해 주세요.';
  }
+ const assistantSummary=(params.get('assistant_summary')||'').trim();
+ if(inquiry&&assistantSummary){
+  const cleanSummary=assistantSummary.slice(0,1200).replace(/[<>]/g,'');
+  inquiry.value=(inquiry.value?inquiry.value+'\n\n':'')+'[호텔 운영 상담 도우미 사전 상담 내용]\n'+cleanSummary;
+  inquiry.placeholder='상담 도우미에서 나눈 내용이 입력되어 있습니다. 추가 설명을 적어주세요.';
+ }
  const get=id=>document.getElementById(id).value.trim();
  const message=(text)=>{status.textContent=text};
  function compose(){
