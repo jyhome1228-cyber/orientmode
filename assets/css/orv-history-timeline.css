@@ -1,0 +1,26 @@
+/* Scroll-linked company timeline, retaining the original content grid. */
+body.orv-company-page #history .company-history{
+ position:relative;list-style:none;padding:0 0 0 32px!important;margin:0;border-top:0!important;
+ --orv-history-start:34px;--orv-history-length:calc(100% - 100px);--orv-history-progress:1;
+}
+body.orv-company-page #history .company-history::before,
+body.orv-company-page #history .company-history::after{
+ content:"";position:absolute;pointer-events:none;left:6px;top:var(--orv-history-start);height:var(--orv-history-length);width:2px;transform-origin:top center;border-radius:2px;
+}
+body.orv-company-page #history .company-history::before{background:#e4e6e8}
+body.orv-company-page #history .company-history::after{background:#b87043;transform:scaleY(var(--orv-history-progress));transition:transform .22s ease-out}
+body.orv-company-page #history .company-history>li{position:relative;border-bottom:1px solid #e5e7e9;align-items:start}
+body.orv-company-page #history .company-history>li:last-child{border-bottom:0}
+body.orv-company-page #history .company-history>li>time{position:relative;font-variant-numeric:proportional-nums;letter-spacing:-.02em;font-weight:650;color:#192c40}
+body.orv-company-page #history .company-history>li>time::before{
+ content:"";position:absolute;top:.8em;left:-25px;width:12px;height:12px;box-sizing:border-box;border:2px solid #b87043;background:#b87043;border-radius:50%;z-index:2;transform:translate(-50%,-50%);transition:background .18s,border-color .18s,box-shadow .22s,scale .22s;scale:1;
+}
+body.orv-company-page #history .company-history.is-tracing>li:not(.is-reached)>time::before{background:#fff;border-color:#d0d5da;scale:.72}
+body.orv-company-page #history .company-history.is-tracing>li.is-reached>time::before{box-shadow:0 0 0 4px #b8704320}
+@media(max-width:760px){
+ body.orv-company-page #history .company-history{padding-left:24px!important}
+ body.orv-company-page #history .company-history>li>time::before{left:-17px;width:10px;height:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.orv-company-page #history .company-history::after,body.orv-company-page #history .company-history>li>time::before{transition:none!important}
+}

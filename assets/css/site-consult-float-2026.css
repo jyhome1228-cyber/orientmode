@@ -18,7 +18,7 @@
 #orvQuickActions .orv-quick-action--inquiry{background:#fff!important;color:#112438!important}
 #orvQuickActions .orv-quick-action:hover{background:#294159!important;color:#fff!important}
 #orvQuickActions .orv-quick-action:focus-visible{outline:2px solid #ad5932;outline-offset:3px}
-.orv-maintenance-active #orvQuickActions,body.menu-open #orvQuickActions,body.orv-journal #orvQuickActions{display:none!important}
+.orv-maintenance-active #orvQuickActions,body.menu-open #orvQuickActions{display:none!important}
 @media(max-width:760px){
  #orvQuickActions{width:62px;right:max(10px,env(safe-area-inset-right,0px) + 8px);bottom:max(12px,env(safe-area-inset-bottom,0px) + 10px);gap:8px}
  #orvQuickActions .orv-quick-action{width:62px;height:62px;min-width:62px;min-height:62px;font-size:11px!important}
@@ -26,7 +26,7 @@
 @media(prefers-reduced-motion:reduce){#orvQuickActions .orv-quick-action{transition:none}}
 
 /* Mobile contact links live in the document, never over body copy. */
-#orvQuickActions.orv-quick-obscured{visibility:hidden;pointer-events:none}
+
 @media(max-width:900px){
  body #orvQuickActions{position:static;z-index:auto;width:auto;max-width:1440px;box-sizing:border-box;
    margin:0 auto;padding:0 var(--orv-frame-gutter,20px) 24px;display:flex;flex-direction:row;justify-content:flex-end;
@@ -34,3 +34,10 @@
  body #orvQuickActions .orv-quick-action{width:62px;height:62px;min-width:62px;min-height:62px;box-shadow:none;font-size:11px!important}
 }
 @media(max-width:900px){body.menu-open #orvQuickActions{visibility:hidden}}
+
+/* Keep the right-side controls visible without covering readable content.
+   Large viewports already have enough space around the editorial frame. */
+@media(min-width:901px){
+ body.orv-quick-rail{--orv-action-reserve:max(0px,calc(116px - max(var(--orv-frame-gutter,40px), (100vw - 1440px) / 2)))}
+ body.orv-quick-rail>main,body.orv-quick-rail>footer.site-footer{box-sizing:border-box;padding-inline-end:var(--orv-action-reserve)!important}
+}
