@@ -25,7 +25,7 @@
   scheduled=false;
   if(!desktop.matches){hidden=false;nav.classList.remove('orv-quick-obscured');return}
   if(!main||!nav.getClientRects().length)return;
-  const boxes=[...nav.querySelectorAll('a')].map(el=>el.getBoundingClientRect());
+  const boxes=[...nav.querySelectorAll('a,button')].map(el=>el.getBoundingClientRect());
   const viewport={left:0,right:innerWidth,top:0,bottom:innerHeight};
   const textSelector='h1,h2,h3,h4,p,li,dt,dd,td,th,figcaption,small,time,span,a,button,input,select,textarea';
   let blocked=false;
