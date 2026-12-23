@@ -1,0 +1,25 @@
+/* Metric typography: compact proportional numerals; final values remain in HTML. */
+body main .orv-metric-value,
+body.orv-home main .home-proof__numbers dd strong.orv-metric-value,
+body main#content.orv-v206 .v206-proof__grid dd .orv-metric-value {
+  display:inline-block;
+  font-variant-numeric:lining-nums proportional-nums!important;
+  font-feature-settings:"pnum" 1,"tnum" 0!important;
+  font-kerning:normal!important;
+  letter-spacing:-.045em!important;
+  white-space:nowrap;
+  text-align:left;
+}
+body main .perf-metrics dd>.orv-metric-value,
+body main .v206-proof__grid dd>.orv-metric-value,
+body main .perf-metrics dd>.orv-metric-prefix,
+body main .v206-proof__grid dd>.orv-metric-prefix {font:inherit}
+body main .perf-metrics dd>.orv-metric-prefix,
+body main .v206-proof__grid dd>.orv-metric-prefix {margin-inline-end:.15em;letter-spacing:-.04em}
+body main .perf-metrics dd>.orv-metric-unit,
+body main#content.orv-v206 .v206-proof__grid dd>.orv-metric-unit {margin-inline-start:2px!important;letter-spacing:-.03em!important}
+body.orv-home main .home-proof__numbers dd {gap:2px!important}
+body main .orv-metric-sr {
+ position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+ overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;
+}
