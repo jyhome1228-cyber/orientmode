@@ -1,0 +1,58 @@
+/* Unified typographic rhythm across public page introductions.
+   Scoped to the introductory headline/copy only; images and lower sections are unchanged. */
+body main:is(#main,#content) :is(.home-hero__intro,.orv-editorial-hero__copy) .orv-hero-kicker{
+ display:block!important;margin:0 0 12px!important;font-size:14px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:-.025em!important;color:#ad623a!important;word-break:keep-all;text-wrap:pretty
+}
+body main#content section.orv-editorial-hero .orv-editorial-hero__copy h1,
+body.orv-home main#main .home-hero__intro h1{
+ font-size:clamp(29px,2.4vw,36px)!important;font-weight:650!important;line-height:1.25!important;letter-spacing:-.03em!important;color:#101f35!important;margin:0!important;max-width:660px!important;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;transform:none!important
+}
+body main#content section.orv-editorial-hero .orv-editorial-hero__copy .orv-hero-lead,
+body.orv-home main#main .home-hero__detail>p{
+ font-size:clamp(15px,1.12vw,16px)!important;font-weight:400!important;line-height:1.75!important;letter-spacing:-.02em!important;color:#45515e!important;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;max-width:620px!important;margin:16px 0 0!important
+}
+body.orv-home main#main .home-hero__detail>p{margin:0!important}
+body.orv-home main#main .home-hero__intro{align-items:center!important}
+body main#content section.orv-editorial-hero :is(.company-actions,.business-actions,.program-actions,.v206-hero-actions,.orv-hero-actions),
+body.orv-home main#main .home-hero__detail .home-actions{margin:24px 0 0!important;gap:10px 18px!important;align-items:center!important}
+body main#content section.orv-editorial-hero :is(.company-button,.business-button,.program-button,.v206-hero-cta,.orv-hero-button),
+body.orv-home main#main .home-hero__detail .home-button{
+ min-height:46px!important;font-size:14px!important;font-weight:600!important;letter-spacing:-.02em!important;line-height:1.45!important;padding:11px 18px!important;white-space:normal;word-break:keep-all
+}
+body main#content section.orv-editorial-hero :is(.program-jumps,.portfolio-index){gap:8px 16px!important;flex-wrap:wrap}
+body main#content.program-detail section.program-hero .program-eyebrow{
+ font-size:14px!important;letter-spacing:-.025em!important;font-weight:600!important;color:#ad623a!important;margin:0 0 12px!important
+}
+body main#content.program-detail section.program-hero .orv-editorial-hero__copy h1.program-tier-name{
+ font-size:clamp(35px,3.3vw,46px)!important;line-height:1.12!important;letter-spacing:-.03em!important;font-weight:680!important
+}
+body main#content.program-detail section.program-hero .orv-editorial-hero__copy .program-tier-focus{
+ font-size:18px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:-.025em!important;margin:10px 0 0!important;color:#293a4b!important;word-break:keep-all
+}
+body main#content.program-detail section.program-hero .orv-hero-lead{margin-top:12px!important}
+body main#content.program-detail section.program-hero .program-included-note{letter-spacing:-.02em!important;font-size:14px!important;margin-top:12px!important}
+body main#content.program-detail section.program-hero .program-fee{margin-top:18px!important}
+body main#content.program-detail section.program-hero .program-fee__amount strong{letter-spacing:-.035em!important;font-variant-numeric:lining-nums proportional-nums}
+body main#content :is(.journal-head,.journal-article,.contact-intro,.legal-header) h1{
+ font-size:clamp(29px,2.4vw,36px)!important;line-height:1.3!important;font-weight:650!important;letter-spacing:-.03em!important;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance
+}
+body main#content .journal-article h1{margin:12px 0 0!important;max-width:100%!important}
+body main#content :is(.journal-head__desc,.journal-article__lede,.contact-intro__description,.legal-header .legal-shell>p){
+ font-size:clamp(15px,1.12vw,16px)!important;line-height:1.75!important;letter-spacing:-.02em!important;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty
+}
+body main#content :is(.journal-head__desc,.journal-article__lede,.contact-intro__description){margin-top:15px!important}
+body main#content .journal-article__category{letter-spacing:-.01em!important;line-height:1.5!important}
+@media(max-width:760px){
+ body main:is(#main,#content) :is(.home-hero__intro,.orv-editorial-hero__copy) .orv-hero-kicker,
+ body main#content.program-detail section.program-hero .program-eyebrow{font-size:13px!important;margin-bottom:9px!important}
+ body main#content section.orv-editorial-hero .orv-editorial-hero__copy h1,
+ body.orv-home main#main .home-hero__intro h1,
+ body main#content :is(.journal-head,.journal-article,.contact-intro,.legal-header) h1{font-size:clamp(25px,6.4vw,29px)!important;line-height:1.3!important}
+ body main#content.program-detail section.program-hero .orv-editorial-hero__copy h1.program-tier-name{font-size:36px!important}
+ body main#content section.orv-editorial-hero .orv-editorial-hero__copy .orv-hero-lead,
+ body.orv-home main#main .home-hero__detail>p,
+ body main#content :is(.journal-head__desc,.journal-article__lede,.contact-intro__description,.legal-header .legal-shell>p){font-size:15px!important;line-height:1.75!important}
+ body main#content section.orv-editorial-hero :is(.company-actions,.business-actions,.program-actions,.v206-hero-actions,.orv-hero-actions),
+ body.orv-home main#main .home-hero__detail .home-actions{margin-top:20px!important;gap:10px 14px!important}
+ body.orv-home main#main .home-hero__intro{gap:14px!important}
+}
