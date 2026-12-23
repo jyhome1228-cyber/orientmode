@@ -1,0 +1,38 @@
+/* Performance: operational history and case studies */
+body main#content.company-performance .company-section:is(.perf-proof,.perf-feature,.perf-marketing,.perf-history){padding-block:clamp(46px,5vw,76px)!important}
+body main#content.company-performance .perf-hero-link{margin-left:12px}
+body main#content.company-performance .perf-proof,body main#content.company-performance .perf-marketing{background:#f4f5f6;border-block:1px solid #dfe3e7}
+body main#content.company-performance .perf-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 30px}
+body main#content.company-performance .perf-section-head h2{font-size:clamp(24px,2.2vw,32px)!important;letter-spacing:-.03em!important;line-height:1.35!important;font-weight:650!important;margin:0!important;word-break:keep-all}
+body main#content.company-performance .perf-section-head>a{white-space:nowrap;flex-shrink:0}
+body main#content.company-performance .perf-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0}
+body main#content.company-performance .perf-metrics>div{min-width:0;border-top:1px solid #aebac4;padding:18px 0 4px}
+body main#content.company-performance .perf-metrics dt,body main#content.company-performance .perf-case-dates dt{font-size:14px!important;line-height:1.55;color:#45515e}
+body main#content.company-performance .perf-metrics dd,body main#content.company-performance .perf-case-dates dd{font-size:clamp(29px,3.15vw,44px)!important;font-weight:660!important;line-height:1.25!important;letter-spacing:-.04em!important;white-space:nowrap;margin:12px 0!important;color:#101f35}
+body main#content.company-performance .perf-metrics dd small,body main#content.company-performance .perf-case-dates dd small{font-size:.48em;font-weight:500;letter-spacing:-.02em;margin-left:3px}
+body main#content.company-performance .perf-metrics p{font-size:13px!important;line-height:1.55!important;margin:0;color:#52606d;word-break:keep-all}
+body main#content.company-performance .perf-case-grid,body main#content.company-performance .perf-marketing-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,4.5vw,65px);align-items:start}
+body main#content.company-performance .perf-marketing-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body main#content.company-performance :is(.perf-case-image,.perf-marketing-image,.perf-history-card figure){aspect-ratio:4/3;overflow:hidden;margin:0!important;border-radius:0!important;background:#e6e8eb;min-width:0}
+body main#content.company-performance :is(.perf-case-image,.perf-marketing-image,.perf-history-card figure)>img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center;border-radius:0!important}
+body main#content.company-performance .perf-eyebrow{font-size:13px!important;line-height:1.5!important;font-weight:600!important;color:#c05516!important;margin:0 0 9px!important;letter-spacing:-.015em!important}
+body main#content.company-performance .perf-case-copy h3{font-size:clamp(22px,2vw,29px)!important;line-height:1.4!important;letter-spacing:-.03em!important;font-weight:650!important;margin:0 0 14px!important}
+body main#content.company-performance :is(.perf-case-copy,.perf-history-copy)>p:not(.perf-eyebrow),body main#content.company-performance .perf-marketing-intro{font-size:16px!important;line-height:1.85!important;color:#45515e;word-break:keep-all;overflow-wrap:break-word;margin:0 0 18px!important}
+body main#content.company-performance .perf-case-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0!important;border-block:1px solid #cbd3db;padding:16px 0;gap:12px}
+body main#content.company-performance .perf-case-dates>div+div{border-left:1px solid #cbd3db;padding-left:20px}
+body main#content.company-performance .perf-case-dates dd{font-size:clamp(28px,2.7vw,37px)!important;margin:7px 0 0!important}
+body main#content.company-performance .perf-activities{margin:0!important;border-top:1px solid #aebac4}
+body main#content.company-performance .perf-activities>div{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.2fr);align-items:start;gap:14px;padding:14px 0;border-bottom:1px solid #d9dee3}
+body main#content.company-performance .perf-activities dt{font-size:15px!important;font-weight:620!important;color:#101f35;line-height:1.6;word-break:keep-all}
+body main#content.company-performance .perf-activities dd{font-size:14px!important;line-height:1.65!important;color:#45515e;margin:0!important;word-break:keep-all;overflow-wrap:break-word}
+body main#content.company-performance .perf-marketing-image{aspect-ratio:16/11}
+body main#content.company-performance .perf-history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
+body main#content.company-performance .perf-history-card{min-width:0;display:flex;flex-direction:column;border:1px solid #d7dde3;background:white}
+body main#content.company-performance .perf-history-card figure{aspect-ratio:16/9}
+body main#content.company-performance .perf-history-copy{display:flex;flex-direction:column;flex:1;padding:clamp(20px,2.2vw,30px)}
+body main#content.company-performance .perf-history-copy h3{font-size:clamp(21px,1.95vw,27px)!important;line-height:1.35!important;letter-spacing:-.03em!important;font-weight:650!important;margin:0 0 12px!important}
+body main#content.company-performance .perf-history-copy>a{align-self:flex-start;margin-top:auto}
+@media(max-width:900px){body main#content.company-performance .perf-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}body main#content.company-performance .perf-case-grid,body main#content.company-performance .perf-marketing-grid{grid-template-columns:minmax(0,1fr);gap:22px}body main#content.company-performance .perf-case-image,body main#content.company-performance .perf-marketing-image{aspect-ratio:16/10}}
+@media(max-width:600px){body main#content.company-performance .perf-section-head{align-items:flex-start;flex-direction:column;margin-bottom:22px;gap:9px}body main#content.company-performance .perf-metrics{gap:18px 14px}body main#content.company-performance .perf-metrics dt{font-size:12px!important}body main#content.company-performance .perf-metrics dd{font-size:29px!important}body main#content.company-performance .perf-metrics p{font-size:11px!important}body main#content.company-performance .perf-history-grid{grid-template-columns:1fr;gap:22px}body main#content.company-performance .perf-activities>div{grid-template-columns:minmax(0,1fr);gap:4px}body main#content.company-performance .perf-hero-link{margin-left:0}body main#content.company-performance .perf-case-copy>p:not(.perf-eyebrow),body main#content.company-performance .perf-history-copy>p:not(.perf-eyebrow),body main#content.company-performance .perf-marketing-intro{font-size:15px!important}}
+
+body main#content.company-performance .perf-metrics dd{margin-bottom:0!important}body main#content.company-performance .perf-metric-note{display:block;font-size:13px!important;line-height:1.55!important;color:#52606d;font-weight:400;letter-spacing:-.01em;white-space:normal;word-break:keep-all;margin-top:10px}@media(max-width:600px){body main#content.company-performance .perf-metric-note{font-size:11px!important}}
