@@ -56,3 +56,7 @@ body main#content .journal-article__category{letter-spacing:-.01em!important;lin
  body.orv-home main#main .home-hero__detail .home-actions{margin-top:20px!important;gap:10px 14px!important}
  body.orv-home main#main .home-hero__intro{gap:14px!important}
 }
+
+/* Article headline overrides older article-specific typography. */
+html body main#content.journal-page .journal-shell.journal-article h1#articleTitle{font-size:clamp(29px,2.4vw,36px)!important;font-weight:650!important;line-height:1.3!important;letter-spacing:-.03em!important;text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:760px){html body main#content.journal-page .journal-shell.journal-article h1#articleTitle{font-size:clamp(25px,6.4vw,29px)!important;line-height:1.3!important}}
