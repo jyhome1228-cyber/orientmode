@@ -190,6 +190,19 @@ body.orv-home #main .home-proof__numbers {grid-template-columns:repeat(4,minmax(
   body.orv-home #main .home-hero__detail > p {word-break:keep-all;overflow-wrap:break-word;line-height:1.75}
   body.orv-home #main .home-hero__detail .orv-sentence-break {display:none}
 }
+
+/* Two-column lodging case studies */
+body.orv-home #main #experience{background:#f5f6f7!important}
+body.orv-home #main #experience .orv-experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.7vw,48px);margin-top:30px;align-items:start}
+body.orv-home #main #experience .orv-experience-card{min-width:0;margin:0;padding:0;background:transparent;border:0}
+body.orv-home #main #experience .orv-experience-card figure{display:block;margin:0;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:0}
+body.orv-home #main #experience .orv-experience-card figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;max-height:none}
+body.orv-home #main #experience .orv-experience-copy{padding:22px 0 0}
+body.orv-home #main #experience .orv-experience-year{display:block;font-size:13px;font-weight:600;letter-spacing:0;color:#a45e38;line-height:1.5}
+body.orv-home #main #experience .orv-experience-copy h3{font-size:clamp(21px,1.8vw,27px);font-weight:550;line-height:1.45;letter-spacing:-.025em;color:#101f35;margin:8px 0 13px;word-break:keep-all}
+body.orv-home #main #experience .orv-experience-copy p{margin:0;font-size:clamp(15px,1.1vw,17px);line-height:1.75;color:#45515e;word-break:keep-all;overflow-wrap:break-word}
+body.orv-home #main #experience .orv-evidence-action{margin-top:30px}
+@media(max-width:760px){body.orv-home #main #experience .orv-experience-grid{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:22px}body.orv-home #main #experience .orv-experience-copy{padding-top:16px}body.orv-home #main #experience .orv-experience-copy h3{font-size:21px;margin:6px 0 9px}body.orv-home #main #experience .orv-evidence-action{margin-top:24px}}
 </style>
 </head>
 <body class="orv-home">
@@ -257,39 +270,26 @@ body.orv-home #main .home-proof__numbers {grid-template-columns:repeat(4,minmax(
         <div><h2 id="experience-title">주요 숙박시설 운영 이력</h2><p id="about">오리엔트그룹은 경포콘도에서 객실 운영을 시작해 평창 오리엔트리조트와 태안 오션더힐을 운영해 왔습니다.</p></div>
         <a class="home-text-link" href="./portfolio/">전체 사업 이력 보기</a>
       </div>
-      <div class="home-history" id="cases" aria-label="오리엔트그룹 숙박사업 연혁">
-        <article class="home-history__entry home-history__entry--origin">
-          <div class="home-history__story">
-            <span class="home-history__year">2006 · 경포</span>
-            <h3>경포콘도 객실 <span class="orv-copy-keep">매입·운영</span></h3>
-            <p>2006년 경포콘도 객실 1실을 매입했습니다.<br>이후 운영 객실을 100실까지 늘렸습니다.</p>
-            
-          </div>
-          <dl class="home-history__origin-record" aria-label="경포콘도 객실 운영 규모"><div><dt>2006년 최초 매입</dt><dd>1<small>실</small></dd></div><div><dt>이후 운영 규모</dt><dd>100<small>실</small></dd></div></dl>
-        </article>
-        <article class="home-history__entry home-history__entry--photo">
-          <div class="home-history__story">
-            <span class="home-history__year">2011 · 평창</span>
+      <div class="orv-experience-grid" id="cases" aria-label="오리엔트그룹 주요 숙박시설">
+        <article class="orv-experience-card">
+          <figure><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261215-073913-142e4b52-7f2e-4b92-86e6-0b729e72e74c-85eeba2f.webp" alt="평창 오리엔트리조트 시설 사진" width="1672" height="941" loading="lazy" decoding="async"></figure>
+          <div class="orv-experience-copy">
+            <span class="orv-experience-year">2011 · 평창</span>
             <h3>평창 오리엔트리조트 인수</h3>
-            <p>2011년 평창 오리엔트리조트를 인수했습니다.<br>객실과 부대시설을 운영하며 회원제 숙박상품 판매를 병행했습니다.</p>
-            <p class="home-history__fact"><strong>167</strong>실 <small>2011년 인수 당시 규모</small></p>
-            
+            <p>2011년 평창 오리엔트리조트를 인수했습니다. 객실과 부대시설을 운영하며 회원제 숙박상품 판매를 병행했습니다.</p>
           </div>
-          <figure class="home-history__image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261215-073913-142e4b52-7f2e-4b92-86e6-0b729e72e74c-85eeba2f.webp" alt="평창 오리엔트리조트 시설 사진" width="1672" height="941" loading="lazy" decoding="async"></figure>
         </article>
-        <article class="home-history__entry home-history__entry--photo home-history__entry--featured">
-          <div class="home-history__story">
-            <span class="home-history__year">2024 · 태안</span>
-            <h3>태안 오션더힐 <span class="orv-copy-keep">인수·운영</span></h3>
-            <p>2024년 태안 캐리비안리조트를 인수했습니다.<br>시설을 정비한 뒤 2025년 오션더힐을 개장했습니다.</p>
-            
-            
+        <article class="orv-experience-card">
+          <figure><img src="./assets/images/operations/taean-dusk.jpg" alt="태안 오션더힐 숙박시설 전경" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+          <div class="orv-experience-copy">
+            <span class="orv-experience-year">2024 · 태안</span>
+            <h3>태안 오션더힐 인수·운영</h3>
+            <p>2024년 태안 캐리비안리조트를 인수했습니다. 시설을 정비한 뒤 2025년 오션더힐을 개장했습니다.</p>
           </div>
-          <figure class="home-history__image"><img src="./assets/images/operations/taean-dusk.jpg" alt="태안 오션더힐 숙박시설 전경" width="1920" height="1080" loading="lazy" decoding="async"></figure>
         </article>
       </div>
       <p class="orv-evidence-action"><a class="home-text-link" href="./performance/">숙박시설 운영 사례 보기</a></p>
-</div>
+    </div>
   </section>
 
 <section class="home-section home-programs" id="solutions" aria-labelledby="programs-title">
