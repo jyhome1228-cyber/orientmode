@@ -121,3 +121,14 @@ body main#content.program-detail .orv-program-fit-section .program-fit .program-
  body main#content.program-detail .orv-program-fit-section .program-fit .program-list li:last-child{padding:17px 18px!important;font-size:14px!important}
  body main#content.program-detail .orv-program-fit-section .program-fit .program-list li strong{font-size:16px!important;margin-bottom:5px!important}
 }
+
+/* Program names are the primary headings; focus areas remain supporting copy. */
+body.orv-home #main #solutions .orv-program-title h3.program-tier-name{font-size:clamp(25px,2.2vw,32px)!important;line-height:1.2!important;letter-spacing:-.025em!important;font-weight:680!important;color:#101f35;margin:0!important}
+body.orv-home #main #solutions .orv-program-focus{font-size:16px;line-height:1.5;font-weight:550;letter-spacing:-.02em;color:#45515e;margin:0 0 8px}
+body main#content .program-choice-card h3.program-tier-name{font-size:clamp(26px,2.2vw,34px)!important;line-height:1.2!important;font-weight:680!important;letter-spacing:-.025em!important;color:#101f35;margin:0!important}
+body main#content .program-choice-card .program-tier-focus{font-size:15px!important;line-height:1.5;color:#45515e;font-weight:550;margin:7px 0 12px!important}
+body main#content.program-detail .program-hero h1.program-tier-name{font-size:clamp(37px,4vw,56px)!important;line-height:1.12!important;font-weight:680!important;letter-spacing:-.025em!important}
+body main#content.program-detail .program-hero .program-tier-focus{font-size:18px!important;line-height:1.5;font-weight:550;color:#45515e;margin:0 0 15px!important}
+body main#content thead .program-tier-label{display:block;font-size:17px;font-weight:680;line-height:1.3;letter-spacing:-.015em;color:#101f35}
+body main#content thead .program-tier-focus{display:block;font-size:12px!important;font-weight:500!important;color:#45515e;line-height:1.5;margin-top:5px}
+@media(max-width:760px){body main#content.program-detail .program-hero h1.program-tier-name{font-size:38px!important}body.orv-home #main #solutions .orv-program-focus{font-size:15px}}

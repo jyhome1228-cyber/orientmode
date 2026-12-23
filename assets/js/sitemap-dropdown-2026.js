@@ -20,9 +20,9 @@ const businessGroups=[
    {name:'브랜드·복합사업 개발',url:'business/brand-complex-development/'}]}
 ];
 const solutions=[
- {name:'BASIC',description:'온라인 환경 진단',url:'solutions/basic/'},
- {name:'GROWTH',description:'판매 구조 개선',url:'solutions/middle/'},
- {name:'PREMIUM',description:'고객 접점 확대',url:'solutions/premium/'}
+ {name:'BASIC',description:'채널·콘텐츠·리뷰',url:'solutions/basic/'},
+ {name:'GROWTH',description:'가격·예약·상품',url:'solutions/middle/'},
+ {name:'PREMIUM',description:'회원·방문·재방문',url:'solutions/premium/'}
 ];
 const items=[
  {name:'ABOUT',url:'about/'},
