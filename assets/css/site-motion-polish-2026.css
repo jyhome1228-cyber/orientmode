@@ -113,3 +113,20 @@ body #resortGallery button:active::before{transform:scale(.82)}
 
 /* The short logo entry dismisses automatically; no visible auxiliary skip label. */
 body .orv-brand-splash__skip{display:none!important}
+
+/* Same-origin page navigation: short native cross-document transition.
+   Unsupported browsers retain normal navigation and the section entrance motion. */
+@view-transition { navigation:auto; }
+::view-transition-old(root){animation:orv-page-out 160ms ease-out both}
+::view-transition-new(root){animation:orv-page-in 250ms cubic-bezier(.22,.72,.24,1) both}
+@keyframes orv-page-out{from{opacity:1}to{opacity:.2}}
+@keyframes orv-page-in{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ @view-transition {navigation:none}
+ ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+@media(hover:hover) and (pointer:fine){
+ main :is(.orv-program-visual,.orv-experience-card figure){overflow:hidden}
+ main :is(.orv-program-image,.orv-experience-card figure img){transition:scale .45s var(--orv-motion-ease)}
+ main :is(.orv-program-visual:hover .orv-program-image,.orv-experience-card:hover figure img){scale:1.025}
+}

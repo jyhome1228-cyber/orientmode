@@ -312,3 +312,29 @@ body.orv-journal main#content.journal-page .journal-related__grid > a img {
     letter-spacing:inherit;
   }
 }
+
+/* Small-screen reading and sizing: allow contracted grid columns and natural Korean wrapping. */
+@media(max-width:900px){
+ body main:is(#main,#content) :is(.orv-program-editorial,.orv-experience-grid,.program-work,.business-service-row,.portfolio-project-body,.contact-fields,.journal-related__grid)>*{min-width:0;max-width:100%;box-sizing:border-box}
+ body main:is(#main,#content) :is(.orv-program-plan,.orv-experience-card,.program-choice-card,.journal-card,.business-service-row) :is(img,figure){max-width:100%}
+ body main:is(#main,#content) :is(.orv-program-footer,.orv-program-title,.orv-program-terms,.home-section-heading--link){min-width:0;max-width:100%}
+}
+@media(max-width:760px){
+ body main:is(#main,#content) :is(h1,h2,h3,h4,p,li,dt,dd,figcaption){min-width:0;max-width:100%;overflow-wrap:anywhere!important;word-break:keep-all}
+ body main:is(#main,#content) :is(h1,h2,h3,h4){text-wrap:balance!important}
+ body main:is(#main,#content) :is(p,li,dd,figcaption){text-wrap:pretty!important}
+ body main:is(#main,#content) :is(.orv-final-line,.orv-hero-lead>span:not(.orv-copy-keep)){display:inline!important;white-space:normal!important}
+ body main:is(#main,#content) br:is(.phone-break,.orv-copy-break,.orv-phrase-break,.orv-clause-break,.orv-final-sentence){display:none!important}
+ body main:is(#main,#content) :is(.home-section-heading--link,.company-heading,.business-heading,.program-section-heading){gap:8px 16px;min-width:0}
+ body main:is(#main,#content) :is(.program-table-scroll,.record-table-wrap){overflow-x:auto!important;max-width:100%!important;min-width:0!important}
+ body main:is(#main,#content) :is(.home-actions,.company-actions,.business-actions,.program-actions,.contact-actions) > :is(a,button){min-height:44px}
+ body.orv-home #main #solutions .orv-program-footer{gap:8px 12px}
+ body.orv-home #main #solutions .orv-program-title{flex-wrap:wrap}
+ body.orv-home #main #solutions .orv-program-editorial{margin-top:20px}
+ body.orv-home #main #experience .orv-experience-grid{margin-top:20px}
+}
+@media(max-width:380px){
+ body :is(main#content,main#main) :is(h1,h2,h3,h4,p,li,dd,dt,th,td,figcaption) :is(span.orv-copy-keep,span.orv-final-keep,span.orv-mobile-compound){white-space:normal!important;overflow-wrap:anywhere!important}
+ body.orv-home #main #solutions .orv-program-plan{--plan-inset:16px}
+ body.orv-home #main #solutions .orv-program-price strong{font-size:24px}
+}

@@ -20,7 +20,7 @@
       const frames=CSS.supports('translate','0 1px')?
         [{opacity:.73,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}]:
         [{opacity:.73},{opacity:1}];
-      const a=el.animate(frames,{duration:570,delay:delay,easing:'cubic-bezier(.22,.72,.24,1)',fill:'none'});
+      const a=el.animate(frames,{duration:360,delay:delay,easing:'cubic-bezier(.22,.72,.24,1)',fill:'none'});
       animations.add(a);
       const clean=()=>animations.delete(a);
       a.onfinish=clean;a.oncancel=clean;
@@ -63,7 +63,7 @@
     if(!('IntersectionObserver' in window))return;
     const selectors=[
       '.home-hero__intro','.home-section-heading','.home-proof__top',
-      '.home-history__story','.home-history__image','.home-program',
+      '.home-history__story','.home-history__image','.home-program','.orv-program-plan','.orv-experience-card',
       '.home-capabilities>a','.home-concept-visuals__item',
       '.company-heading','.orv-about-section-header','.orv-about-service-grid>article',
       '.company-history>li','.business-heading','.business-service-row',
@@ -73,7 +73,7 @@
       '.portfolio-compact','.portfolio-stage-grid>article',
       '.program-section-heading','.program-choice-card','.program-work',
       '.orv-program-fit-section .program-fit',
-      '.orv-axes-heading','.journal-card'
+      '.orv-axes-heading','.journal-card','.journal-article__body>section','.journal-related__grid>a','.contact-diagnosis__grid>article','.contact-experience','.orv-program-footer'
     ].join(',');
     const nodes=Array.from(main.querySelectorAll(selectors));
     const candidates=nodes.filter(el=>!nodes.some(other=>other!==el&&other.contains(el)));
@@ -82,7 +82,7 @@
       for(const entry of entries){
         if(!entry.isIntersecting)continue;
         observer.unobserve(entry.target);
-        reveal(entry.target,12,Math.min(batch++,3)*30);
+        reveal(entry.target,8,Math.min(batch++,3)*25);
       }
     },{threshold:.06,rootMargin:'0px 0px -18px 0px'});
     candidates.forEach(el=>{
