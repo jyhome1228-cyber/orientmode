@@ -41,3 +41,15 @@
  body.orv-quick-rail{--orv-action-reserve:max(0px,calc(116px - max(var(--orv-frame-gutter,40px), (100vw - 1440px) / 2)))}
  body.orv-quick-rail>main,body.orv-quick-rail>footer.site-footer{box-sizing:border-box;padding-inline-end:var(--orv-action-reserve)!important}
 }
+
+@media(min-width:901px){
+ /* Full-bleed section backgrounds remain continuous behind the side rail,
+    while the section's inner content keeps the reserved safe width. */
+ body.orv-quick-rail>main>section{
+   box-sizing:border-box;
+   width:calc(100% + var(--orv-action-reserve))!important;
+   max-width:none!important;
+   margin-inline-end:calc(0px - var(--orv-action-reserve))!important;
+   padding-inline-end:var(--orv-action-reserve)!important;
+ }
+}
