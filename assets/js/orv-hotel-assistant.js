@@ -1,7 +1,8 @@
 (()=>{'use strict';
+const script=document.currentScript;const logoUrl=new URL('../images/orientive-logo-white.svg?v=20261216-brand',script.src).href;
 const root=document.createElement('div');root.id='orvHotelChat';root.innerHTML=`
 <section class="orv-chat-panel" role="dialog" aria-label="ORIENTIVE 호텔 상담 도우미" aria-modal="false">
-<header class="orv-chat-head"><div class="orv-chat-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></div><div class="orv-chat-headcopy"><strong>호텔 운영 상담</strong></div><button class="orv-chat-close" type="button" aria-label="상담창 닫기">×</button></header>
+<header class="orv-chat-head"><div class="orv-chat-mark"><img src="${logoUrl}" alt="ORIENTIVE" width="125" height="26"></div><div class="orv-chat-headcopy"><strong>호텔 운영 상담</strong></div><button class="orv-chat-close" type="button" aria-label="상담창 닫기">×</button></header>
 <div class="orv-chat-messages" aria-live="polite"></div>
 <form class="orv-chat-inputbar"><input type="text" maxlength="500" placeholder="메시지를 입력해 주세요." aria-label="메시지 입력"><button class="orv-chat-send" type="submit" aria-label="메시지 보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></form></section>`;
 const quick=document.getElementById('orvQuickActions');
@@ -32,5 +33,13 @@ function freeText(t){add(t,'user');state.history.push(t);const v=t.toLowerCase()
 function chooseIssuePrompt(){add('현재 가장 큰 고민은 무엇인가요?');options(['검색 노출과 예약 유입','객실 판매와 매출','운영 및 상품 경쟁력','종합적인 개선'],chooseIssue)}
 function chooseFacilityPrompt(){add('현재 어떤 숙박시설을 운영하고 계신가요?');options(['호텔','리조트','펜션·풀빌라','콘도·생활형 숙박시설','신규 오픈 준비 중'],chooseFacility)}
 form.addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(!t)return;input.value='';freeText(t)});
+// Keep the input and close control within the visible viewport when a mobile keyboard opens.
+const viewport=window.visualViewport;
+function fitViewport(){
+ if(!viewport||!matchMedia('(max-width:900px)').matches){root.style.removeProperty('--orv-chat-visible-height');root.style.removeProperty('--orv-chat-keyboard-offset');return}
+ root.style.setProperty('--orv-chat-visible-height',Math.round(viewport.height)+'px');
+ root.style.setProperty('--orv-chat-keyboard-offset',Math.max(0,Math.round(innerHeight-viewport.height-viewport.offsetTop))+'px');
+}
+viewport?.addEventListener('resize',fitViewport);viewport?.addEventListener('scroll',fitViewport);window.addEventListener('resize',fitViewport);fitViewport();
 if(/\/solutions(?:\/|$)/.test(path))open(false);
 })();
