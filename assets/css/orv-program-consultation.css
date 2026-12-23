@@ -1,0 +1,35 @@
+/* Consultation banner — consistent with the restrained program cards. */
+body.orv-programs main#content.program-main>section.program-close{
+ background:#fff!important;color:#101f35!important;
+ padding-block:clamp(24px,3vw,44px) clamp(40px,4.2vw,66px)!important;
+}
+body.orv-programs main#content.program-main>section.program-close>.program-close-inner{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:24px 40px!important;padding:clamp(24px,3vw,42px)!important;
+ border:1px solid #dce1e5!important;border-radius:12px!important;
+ background:#f4f5f6!important;box-sizing:border-box!important;color:#101f35!important;
+}
+body.orv-programs main#content.program-main>section.program-close>.program-close-inner>div{min-width:0;flex:1}
+body.orv-programs main#content.program-main>section.program-close h2{
+ font-size:clamp(22px,1.9vw,29px)!important;font-weight:700!important;
+ line-height:1.35!important;letter-spacing:-.03em!important;color:#101f35!important;margin:0!important;word-break:keep-all
+}
+body.orv-programs main#content.program-main>section.program-close p{
+ font-size:15px!important;line-height:1.75!important;letter-spacing:-.02em!important;
+ font-weight:400!important;color:#45515e!important;margin:10px 0 0!important;word-break:keep-all;overflow-wrap:break-word
+}
+body.orv-programs main#content.program-main>section.program-close .program-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ border:1px solid #101f35!important;border-radius:6px!important;background:#101f35!important;color:#fff!important;
+ min-height:48px!important;padding:12px 22px!important;margin:0!important;font-size:14px!important;font-weight:600!important;
+ line-height:1.5!important;letter-spacing:-.02em!important;text-align:center;white-space:normal;word-break:keep-all;flex-shrink:0
+}
+body.orv-programs main#content.program-main>section.program-close .program-button:hover{background:#29435f!important;border-color:#29435f!important}
+body.orv-programs main#content.program-main>section.program-close :focus-visible{outline-color:#a54c21!important}
+@media(max-width:760px){
+ body.orv-programs main#content.program-main>section.program-close{padding-block:18px 30px!important}
+ body.orv-programs main#content.program-main>section.program-close>.program-close-inner{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important;padding:23px 20px!important}
+ body.orv-programs main#content.program-main>section.program-close h2{font-size:21px!important}
+ body.orv-programs main#content.program-main>section.program-close p{font-size:14px!important;line-height:1.65!important}
+ body.orv-programs main#content.program-main>section.program-close .program-button{width:100%!important;min-width:0!important}
+}
