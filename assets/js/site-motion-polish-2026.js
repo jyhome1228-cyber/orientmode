@@ -3,7 +3,8 @@
   'use strict';
   const doc=document, root=doc.documentElement;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const fine=matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const fine=matchMedia('(min-width:901px) and (any-hover: hover) and (any-pointer: fine)');
+  const compact=matchMedia('(max-width:900px)');
   const main=doc.querySelector('main');
   const splash=doc.getElementById('orvBrandSplash');
   const blocked=()=>root.classList.contains('orv-brand-intro')||doc.body.classList.contains('orv-maintenance-active');
@@ -17,10 +18,12 @@
     if(!el||reduce.matches||!el.animate||el.closest('[hidden],[inert]')||
        el.contains(doc.activeElement)||doc.hidden)return;
     try{
+      const startOpacity=compact.matches?1:.85;
+      const travel=compact.matches?Math.min(distance,4):distance;
       const frames=CSS.supports('translate','0 1px')?
-        [{opacity:.73,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}]:
-        [{opacity:.73},{opacity:1}];
-      const a=el.animate(frames,{duration:360,delay:delay,easing:'cubic-bezier(.22,.72,.24,1)',fill:'none'});
+        [{opacity:startOpacity,translate:'0 '+travel+'px'},{opacity:1,translate:'0 0'}]:
+        [{opacity:startOpacity},{opacity:1}];
+      const a=el.animate(frames,{duration:compact.matches?220:300,delay:compact.matches?0:delay,easing:'cubic-bezier(.22,.72,.24,1)',fill:'none'});
       animations.add(a);
       const clean=()=>animations.delete(a);
       a.onfinish=clean;a.oncancel=clean;
@@ -36,7 +39,7 @@
         const step=entry.target;
         observer.unobserve(step);
         if(reduce.matches)continue;
-        const delay=order++*155;
+        const delay=order++*(compact.matches?45:100);
         const line=doc.createElement('i');
         line.setAttribute('aria-hidden','true');
         line.style.cssText='position:absolute;top:-1px;left:0;width:100%;height:2px;background:#d56828;transform-origin:left;pointer-events:none';
@@ -45,7 +48,7 @@
         const sweep=line.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)',opacity:1,offset:.65},{transform:'scaleX(1)',opacity:0}],{duration:1050,delay,fill:'both',easing:'ease-in-out'});
         sweep.onfinish=sweep.oncancel=()=>line.remove();
         step.querySelectorAll('.orv-process-index,h3,p,.orv-step-output').forEach((node,i)=>{
-          node.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,delay:delay+i*65,easing:'cubic-bezier(.2,.65,.3,1)',fill:'backwards'});
+          node.animate([{opacity:compact.matches?1:.9,transform:compact.matches?'translateY(3px)':'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:compact.matches?220:340,delay:delay+i*(compact.matches?0:35),easing:'cubic-bezier(.2,.65,.3,1)',fill:'backwards'});
         });
       }
     },{threshold:.12});
@@ -84,7 +87,7 @@
         observer.unobserve(entry.target);
         reveal(entry.target,8,Math.min(batch++,3)*25);
       }
-    },{threshold:.06,rootMargin:'0px 0px -18px 0px'});
+    },{threshold:.01,rootMargin:'0px 0px 100px 0px'});
     candidates.forEach(el=>{
       const r=el.getBoundingClientRect();
       if(r.top>=innerHeight&&r.height>0)observer.observe(el);

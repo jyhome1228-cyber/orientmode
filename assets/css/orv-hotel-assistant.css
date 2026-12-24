@@ -6,7 +6,7 @@
 #orvHotelChat .orv-chat-panel{position:fixed;z-index:121;right:clamp(104px,9vw,126px);bottom:max(20px,env(safe-area-inset-bottom,0px) + 14px);width:min(395px,calc(100vw - 130px));height:min(600px,calc(100dvh - 100px));min-height:0;display:none;flex-direction:column;background:#fff;border:1px solid #dce1e6;border-radius:22px;overflow:hidden;box-shadow:0 14px 45px rgba(16,31,53,.19)}
 #orvHotelChat.is-open .orv-chat-panel{display:flex;animation:orvChatIn .22s ease-out}
 body.menu-open #orvHotelChat .orv-chat-panel,.orv-maintenance-active #orvHotelChat .orv-chat-panel{display:none!important}
-@keyframes orvChatIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orvChatIn{from{opacity:.88;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 #orvHotelChat .orv-chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#11243b;color:#fff;flex:none}
 #orvHotelChat .orv-chat-mark{width:110px;display:flex;align-items:center;flex:none}
 #orvHotelChat .orv-chat-mark img{display:block;width:100%;height:auto}
@@ -32,7 +32,7 @@ body.menu-open #orvHotelChat .orv-chat-panel,.orv-maintenance-active #orvHotelCh
 #orvHotelChat .orv-chat-send{width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:#142943;color:#fff;display:grid;place-items:center;cursor:pointer}
 #orvHotelChat .orv-chat-send svg{width:20px;height:20px}
 @media(max-width:900px){
- #orvHotelChat .orv-chat-panel{right:10px;bottom:calc(var(--orv-chat-keyboard-offset,0px) + max(10px,env(safe-area-inset-bottom,0px)));width:calc(100vw - 20px);max-width:420px;height:min(555px,72dvh);min-height:0;max-height:calc(var(--orv-chat-visible-height,100dvh) - 28px);border-radius:20px}
+ #orvHotelChat .orv-chat-panel{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(var(--orv-chat-keyboard-offset,0px) + max(10px,env(safe-area-inset-bottom,0px)));width:auto;max-width:420px;margin-inline-start:auto;height:min(555px,72dvh);min-height:0;max-height:calc(var(--orv-chat-visible-height,100dvh) - 28px);border-radius:20px}
  #orvHotelChat .orv-chat-inputbar input{font-size:16px}
  #orvHotelChat .orv-chat-head{padding:12px 14px;gap:10px}
  #orvHotelChat .orv-chat-mark{width:100px}
