@@ -194,3 +194,17 @@ body.orv-contact main#content.contact-main section:is(#diagnosis-axes,.contact-e
 @media(max-width:760px){
  body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content)>section:is(#contact,#get-started,#why,.orv-unified-close).orv-unified-close h2.orv-section-title{font-size:21px!important}
 }
+
+/* Keep the consultation action rail clear across all desktop section layouts. */
+@media(min-width:901px){
+ body.orv-quick-rail > main:is(#main,#content) > section:is(#process,#business-capabilities,#experience,#diagnosis-axes,#solutions,#selective-diagnosis,#program-options,#comparison,#history,#contact,section){
+  box-sizing:border-box!important;width:calc(100% + var(--orv-action-reserve))!important;max-width:none!important;
+  margin-inline-end:calc(0px - var(--orv-action-reserve))!important;padding-inline-end:var(--orv-action-reserve)!important;
+ }
+}
+body.orv-home main#main #process .orv-service-process__head{display:block!important;margin-bottom:var(--orv-layout-heading-gap,28px)!important}
+body.orv-home main#main #process .orv-service-process__head p{margin-top:10px!important;text-align:left!important}
+/* Reuse the established diagnosis icons in every equivalent card group. */
+body main:is(#main,#content) #diagnosis-axes :is(.orv-axes-grid,.contact-diagnosis__grid) .axis-icon{display:block!important;width:28px!important;height:28px!important;color:var(--orv-ui-navy,#111f33)!important;flex:none;margin:0 0 14px!important;opacity:1!important}
+body main:is(#main,#content) #diagnosis-axes :is(.orv-axes-grid,.contact-diagnosis__grid) .axis-icon .detail{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
+@media(max-width:760px){body main:is(#main,#content) #diagnosis-axes :is(.orv-axes-grid,.contact-diagnosis__grid) .axis-icon{width:24px!important;height:24px!important;margin-bottom:10px!important}}
