@@ -1,0 +1,196 @@
+/* ORIENTIVE shared public design system — explicitly scoped to equivalent components.
+   Article reading measure, comparison tables, forms, timeline and hotel assistant stay intact. */
+body{
+ --orv-heading-size:clamp(24px,2.08vw,30px);
+ --orv-heading-weight:650;
+ --orv-ui-ink:#101f35;--orv-ui-text:#45515e;
+ --orv-ui-edge:#dce1e5;--orv-ui-panel:#f5f6f7;--orv-ui-accent:#a54c21;
+ --orv-ui-card-radius:12px;--orv-ui-button-radius:6px;
+}
+@media(max-width:760px){body{--orv-heading-size:23px}}
+@media(max-width:359px){body{--orv-heading-size:21px}}
+/* Section headings (not article headings or data labels). */
+body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,.orv-contact,body) main:is(#main,#content) section:is(#program-options,#comparison,#process,#op-services,#solutions,#business-capabilities,#diagnosis-axes,#history,section) h2.orv-section-title,
+body.orv-programs main#content #program-options h2#program-choice-title.orv-section-title{
+ font-size:var(--orv-heading-size)!important;font-weight:var(--orv-heading-weight)!important;
+ line-height:1.35!important;letter-spacing:-.03em!important;color:var(--orv-ui-ink)!important;
+ word-break:keep-all;overflow-wrap:break-word;text-wrap:balance!important
+}
+body.orv-contact main#content.contact-main :is(.contact-diagnosis,.contact-guidance,.contact-direct) h2.orv-section-title{font-size:clamp(21px,1.75vw,24px)!important}
+body.orv-contact main#content.contact-main .contact-form h2.orv-section-title{font-size:clamp(23px,1.9vw,27px)!important}
+/* Preserve hierarchy while harmonizing equivalent lead paragraphs and title/action alignment. */
+body main:is(#main,#content) :is(.home-section-heading,.company-heading,.business-heading,.program-section-heading,.orv-axes-heading,.orv-about-section-header,.orv-service-process__head,.orv-diagnosis-flow__head,.perf-section-head,.v206-head)>p,
+body main:is(#main,#content) :is(.home-section-heading,.company-heading,.business-heading,.program-section-heading,.orv-axes-heading,.perf-section-head)>div>p{
+ font-size:15px!important;line-height:1.72!important;letter-spacing:-.02em!important;
+ color:var(--orv-ui-text)!important;font-weight:400!important;margin-top:10px!important;max-width:840px;
+}
+body main:is(#main,#content) :is(.home-section-heading--link,.program-section-heading--link,.perf-section-head,.orv-home-magazine-heading){
+ display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:10px 24px!important;flex-wrap:wrap
+}
+body main:is(#main,#content) :is(.home-section-heading--link,.program-section-heading--link,.perf-section-head,.orv-home-magazine-heading)>a{
+ flex-shrink:0;align-self:center;white-space:normal;word-break:keep-all;font-size:14px!important;
+}
+@media(max-width:760px){
+ body main:is(#main,#content) :is(.home-section-heading,.company-heading,.business-heading,.program-section-heading,.orv-axes-heading,.orv-about-section-header,.orv-service-process__head,.orv-diagnosis-flow__head,.perf-section-head,.v206-head)>p,
+ body main:is(#main,#content) :is(.home-section-heading,.company-heading,.business-heading,.program-section-heading,.orv-axes-heading,.perf-section-head)>div>p{font-size:14px!important;line-height:1.72!important}
+ body main:is(#main,#content) :is(.home-section-heading--link,.program-section-heading--link,.perf-section-head,.orv-home-magazine-heading){column-gap:12px!important}
+ body main:is(#main,#content) :is(.home-section-heading--link,.program-section-heading--link,.perf-section-head,.orv-home-magazine-heading)>a{font-size:13px!important;align-self:flex-start}
+}
+/* Identical primary controls; existing light/secondary variants keep their distinction. */
+body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,.orv-contact,body) main:is(#main,#content) :is(.home-button,.business-button,.company-button,.program-button,.v206-hero-cta,.v206-button,.orv-hero-button,.orv-diagnosis-flow__cta){
+ box-sizing:border-box;min-height:46px!important;border-radius:var(--orv-ui-button-radius)!important;
+ font-size:14px!important;font-weight:600!important;line-height:1.45!important;
+ letter-spacing:-.02em!important;padding:11px 18px!important;white-space:normal!important;word-break:keep-all
+}
+body main:is(#main,#content) :is(.home-button,.business-button,.company-button,.program-button,.v206-hero-cta,.v206-button,.orv-hero-button):focus-visible{outline:2px solid var(--orv-ui-accent)!important;outline-offset:3px}
+body.orv-home main#main #selective-diagnosis .orv-diagnosis-flow__cta{border-radius:6px!important;background:var(--orv-ui-ink)!important;color:#fff!important}
+body.orv-programs main#content.program-detail section.program-hero .program-button{border-radius:6px!important}
+body main#content .orv-editorial-hero figure.orv-editorial-hero__photo{border-radius:8px!important}
+body.orv-home main#main .orv-home-magazine-photo{border-radius:8px!important;overflow:hidden}
+/* Shared closing consultation panel, including the former full-width dark band. */
+body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content):is(.home-main,.company-main,.business-main,.program-main,.orv-v206)>section.orv-unified-close:is(.home-contact,.company-close,.business-close,.program-close,.v206-close){
+ padding-block:clamp(24px,3vw,42px) clamp(38px,4vw,60px)!important;background:#fff!important;color:var(--orv-ui-ink)!important;
+ border:0!important
+}
+body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content):is(.home-main,.company-main,.business-main,.program-main,.orv-v206)>section.orv-unified-close>.orv-close-shell{
+ box-sizing:border-box;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:24px 40px!important;padding:clamp(24px,3vw,40px)!important;
+ background:var(--orv-ui-panel)!important;border:1px solid var(--orv-ui-edge)!important;
+ border-radius:var(--orv-ui-card-radius)!important;color:var(--orv-ui-ink)!important;min-width:0
+}
+body main:is(#main,#content)>section.orv-unified-close>.orv-close-shell>div:first-child{min-width:0;flex:1}
+body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content)>section.orv-unified-close h2.orv-section-title{
+ font-size:clamp(22px,1.9vw,28px)!important;font-weight:650!important;line-height:1.35!important;margin:0!important;color:var(--orv-ui-ink)!important
+}
+body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content)>section.orv-unified-close p{
+ font-size:15px!important;line-height:1.7!important;letter-spacing:-.02em!important;color:var(--orv-ui-text)!important;margin:10px 0 0!important;max-width:860px
+}
+body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content)>section.orv-unified-close :is(.home-button,.company-button,.business-button,.program-button,.v206-button){
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;
+ min-height:48px!important;min-width:156px;box-sizing:border-box;padding:12px 22px!important;margin:0!important;
+ border:1px solid var(--orv-ui-ink)!important;border-radius:6px!important;background:var(--orv-ui-ink)!important;color:white!important;
+ font-size:14px!important;line-height:1.45!important;letter-spacing:-.02em!important;font-weight:600!important;text-align:center;text-decoration:none!important
+}
+body main:is(#main,#content)>section.orv-unified-close :is(.home-button,.company-button,.business-button,.program-button,.v206-button):hover{background:#29435f!important;border-color:#29435f!important}
+body main:is(#main,#content)>section.orv-unified-close :is(.home-actions,.company-actions,.business-actions,.program-actions){margin:0!important;flex-shrink:0}
+@media(max-width:760px){
+ body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content):is(.home-main,.company-main,.business-main,.program-main,.orv-v206)>section.orv-unified-close{padding-block:18px 32px!important}
+ body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content):is(.home-main,.company-main,.business-main,.program-main,.orv-v206)>section.orv-unified-close>.orv-close-shell{flex-direction:column!important;align-items:stretch!important;gap:18px!important;padding:23px 20px!important}
+ body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content)>section.orv-unified-close h2.orv-section-title{font-size:21px!important}
+ body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content)>section.orv-unified-close p{font-size:14px!important}
+ body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content)>section.orv-unified-close :is(.home-button,.company-button,.business-button,.program-button,.v206-button){min-width:0!important;width:100%!important}
+}
+/* The same three monthly plans are presented the same way on HOME and SOLUTIONS. */
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-editorial{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:clamp(14px,1.6vw,24px)!important;align-items:stretch!important;margin-top:26px!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-plan{
+ --plan-inset:clamp(16px,1.7vw,25px);min-width:0;display:flex!important;flex-direction:column!important;
+ border:1px solid var(--orv-ui-edge)!important;border-radius:12px!important;background:#fff!important;overflow:hidden!important;box-shadow:none!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-visual{
+ aspect-ratio:16/9!important;border:0!important;border-radius:0!important;width:100%!important;overflow:hidden!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-image{
+ display:block;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-plan>:not(.orv-program-visual){margin-inline:var(--plan-inset)!important}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-title{
+ margin-top:20px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px 12px!important;flex-wrap:wrap
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-title h3.program-tier-name{
+ font-size:clamp(25px,2.2vw,32px)!important;font-weight:680!important;line-height:1.2!important;letter-spacing:-.03em!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-title>a{
+ font-size:13px!important;font-weight:550!important;line-height:1.5!important;text-underline-offset:5px
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-focus{
+ font-size:15px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:-.02em!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-summary{
+ font-size:15px!important;line-height:1.65!important;min-height:3.3em;margin-block:10px 16px!important;color:var(--orv-ui-text)!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-items{
+ font-size:14px!important;line-height:1.7!important;gap:8px!important;padding-top:16px!important;margin-bottom:20px!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-footer{
+ margin-top:auto!important;padding-block:15px 20px!important;gap:8px 12px!important;align-items:center!important;flex-wrap:wrap
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-footer p{font-size:13px!important;line-height:1.5!important}
+body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-price strong{
+ font-size:clamp(22px,1.75vw,26px)!important;font-weight:650!important;font-variant-numeric:lining-nums proportional-nums!important;
+ font-feature-settings:"pnum" 1,"tnum" 0!important;letter-spacing:-.045em!important
+}
+@media(max-width:900px){
+ body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-editorial{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin-top:20px!important}
+ body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-plan{--plan-inset:20px}
+ body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-summary{min-height:0!important}
+ body:is(.orv-home,.orv-programs) main:is(#main,#content)>section:is(#solutions,#program-options) .orv-program-title{margin-top:16px!important}
+}
+/* Process cards on home and program overview: one layout and one result field. */
+body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process){
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(12px,1.5vw,22px)!important;align-items:stretch!important;
+ padding:0!important;margin:0!important;list-style:none!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process)>li{
+ display:flex!important;flex-direction:column!important;grid-template-columns:none!important;grid-template-rows:none!important;grid-row:auto!important;
+ align-items:stretch!important;gap:0!important;min-width:0;min-height:0!important;
+ padding:clamp(18px,1.8vw,27px)!important;background:#fff!important;border:1px solid var(--orv-ui-edge)!important;border-radius:12px!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process)>li>.orv-process-index{
+ display:block!important;background:none!important;border:0!important;border-radius:0!important;
+ width:auto!important;height:auto!important;margin:0 0 12px!important;padding:0!important;color:var(--orv-ui-accent)!important;
+ font-weight:650!important;font-size:13px!important;letter-spacing:0!important;line-height:1.5!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process)>li>h3{
+ font-size:19px!important;line-height:1.4!important;font-weight:650!important;letter-spacing:-.03em!important;
+ margin:0 0 11px!important;color:var(--orv-ui-ink)!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process)>li>p{
+ flex:1!important;margin:0 0 22px!important;padding:0!important;font-size:14px!important;line-height:1.7!important;
+ letter-spacing:-.02em!important;word-break:keep-all;color:var(--orv-ui-text)!important;max-width:none!important
+}
+body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process)>li>p br.orv-copy-break{display:none!important}
+body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process)>li>.orv-step-output{
+ display:flex!important;align-items:center!important;min-height:58px!important;margin-top:auto!important;padding:11px 12px!important;
+ box-sizing:border-box;background:var(--orv-ui-panel)!important;border:0!important;border-radius:6px!important;
+ font-size:13px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:-.02em!important;color:var(--orv-ui-ink)!important
+}
+@media(max-width:1060px){body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){
+ body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process){grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process)>li{padding:20px!important}
+ body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process)>li>p{margin-bottom:16px!important}
+ body:is(.orv-home,.orv-programs) main:is(#main,#content) #process :is(.orv-service-process__steps,.program-process)>li>.orv-step-output{min-height:42px!important}
+}
+/* Keep the same diagnosis quartet on the contact form; keep forms fully usable. */
+body.orv-contact main#content #diagnosis-axes .contact-diagnosis__grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+body.orv-contact main#content #diagnosis-axes .contact-diagnosis__grid>li{padding:16px!important;border-radius:12px!important}
+body.orv-contact main#content #diagnosis-axes .contact-diagnosis__grid h3{font-size:17px!important;font-weight:650!important;letter-spacing:-.03em!important}
+body.orv-contact main#content #diagnosis-axes .contact-diagnosis__grid p{font-size:14px!important;line-height:1.7!important}
+@media(max-width:349px){body.orv-contact main#content #diagnosis-axes .contact-diagnosis__grid{grid-template-columns:minmax(0,1fr)!important}}
+/* Editorial archive: consistent readable metadata and captions, no change to article reading width. */
+body.orv-journal main#content.journal-page .journal-card .journal-card__meta{
+ font-size:12px!important;line-height:1.5!important;letter-spacing:0!important;color:var(--orv-ui-accent)!important
+}
+body.orv-journal main#content.journal-page .journal-card h2.journal-card__title{
+ font-size:clamp(18px,1.4vw,21px)!important;line-height:1.4!important;font-weight:650!important;letter-spacing:-.03em!important
+}
+body.orv-journal main#content.journal-page .journal-card p.journal-card__desc{
+ font-size:14px!important;line-height:1.7!important;letter-spacing:-.02em!important;color:var(--orv-ui-text)!important
+}
+body.orv-journal main#content.journal-page .journal-card__media,
+body.orv-journal main#content.journal-page .journal-related__grid>a img{border-radius:8px!important}
+body.orv-journal main#content.journal-page .journal-related__grid>a{font-size:14px!important;line-height:1.6!important;letter-spacing:-.02em!important}
+@media(max-width:760px){body.orv-journal main#content.journal-page .journal-card h2.journal-card__title{font-size:18px!important}}
+
+/* Specific contextual headings: secondary panels should not compete with the section title. */
+body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content)>section:is(#contact,#get-started,#why,.orv-unified-close).orv-unified-close h2.orv-section-title{
+ font-size:clamp(22px,1.9vw,28px)!important;margin:0!important;font-weight:650!important
+}
+body.orv-contact main#content.contact-main section:is(#diagnosis-axes,.contact-guidance,.contact-direct) h2.orv-section-title{font-size:clamp(21px,1.75vw,24px)!important}
+body.orv-contact main#content.contact-main section:is(#diagnosis-axes,.contact-experience) .contact-form h2.orv-section-title{font-size:clamp(23px,1.9vw,27px)!important}
+@media(max-width:760px){
+ body:is(.orv-home,.orv-company-page,.orv-business-detail,.orv-programs,body) main:is(#main,#content)>section:is(#contact,#get-started,#why,.orv-unified-close).orv-unified-close h2.orv-section-title{font-size:21px!important}
+}
