@@ -70,7 +70,17 @@
   inquiry.value='주요 운영 과제: '+concerns[concern]+'\n';
   inquiry.placeholder='시설 운영 현황과 주요 개선 과제를 기재해 주세요.';
  }
- const assistantSummary=(params.get('assistant_summary')||'').trim();
+ let assistantSummary='';
+ if(params.get('source')==='hotel-assistant'){
+  try{
+   const stored=sessionStorage.getItem('orv-assistant-summary-v1');
+   sessionStorage.removeItem('orv-assistant-summary-v1');
+   if(stored){const draft=JSON.parse(stored);if(draft.program===requested&&Date.now()-draft.at<600000&&typeof draft.summary==='string')assistantSummary=draft.summary.trim();}
+  }catch(_){}
+ }
+ // Legacy links: accept the prior summary, then remove it from the address bar.
+ if(!assistantSummary)assistantSummary=(params.get('assistant_summary')||'').trim();
+ if(params.has('assistant_summary')){try{const url=new URL(location.href);url.searchParams.delete('assistant_summary');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}catch(_){}}
  if(inquiry&&assistantSummary){
   const cleanSummary=assistantSummary.slice(0,1200).replace(/[<>]/g,'');
   inquiry.value=(inquiry.value?inquiry.value+'\n\n':'')+'[호텔 운영 상담 도우미 사전 상담 내용]\n'+cleanSummary;
