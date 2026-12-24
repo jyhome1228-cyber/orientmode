@@ -29,7 +29,7 @@
 
 @media(max-width:900px){
  body #orvQuickActions{position:static;z-index:auto;width:auto;max-width:1440px;box-sizing:border-box;
-   margin:0 auto;padding:0 var(--orv-frame-gutter,20px) 24px;display:flex;flex-direction:row;justify-content:flex-end;
+   margin:0 auto;padding:20px var(--orv-frame-gutter,20px) 24px;display:flex;flex-direction:row;justify-content:center;
    gap:10px;background:transparent;visibility:visible;pointer-events:auto}
  body #orvQuickActions .orv-quick-action{width:62px;height:62px;min-width:62px;min-height:62px;box-shadow:none;font-size:11px!important}
 }
