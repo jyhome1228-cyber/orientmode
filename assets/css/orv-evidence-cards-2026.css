@@ -24,11 +24,13 @@ body main#content.orv-v206 .v206-case .v206-history{
 }
 body main#content.company-performance .perf-case-copy>a{align-self:flex-start}
 body main#content.company-performance .perf-case-copy .perf-case-dates{
- background:#f4f5f6;border:0!important;border-radius:8px;
- padding:16px!important;gap:0!important;margin:2px 0 20px!important
+ background:transparent!important;border:0!important;border-radius:0!important;
+ padding:0!important;gap:10px!important;margin:2px 0 20px!important
 }
-body main#content.company-performance .perf-case-dates>div{min-width:0;padding-inline:8px}
-body main#content.company-performance .perf-case-dates>div+div{padding-left:18px}
+body main#content.company-performance .perf-case-copy .perf-case-dates>div{
+ min-width:0;padding:15px 16px!important;border:1px solid #e0e4e9!important;
+ border-radius:9px!important;background:#f5f6f7!important
+}
 body main#content.company-performance .perf-marketing-copy .perf-activities{
  background:#f4f5f6!important;border:0!important;border-radius:8px!important;
  padding:2px 16px!important;margin:0!important
@@ -97,9 +99,8 @@ body.orv-company-page main.company-about #expertise .orv-partner-panel--orientiv
  body main#content.company-performance :is(.perf-case-copy,.perf-marketing-copy,.perf-history-copy),
  body main#content.orv-v206 .v206-case .v206-history,
  body.orv-home main#main #experience .orv-experience-copy{padding:20px!important}
- body main#content.company-performance .perf-case-copy .perf-case-dates{padding:13px!important}
- body main#content.company-performance .perf-case-dates>div{padding-inline:0}
- body main#content.company-performance .perf-case-dates>div+div{padding-left:12px}
+ body main#content.company-performance .perf-case-copy .perf-case-dates{padding:0!important;gap:8px!important}
+ body main#content.company-performance .perf-case-copy .perf-case-dates>div{padding:13px 12px!important}
  body main#content.company-performance .perf-marketing-copy .perf-activities{padding:2px 12px!important}
  body main#content.company-performance .perf-marketing-copy .perf-activities>div{
   grid-template-columns:minmax(0,1fr)!important;gap:4px!important;padding:11px 0!important
