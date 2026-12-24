@@ -10,8 +10,8 @@ function send(res,status,body){res.status(status);Object.entries({...cors,'Cache
 const limits={type:80,name:80,phone:25,email:160,property:120,category:60,region:100,rooms:200,photos:500,program:40,business_name:120,business_registration:12,service:80,message:3000};
 function cleaned(input){
  const result={};
- for(const [key,max] of Object.entries(limits)){if(typeof input[key]!=='string'||input[key].length>max)return null;result[key]=input[key].trim()}
- if(!result.name||!result.phone||!result.email||!result.property||!result.message||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result.email))return null;
+ for(const [key,max] of Object.entries(limits)){const value=input[key]??'';if(typeof value!=='string'||value.length>max)return null;result[key]=value.trim()}
+ if(input.consent!==true||!result.name||!result.phone||!result.email||!result.property||!result.message||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result.email)||!/^[+\d\s().-]+$/.test(result.phone)||result.phone.replace(/\D/g,'').length<8)return null;
  if(!['숙소 성장 진단 상담','일반 상담','서비스 견적 요청'].includes(result.type))return null;
  if(result.photos){try{const u=new URL(result.photos);if(!['http:','https:'].includes(u.protocol))return null}catch{return null}}
  if(result.business_registration&&!/^[0-9]{3}-?[0-9]{2}-?[0-9]{5}$/.test(result.business_registration))return null;

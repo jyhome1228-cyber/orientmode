@@ -208,3 +208,8 @@ body.orv-home main#main #process .orv-service-process__head p{margin-top:10px!im
 body main:is(#main,#content) #diagnosis-axes :is(.orv-axes-grid,.contact-diagnosis__grid) .axis-icon{display:block!important;width:28px!important;height:28px!important;color:var(--orv-ui-navy,#111f33)!important;flex:none;margin:0 0 14px!important;opacity:1!important}
 body main:is(#main,#content) #diagnosis-axes :is(.orv-axes-grid,.contact-diagnosis__grid) .axis-icon .detail{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
 @media(max-width:760px){body main:is(#main,#content) #diagnosis-axes :is(.orv-axes-grid,.contact-diagnosis__grid) .axis-icon{width:24px!important;height:24px!important;margin-bottom:10px!important}}
+
+/* Keep the draft handoff available after composing or copying an inquiry. */
+.contact-preview .contact-email-draft:not([hidden]){display:inline-flex;align-items:center;justify-content:center;margin-top:12px;min-height:44px;padding:10px 16px;border:1px solid #101f35;border-radius:6px;color:#101f35;font-weight:600;text-decoration:none!important}
+.contact-preview .contact-email-draft[hidden]{display:none!important}
+.site-mobile-menu .orv-mobile-overview{font-weight:650!important;color:#b5612d!important}

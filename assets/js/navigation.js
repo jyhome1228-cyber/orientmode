@@ -23,7 +23,7 @@
     target?.focus({preventScroll:true});
   };
   const closeMenu=(restoreFocus=false)=>{
-    if(!panel||!toggle)return;
+    if(!panel||!toggle||!panel.classList.contains('open'))return;
     // Move focus before hiding the panel, including when a tablet becomes desktop.
     const focusInPanel=panel.contains(document.activeElement);
     restoreBackground();
@@ -64,6 +64,7 @@
     }
   });
   desktop.addEventListener('change',()=>closeMenu());
+  window.addEventListener('pageshow',e=>{if(e.persisted)closeMenu()});
   backToTop?.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 })();
 
@@ -130,7 +131,7 @@
  const current=document.currentScript;
  if(!current?.src||/^\/(admin|api)(\/|$)/.test(location.pathname))return;
  // The same-origin responsive QA workbench must not generate visitor statistics.
- try{if(window.parent!==window&&new URLSearchParams(location.search).get('orv-responsive-qa')==='1'&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname==='/qa-responsive-20261224-check.html')return;}catch(_){} 
+ try{if(window.parent!==window&&new URLSearchParams(location.search).get('orv-responsive-qa')==='1'&&new URL(document.referrer).origin===location.origin&&['/qa-responsive-20261224-check.html','/qa-functional-20261224-check.html'].includes(new URL(document.referrer).pathname))return;}catch(_){} 
  const tracker=document.createElement("script");
  tracker.src=new URL("./site-visitor-tracker.js?v=20261216-firebase1",current.src).href;
  document.head.appendChild(tracker);

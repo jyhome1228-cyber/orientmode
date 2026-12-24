@@ -17,6 +17,8 @@
  const stepDelivery=document.getElementById('inqStepDelivery');
  const typeField=document.getElementById('inqType');
  const initialType=typeField.value;
+ submitButton.disabled=false;copyButton.disabled=false;
+ const emailLink=document.getElementById('inqEmailDraft');
  const updateDeliveryStep=text=>{if(stepDelivery)stepDelivery.textContent=text};
  if(apiMode){
   submitButton.textContent='상담 신청서 접수하기';
@@ -73,16 +75,22 @@
  let assistantSummary='';
  if(params.get('source')==='hotel-assistant'){
   try{
-   const stored=sessionStorage.getItem('orv-assistant-summary-v1');
-   sessionStorage.removeItem('orv-assistant-summary-v1');
-   if(stored){const draft=JSON.parse(stored);if(draft.program===requested&&Date.now()-draft.at<600000&&typeof draft.summary==='string')assistantSummary=draft.summary.trim();}
+   const id=params.get('draft')||'';
+   const key=/^[a-z0-9-]{8,80}$/i.test(id)?'orv-assistant-draft-v2:'+id:'orv-assistant-summary-v1';
+   const stored=sessionStorage.getItem(key);
+   if(stored){
+    const draft=JSON.parse(stored);
+    if(draft.program===requested&&Date.now()-draft.at>=0&&Date.now()-draft.at<600000&&typeof draft.summary==='string')assistantSummary=draft.summary.trim();
+    else sessionStorage.removeItem(key);
+    if(key==='orv-assistant-summary-v1')sessionStorage.removeItem(key);
+   }
   }catch(_){}
  }
- // Legacy links: accept the prior summary, then remove it from the address bar.
+ // Read legacy links once, without leaving customer chat text in the address bar.
  if(!assistantSummary)assistantSummary=(params.get('assistant_summary')||'').trim();
  if(params.has('assistant_summary')){try{const url=new URL(location.href);url.searchParams.delete('assistant_summary');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}catch(_){}}
- if(inquiry&&assistantSummary){
-  const cleanSummary=assistantSummary.slice(0,1200).replace(/[<>]/g,'');
+ if(inquiry&&assistantSummary&&!inquiry.value.includes('[호텔 운영 상담 도우미 사전 상담 내용]')){
+  const cleanSummary=assistantSummary.slice(0,1200);
   inquiry.value=(inquiry.value?inquiry.value+'\n\n':'')+'[호텔 운영 상담 도우미 사전 상담 내용]\n'+cleanSummary;
   inquiry.placeholder='상담 도우미에서 나눈 내용이 입력되어 있습니다. 추가 설명을 적어주세요.';
  }
@@ -106,6 +114,8 @@
    const f=document.getElementById(id);
    f.setCustomValidity(f.value.trim()?'':'필수 항목을 입력해 주세요.');
   });
+  const email=document.getElementById('inqEmail');
+  if(email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))email.setCustomValidity('이메일 주소를 확인해 주세요.');
   const phone=document.getElementById('inqPhone');
   if(phone.value.trim()&&(!/^[+\d\s().-]+$/.test(phone.value.trim())||phone.value.replace(/\D/g,'').length<8))phone.setCustomValidity('연락 가능한 전화번호를 입력해 주세요.');
   const invalid=[...form.querySelectorAll('input,select,textarea')].filter(f=>!f.checkValidity());
@@ -114,26 +124,34 @@
    invalid.forEach(f=>f.setAttribute('aria-invalid','true'));
    const first=invalid[0];
    const text=first.id==='inqConfirm'?'개인정보처리방침 및 상담 접수 안내를 확인해 주세요.':'필수 항목 또는 입력 형식을 확인해 주세요: '+(form.querySelector('label[for="'+first.id+'"]')?.textContent.trim()||'입력 항목');
-   message(text);first.focus();first.reportValidity();return false;
+   message(text);
+   const custom=first.hidden&&document.getElementById(first.id+'Trigger');
+   if(custom){custom.setAttribute('aria-invalid','true');custom.focus()}else{first.focus();first.reportValidity()}
+   return false;
   }
   return true;
  }
  function showDraft(text){preview.hidden=false;previewText.value=text;}
- form.addEventListener('reset',()=>setTimeout(updateIntro,0));
+ function draftURL(subject,body){return 'mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
+ function updateEmailLink(draft){if(!emailLink)return;const url=draftURL(draft.subject,draft.body);emailLink.href=url.length<=1800?url:'mailto:'+recipient+'?subject='+encodeURIComponent(draft.subject);emailLink.hidden=false;}
+ form.addEventListener('reset',()=>setTimeout(()=>{updateIntro();form.querySelectorAll('[aria-invalid]').forEach(f=>f.removeAttribute('aria-invalid'));fields.forEach(id=>document.getElementById(id).setCustomValidity(''));if(emailLink)emailLink.hidden=true;},0));
  form.orientiveValidate=validate;
  function refresh(){
   form.querySelectorAll('[aria-invalid]').forEach(f=>{if(f.checkValidity())f.removeAttribute('aria-invalid')});
-  if(!preview.hidden)previewText.value=compose().text;
+  if(!preview.hidden){const draft=compose();previewText.value=draft.text;updateEmailLink(draft)}
  }
  form.addEventListener('input',e=>{if(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)e.target.setCustomValidity('');refresh()});
  form.addEventListener('change',refresh);
  form.addEventListener('submit',async e=>{
-  e.preventDefault();if(!validate())return;
+  e.preventDefault();if(submitButton.disabled||!validate())return;
   if(!apiMode){
-   const {subject,body,text}=compose();
-   showDraft(text);
+   const draft=compose();const url=draftURL(draft.subject,draft.body);
+   showDraft(draft.text);updateEmailLink(draft);
+   // Mail handlers commonly truncate long mailto URLs. Keep the complete draft
+   // visible instead, so the user can copy every field without data loss.
+   if(url.length>1800){message('문의 내용이 길어 이메일 초안을 직접 붙여넣어야 합니다. 아래 내용을 복사한 뒤 이메일 앱을 열어 발송해 주세요. 아직 문의가 전달되지 않았습니다.');preview.scrollIntoView({block:'nearest',behavior:'auto'});return}
    message('이메일 초안이 준비되었습니다. 아직 문의가 전달되지 않았습니다. 이메일 앱에서 직접 발송해 주세요. 앱이 열리지 않으면 아래 내용을 복사해 '+recipient+'으로 보내주세요.');
-   const a=document.createElement('a');a.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);a.click();
+   const a=document.createElement('a');a.href=url;document.body.appendChild(a);a.click();a.remove();
    return;
   }
   const token=captchaId!==null&&window.turnstile?.getResponse?.(captchaId);
@@ -143,7 +161,7 @@
    property:get('inqProperty'),region:get('inqRegion'),
    rooms:get('inqRooms'),program:get('inqProgram'),
    service:get('inqService'),
-   message:get('inqMessage'),website:'',turnstileToken:token
+   message:get('inqMessage'),consent:document.getElementById('inqConfirm').checked,website:'',turnstileToken:token
   };
   submitButton.disabled=true;message('접수 서버에 전송 중입니다.');
   try{
@@ -158,6 +176,7 @@
     form.reset();preview.hidden=true;
    }else throw Error('submission_failed');
   }catch{
+   const draft=compose();showDraft(draft.text);updateEmailLink(draft);
    message('자동 접수가 완료되지 않았습니다. 문의 내용을 복사하여 '+recipient+'으로 발송해 주시기 바랍니다.');
   }finally{
    submitButton.disabled=false;
@@ -166,7 +185,7 @@
  });
  copyButton.addEventListener('click',async()=>{
   if(!validate())return;
-  const {text}=compose();
+  const draft=compose(),{text}=draft;showDraft(text);updateEmailLink(draft);
   try{
    if(!navigator.clipboard?.writeText)throw Error('Clipboard unsupported');
    await navigator.clipboard.writeText(text);showDraft(text);

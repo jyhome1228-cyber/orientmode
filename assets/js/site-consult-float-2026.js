@@ -8,6 +8,11 @@
  const root=url.pathname.includes('/assets/js/')?url.pathname.split('/assets/js/')[0]+'/':'/';
  const diagnosis=new URL('contact/?type=diagnosis',url.origin+root);
  const inquiry=new URL('contact/?type=general',url.origin+root);
+ const parts=path.startsWith(root)?path.slice(root.length).split('/').filter(Boolean):[];
+ for(const target of [diagnosis,inquiry]){
+  if(parts[0]==='business'&&parts[1])target.searchParams.set('service',parts[1]);
+  if(parts[0]==='solutions'&&['basic','middle','premium'].includes(parts[1]))target.searchParams.set('program',parts[1]);
+ }
  const nav=document.createElement('nav');
  nav.id='orvQuickActions';
  nav.setAttribute('aria-label','빠른 상담 메뉴');

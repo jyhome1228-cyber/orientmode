@@ -23,11 +23,11 @@
 <link rel="stylesheet" href="../assets/css/orv-hotel-assistant.css?v=20261224-mobileqa1">
 <link rel="stylesheet" href="../assets/css/orv-hero-rhythm.css?v=20261223-hero-rhythm1">
 <link rel="stylesheet" href="../assets/css/orv-shared-service-cards-2026.css?v=20261224-sharedcards1">
-<link rel="stylesheet" href="../assets/css/orv-design-system-final-2026.css?v=20261224-unified2">
+<link rel="stylesheet" href="../assets/css/orv-design-system-final-2026.css?v=20261224-functionqa1">
 </head><body class="orv-contact">
 <div class="orv-brand-splash" id="orvBrandSplash" style="display:none"><img src="../assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="125" height="26" fetchpriority="high" decoding="async"></div><a class="skip" href="#content">본문 바로가기</a>
-<header class="header site-header" id="header"><a href="../" class="site-logo" aria-label="ORIENTIVE 홈"><img src="../assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="428" height="73" decoding="async"></a><nav class="site-nav" aria-label="주요 메뉴"><a href="../about/">ABOUT</a><a href="../business/">BUSINESS</a><a href="../performance/">PERFORMANCE</a><a href="../portfolio/">PORTFOLIO</a><a href="../solutions/">SOLUTIONS</a><a href="../insights/">MAGAZINE</a><a href="../contact/" class="site-cta" aria-current="page">무료 진단 신청</a></nav><button class="hamb site-menu-toggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="메뉴 열기"><span class="menu-icon" aria-hidden="true"></span></button></header>
-<nav class="overlaymenu site-mobile-menu" id="mobileNav" aria-label="모바일 메뉴" aria-hidden="true"><a href="../about/">ABOUT</a><a href="../business/">BUSINESS</a><a href="../performance/">PERFORMANCE</a><a href="../portfolio/">PORTFOLIO</a><a href="../solutions/">SOLUTIONS</a><a href="../insights/">MAGAZINE</a><a href="../contact/" class="menu-contact" aria-current="page">CONTACT</a></nav>
+<header class="header site-header" id="header"><a href="../" class="site-logo" aria-label="ORIENTIVE 홈"><img src="../assets/images/orientive-logo-white.svg?v=20261216-brand" alt="ORIENTIVE" width="428" height="73" decoding="async"></a><nav class="site-nav" aria-label="주요 메뉴"><a href="../about/">ABOUT</a><a href="../business/">BUSINESS</a><a href="../performance/">PERFORMANCE</a><a href="../portfolio/">PORTFOLIO</a><a href="../solutions/">SOLUTIONS</a><a href="../insights/">MAGAZINE</a><a href="../contact/?type=diagnosis" class="site-cta" aria-current="page">무료 진단 신청</a></nav><button class="hamb site-menu-toggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="메뉴 열기"><span class="menu-icon" aria-hidden="true"></span></button></header>
+<nav class="overlaymenu site-mobile-menu" id="mobileNav" aria-label="모바일 메뉴" aria-hidden="true"><a href="../about/">ABOUT</a><a href="../business/">BUSINESS</a><a href="../performance/">PERFORMANCE</a><a href="../portfolio/">PORTFOLIO</a><a href="../solutions/">SOLUTIONS</a><a href="../insights/">MAGAZINE</a><a href="../contact/?type=general" class="menu-contact" aria-current="page">CONTACT</a></nav>
 
 <main class="contact-main" id="content" tabindex="-1">
 <section class="contact-experience" aria-labelledby="contact-page-title"><div class="contact-shell">
@@ -59,9 +59,10 @@
 이메일 앱에서 <strong>직접 발송</strong>해 주세요. 신청서 작성만으로는 문의가 전달되지 않습니다.</p>
 <p class="orv-privacy-notice">입력 정보의 처리 목적 및 보유 기준은 <a href="../privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
 <label class="contact-confirm" for="inqConfirm"><input id="inqConfirm" name="confirm" type="checkbox" required><span>이메일 발송 안내 및 개인정보처리방침을 확인했습니다. <span class="required">*</span></span></label><div id="inqTurnstile" hidden style="margin-top:14px"></div></div>
-<div class="contact-actions"><button type="submit">이메일 문의 작성</button><button type="button" id="inqCopy">문의 내용 복사</button></div>
+<div class="contact-actions"><button type="submit" disabled>이메일 문의 작성</button><button type="button" id="inqCopy" disabled>문의 내용 복사</button></div>
 <p class="contact-status" id="inqStatus" role="status" aria-live="polite">이메일 앱 이용이 어려운 경우 문의 내용을 복사하여 <a href="mailto:orientgroup@naver.com">orientgroup@naver.com</a>으로 직접 보내주세요.</p>
-<div class="contact-preview" id="inqPreview" hidden><label for="inqPreviewText">작성한 문의 내용</label><textarea id="inqPreviewText" readonly rows="12" spellcheck="false" aria-describedby="inqStatus"></textarea></div>
+<div class="contact-preview" id="inqPreview" hidden><label for="inqPreviewText">작성한 문의 내용</label><textarea id="inqPreviewText" readonly rows="12" spellcheck="false" aria-describedby="inqStatus"></textarea><a id="inqEmailDraft" class="contact-email-draft" hidden href="mailto:orientgroup@naver.com">이메일 앱 열기</a></div>
+<noscript><p>상담 신청서 작성 기능을 사용하려면 JavaScript를 활성화하거나 <a href="mailto:orientgroup@naver.com">이메일로 직접 문의</a>해 주세요.</p></noscript>
 </form>
 <div class="contact-support">
 <figure class="contact-property">
@@ -99,7 +100,7 @@
    <div class="sf-col">
     <div class="sf-label">사이트 안내</div>
     <nav class="sf-links" aria-label="푸터 메뉴">
-     <a href="../">Home</a><a href="../about/">About</a><a href="../business/">Business</a><a href="../performance/">Performance</a><a href="../portfolio/">Portfolio</a><a href="../solutions/">Solutions</a><a href="../insights/">Magazine</a><a href="../contact/">Contact</a>
+     <a href="../">Home</a><a href="../about/">About</a><a href="../business/">Business</a><a href="../performance/">Performance</a><a href="../portfolio/">Portfolio</a><a href="../solutions/">Solutions</a><a href="../insights/">Magazine</a><a href="../contact/?type=general">Contact</a>
     </nav>
    </div>
    <div class="sf-col sf-col-company">
@@ -120,9 +121,9 @@
   </div>
  </div>
 </footer>
-<script defer src="../assets/js/navigation.js?v=20261224-responsiveqa3"></script><script src="../assets/js/contact-api-config.js?v=20261214-v317"></script><script defer src="../assets/js/contact.js?v=20261224-qa1"></script><script type="module" src="../assets/js/firebase-contact-2026.js?v=20261223-opsqa1"></script><script defer src="../assets/js/sitemap-dropdown-2026.js?v=20261223-tier1"></script>
-<script defer src="../assets/js/site-consult-float-2026.js?v=20261223-quick-history4"></script>
+<script defer src="../assets/js/navigation.js?v=20261224-functionqa1"></script><script src="../assets/js/contact-api-config.js?v=20261214-v317"></script><script defer src="../assets/js/contact.js?v=20261224-functionqa1"></script><script type="module" src="../assets/js/firebase-contact-2026.js?v=20261223-opsqa1"></script><script defer src="../assets/js/sitemap-dropdown-2026.js?v=20261224-functionqa1"></script>
+<script defer src="../assets/js/site-consult-float-2026.js?v=20261224-functionqa1"></script>
 <script defer src="../assets/js/site-motion-polish-2026.js?v=20261224-mobileqa1"></script>
-<script defer src="../assets/js/orv-contact-select-2026.js?v=20261223-ui1"></script>
-<script defer src="../assets/js/orv-hotel-assistant.js?v=20261224-qa1"></script>
+<script defer src="../assets/js/orv-contact-select-2026.js?v=20261224-functionqa1"></script>
+<script defer src="../assets/js/orv-hotel-assistant.js?v=20261224-functionqa1"></script>
 </body></html>
