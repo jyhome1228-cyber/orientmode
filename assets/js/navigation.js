@@ -129,6 +129,8 @@
 (()=>{
  const current=document.currentScript;
  if(!current?.src||/^\/(admin|api)(\/|$)/.test(location.pathname))return;
+ // The same-origin responsive QA workbench must not generate visitor statistics.
+ try{if(window.parent!==window&&new URLSearchParams(location.search).get('orv-responsive-qa')==='1'&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname==='/qa-responsive-20261224-check.html')return;}catch(_){} 
  const tracker=document.createElement("script");
  tracker.src=new URL("./site-visitor-tracker.js?v=20261216-firebase1",current.src).href;
  document.head.appendChild(tracker);

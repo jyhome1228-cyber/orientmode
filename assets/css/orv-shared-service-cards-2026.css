@@ -1,0 +1,155 @@
+/* ORIENTIVE — shared service cards and responsive reading rhythm.
+   Preserve information hierarchy; unrelated tables and timelines remain intact. */
+body main:is(#main,#content) :is(.business-steps,.business-related-grid,.orv-role-split,.pf-history-grid,.pf-case-grid,.home-capabilities,.contact-diagnosis__grid){
+  gap:clamp(14px,1.6vw,22px)!important;
+  align-items:stretch;
+}
+body main:is(#main,#content) :is(.business-steps>article,.business-steps>li,.business-related-grid>a,.orv-role-split>div,.pf-history-grid>article,.pf-case-grid>a,.contact-diagnosis__grid>li){
+  box-sizing:border-box;min-width:0;min-height:0;
+  padding:clamp(20px,2.1vw,28px)!important;margin:0!important;
+  border:1px solid #dce1e5!important;border-radius:12px!important;
+  background:#fff;box-shadow:none;
+}
+body main:is(#main,#content) :is(.business-steps,.business-related-grid,.orv-role-split,.pf-history-grid,.pf-case-grid,.contact-diagnosis__grid) :is(h3,h4){
+  font-weight:650!important;letter-spacing:-.03em!important;line-height:1.4!important;
+  margin:0 0 10px!important;color:#102635;word-break:keep-all;overflow-wrap:anywhere;
+}
+body main:is(#main,#content) :is(.business-steps,.business-related-grid,.orv-role-split,.pf-history-grid,.pf-case-grid,.contact-diagnosis__grid) p{
+  margin:0!important;color:#43515e;font-size:15px!important;line-height:1.7!important;
+  letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;
+}
+body main#content .business-models>article{border-radius:12px}
+body main#content .business-related-grid>a:hover,
+body main#content .pf-case-grid>a:hover,
+body main#content .v206-directory>a:hover{border-color:#b8c5d0!important;background:#f8f9fa!important}
+body main#content .business-related-grid>a:focus-visible,
+body main#content .pf-case-grid>a:focus-visible{outline:2px solid #a75b31;outline-offset:3px}
+
+/* Service directory: full-card links and contained imagery, no additional navigation labels. */
+body main#content.orv-v206 .v206-directory{gap:20px!important;align-items:stretch}
+body main#content.orv-v206 .v206-directory .v206-item{
+  padding:22px!important;border:1px solid #dce1e5!important;border-radius:12px!important;background:#fff;
+  min-width:0;gap:18px;
+}
+body main#content.orv-v206 .v206-directory .v206-item h3::after{content:none;display:none}
+body main#content.orv-v206 .v206-directory .v206-item h3{font-weight:700!important;letter-spacing:-.03em!important}
+body main#content.orv-v206 .v206-directory .v206-item .orv-capability-photo{margin:0;overflow:hidden;border-radius:8px}
+body main#content.orv-v206 .v206-directory .v206-item .orv-capability-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+body main#content.orv-v206 .v206-directory .v206-item>div>p:not(.v206-itemlead){max-width:none;margin-bottom:0}
+body main#content.orv-v206 .v206-directory .v206-item li::before{width:6px;height:1.5px;top:.75em;border-radius:0}
+body main#content.orv-v206 .v206-directory .v206-item li{color:#43515e}
+
+/* Identical light card treatment on the home and solutions diagnosis axes. */
+body main:is(#main,#content) .orv-axes-grid{
+  gap:clamp(12px,1.5vw,20px)!important;align-items:stretch;
+}
+body.orv-home main#main #diagnosis-axes .orv-axes-grid>li,
+body.orv-programs main#content #diagnosis-axes .orv-axes-grid>li{
+  display:flex;flex-direction:column;align-items:flex-start;min-width:0;
+  padding:clamp(18px,2vw,27px)!important;background:#fff!important;
+  border:1px solid #dce1e5!important;border-radius:12px!important;
+}
+body.orv-programs main#content #diagnosis-axes .orv-axes-grid>li>span{display:none!important}
+body main:is(#main,#content) #diagnosis-axes .orv-axes-grid h3{font-weight:700!important;letter-spacing:-.03em!important}
+body.orv-home #business-capabilities .home-capabilities{gap:clamp(14px,1.6vw,22px)!important}
+body.orv-home #business-capabilities .home-capabilities>a{
+  display:flex!important;flex-direction:column;align-items:flex-start;
+  min-height:0!important;min-width:0;
+  padding:clamp(20px,2.1vw,28px)!important;
+  border:1px solid #dce1e5!important;border-radius:12px!important;background:#fff!important;
+}
+body.orv-home #business-capabilities .home-capabilities>a::before,
+body.orv-home #business-capabilities .home-capabilities>a::after{content:none!important;display:none!important}
+body.orv-home #business-capabilities .home-capabilities>a .service-symbol{display:block;margin:0 0 14px;width:32px;height:32px}
+body.orv-home #business-capabilities .home-capabilities>a h3{
+  font-weight:650!important;letter-spacing:-.03em!important;margin:0 0 8px!important;
+}
+body.orv-home #business-capabilities .home-capabilities>a p{font-size:15px!important;color:#43515e!important}
+body.orv-home #business-capabilities .home-capabilities>a:hover{border-color:#b8c5d0!important;background:#f8f9fa!important}
+body.orv-home .orv-diagnosis-flow__steps{gap:14px!important;align-items:stretch}
+body.orv-home .orv-diagnosis-flow__steps>li{
+  grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:clamp(20px,2.1vw,28px)!important;
+  border:1px solid #dce1e5!important;border-radius:12px!important;background:#fff!important;
+}
+body.orv-home .orv-diagnosis-flow__steps>li .orv-diagnosis-flow__number{width:auto;height:auto;border:0!important;border-radius:0!important;background:transparent!important}
+body.orv-home .orv-diagnosis-flow__steps>li h3{font-weight:650!important;letter-spacing:-.03em!important}
+body.orv-home .orv-diagnosis-flow__steps>li p{font-size:15px!important;color:#43515e!important}
+
+/* Program support target cards and terms. */
+body main#content.program-detail .orv-program-fit-section .program-fit .program-list>li{
+  border-radius:12px!important;background:#fff!important;
+}
+body main#content.program-detail .orv-program-fit-section .program-fit h2{font-weight:700!important;letter-spacing:-.03em!important}
+body main#content.program-detail .orv-program-fit-section .program-fit .program-list>li strong{font-weight:650!important}
+body main#content .program-term-grid>article{border-radius:12px!important}
+body main#content .program-term-grid h3{font-weight:650!important;letter-spacing:-.03em}
+body main#content .orv-report-sample{border-radius:12px}
+
+/* About service areas: retain meaningful titles, remove redundant category numbering. */
+body.orv-company-page main.company-about #experience .orv-about-service-grid .orv-about-number{display:none!important}
+body.orv-company-page main.company-about #experience .orv-about-service-grid>article{min-height:0;border-radius:12px!important}
+body.orv-company-page main.company-about #experience .orv-about-service-grid h3{font-weight:650!important;letter-spacing:-.03em!important}
+
+/* Portfolio history remains factual, with single consistent case-card outlines. */
+body main#content.company-portfolio .pf-history-grid time{font-variant-numeric:lining-nums proportional-nums;letter-spacing:-.02em}
+body main#content.company-portfolio #development .portfolio-stage-grid{gap:20px!important}
+body main#content.company-portfolio #development .portfolio-stage-grid>article{
+  border:1px solid #dce1e5!important;border-radius:12px!important;padding:22px!important;
+}
+body main#content.company-portfolio #development .portfolio-stage-grid>article>.pf-source-photo{border-radius:8px}
+body main#content.company-performance .perf-activities{border:1px solid #dce1e5;border-radius:12px;padding:4px 18px}
+body main#content.company-performance .perf-activities>div:last-child{border-bottom:0}
+
+/* Only the table-like service detail rows become separate reading cards on narrow screens. */
+@media(max-width:760px){
+ body main:is(#main,#content) :is(.business-steps,.business-related-grid,.orv-role-split,.home-capabilities,.pf-case-grid,.contact-diagnosis__grid){
+   grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+ }
+ body main:is(#main,#content) :is(.business-steps>article,.business-steps>li,.business-related-grid>a,.orv-role-split>div,.pf-history-grid>article,.pf-case-grid>a,.contact-diagnosis__grid>li){
+   padding:19px!important;border-radius:10px!important;
+ }
+ body main:is(#main,#content) :is(.business-steps,.business-related-grid,.orv-role-split,.pf-history-grid,.pf-case-grid,.contact-diagnosis__grid) h3{font-size:18px!important}
+ body main:is(#main,#content) :is(.business-steps,.business-related-grid,.orv-role-split,.pf-history-grid,.pf-case-grid,.contact-diagnosis__grid) p{font-size:14px!important}
+ body main#content.orv-v206 .v206-directory{gap:14px!important}
+ body main#content.orv-v206 .v206-directory .v206-item{padding:18px!important;gap:15px}
+ body.orv-home #business-capabilities .home-capabilities>a{padding:19px!important}
+ body.orv-home #business-capabilities .home-capabilities>a p,
+ body.orv-home .orv-diagnosis-flow__steps>li p{font-size:14px!important}
+ body.orv-home .orv-diagnosis-flow__steps>li{padding:18px!important}
+ body main#content.company-portfolio #development .portfolio-stage-grid>article{padding:18px!important}
+ body main#content.company-portfolio .pf-history-grid{gap:12px!important}
+ body main#content.program-detail #scope .program-works{
+   display:grid;grid-template-columns:minmax(0,1fr);gap:12px!important;border:0!important;
+ }
+ body main#content.program-detail #scope .program-work{
+   display:flex!important;flex-direction:column;gap:0!important;min-width:0;
+   padding:0!important;margin:0!important;border:1px solid #dce1e5!important;
+   border-radius:12px!important;background:#fff!important;overflow:hidden;
+ }
+ body main#content.program-detail #scope .program-work+.program-work{margin:0!important}
+ body main#content.program-detail #scope .program-work>h3{
+   background:#f5f6f7!important;padding:16px 18px!important;font-weight:700!important;font-size:17px!important;
+   border-bottom:1px solid #e0e5e9;margin:0!important;
+ }
+ body main#content.program-detail #scope .program-work>div{
+   padding:16px 18px!important;border-left:0!important;margin:0!important;
+ }
+ body main#content.program-detail #scope .program-work .program-field-label{
+   display:block!important;color:#102635;font-size:14px!important;font-weight:650!important;
+   line-height:1.5;margin:0 0 8px!important;
+ }
+ body main#content.program-detail #scope .program-work__direction{
+   border-top:1px solid #e6eaed!important;
+ }
+ body main#content.program-detail #scope .program-work__direction p{text-wrap:pretty!important}
+ body main#content.program-detail #scope .program-work .program-list li{font-size:14px!important;line-height:1.65!important}
+}
+@media(max-width:480px){
+ body main#content.company-portfolio .pf-history-grid{grid-template-columns:1fr!important}
+ body.orv-home main#main #diagnosis-axes .orv-axes-grid,
+ body.orv-programs main#content #diagnosis-axes .orv-axes-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ body.orv-home main#main #diagnosis-axes .orv-axes-grid>li,
+ body.orv-programs main#content #diagnosis-axes .orv-axes-grid>li{padding:16px!important;border-radius:10px!important}
+ body main:is(#main,#content) #diagnosis-axes .orv-axes-grid h3{font-size:17px!important}
+ body main:is(#main,#content) #diagnosis-axes .orv-axes-grid p{font-size:13.5px!important;text-wrap:pretty!important}
+}
