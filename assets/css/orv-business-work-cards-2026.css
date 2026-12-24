@@ -1,0 +1,159 @@
+/* ORIENTIVE — business work cards; shared across all six business detail pages. */
+body.orv-business-detail main#content #op-services .business-heading{
+  display:block;
+  margin-bottom:clamp(22px,2.3vw,32px)!important;
+}
+body.orv-business-detail main#content #op-services .business-heading h2{
+  font-weight:700!important;
+  letter-spacing:-.035em;
+}
+body.orv-business-detail main#content #op-services .business-heading p{
+  max-width:76ch;
+  margin-top:12px!important;
+  font-size:15px;
+  line-height:1.75;
+  letter-spacing:-.02em;
+}
+body.orv-business-detail main#content #op-services .business-service-rows{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:20px;
+  border:0;
+  margin:0;
+}
+body.orv-business-detail main#content #op-services .business-service-row{
+  display:flex;
+  flex-direction:column;
+  gap:12px!important;
+  align-items:stretch;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:clamp(22px,2.3vw,32px);
+  border:1px solid #dce1e5;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:none;
+}
+body.orv-business-detail main#content #op-services .business-service-row > h3{
+  margin:0!important;
+  padding:0;
+  color:#102635;
+  font-size:clamp(19px,1.5vw,22px);
+  line-height:1.42;
+  font-weight:700;
+  letter-spacing:-.035em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+body.orv-business-detail main#content #op-services .business-service-row > h3::before{
+  content:none;
+  display:none;
+}
+body.orv-business-detail main#content #op-services .business-service-row > div{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+  gap:16px;
+}
+body.orv-business-detail main#content #op-services .business-service-row > div > p{
+  color:#344351;
+  max-width:none;
+  font-size:15.5px;
+  font-weight:400;
+  line-height:1.7;
+  letter-spacing:-.02em;
+  margin:0;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+body.orv-business-detail main#content #op-services .business-service-row .business-list{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  margin:0;
+  padding:14px 0 0;
+  border-top:1px solid #e6eaed;
+  list-style:none;
+}
+body.orv-business-detail main#content #op-services .business-service-row .business-list li,
+body.orv-business-detail main#content #op-services .business-service-row .business-list li + li{
+  color:#43515e;
+  font-size:14.5px;
+  line-height:1.65;
+  letter-spacing:-.02em;
+  padding:0 0 0 15px;
+  margin:0;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+body.orv-business-detail main#content #op-services .business-service-row .business-list li::before{
+  content:"";
+  position:absolute;
+  top:.75em;
+  left:0;
+  width:6px;
+  height:1.5px;
+  border:0;
+  border-radius:0;
+  background:#a9613c;
+  transform:none;
+}
+body.orv-business-detail main#content #op-services .business-service-row .business-list a{
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+}
+body.orv-business-detail main#content #op-services .business-service-row :is(.orv-unit,.orv-final-line){
+  display:inline!important;
+  white-space:normal!important;
+  text-wrap:wrap!important;
+}
+body.orv-business-detail main#content #op-services .business-service-row br.orv-copy-break{
+  display:none!important;
+}
+/* The two detail pages with an existing introductory fifth item
+   retain that content above the identical four-card work grid. */
+body.orv-business-detail main#content #op-services .business-service-row:first-child:nth-last-child(5){
+  grid-column:1/-1;
+}
+@media(min-width:761px){
+  body.orv-business-detail main#content #op-services .business-service-row:first-child:nth-last-child(5) > div > p{
+    max-width:78ch;
+  }
+  body.orv-business-detail main#content #op-services .business-service-row:first-child:nth-last-child(5) .business-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px 24px;
+  }
+}
+@media(max-width:760px){
+  body.orv-business-detail main#content #op-services .business-service-rows{
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  body.orv-business-detail main#content #op-services .business-service-row{
+    padding:20px;
+    border-radius:10px;
+    gap:10px!important;
+  }
+  body.orv-business-detail main#content #op-services .business-service-row > h3{
+    font-size:19px;
+  }
+  body.orv-business-detail main#content #op-services .business-service-row > div{
+    gap:13px;
+  }
+  body.orv-business-detail main#content #op-services .business-service-row > div > p{
+    font-size:15px;
+  }
+  body.orv-business-detail main#content #op-services .business-service-row .business-list{
+    padding-top:12px;
+    gap:7px;
+  }
+  body.orv-business-detail main#content #op-services .business-service-row .business-list li,
+  body.orv-business-detail main#content #op-services .business-service-row .business-list li + li{
+    font-size:14px;
+  }
+}
